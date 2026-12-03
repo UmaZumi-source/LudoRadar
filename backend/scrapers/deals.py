@@ -842,43 +842,55 @@ def parse_promojds_shop_html(
     seen_containers: set[int] = set()
     candidate_cards: list[tuple[Any, Any | None]] = []
 
-    # Passe 1 : remonter depuis chaque lien "Voir l'offre" jusqu'à la carte promo correspondante
-    for a in soup.select("a[href]"):
-        link_txt = a.get_text(" ", strip=True).lower().replace("’", "'")
-        if "voir l'offre" not in link_txt and "voir l offre" not in link_txt:
+    # Passe 1 : remonter depuis chaque bouton/lien "Voir l'offre" jusqu'à la carte contenant jaquette + titre + prix
+    def _is_offer_cta(el: Any) -> bool:
+        txt = el.get_text(" ", strip=True).lower().replace("’", "'")
+        return "voir l'offre" in txt or "voir l offre" in txt
+
+    for cta in soup.select("a[href], button"):
+        if not _is_offer_cta(cta):
             continue
-        node = a.parent
+        node = cta.parent
         best_card = None
-        for _ in range(6):
-            if not node or getattr(node, "name", None) in ("body", "html", "main", "section"):
+        for _ in range(9):
+            if not node or getattr(node, "name", None) in ("body", "html", "main"):
                 break
-            offer_links = [
-                x for x in node.select("a[href]")
-                if "voir l'offre" in x.get_text(" ", strip=True).lower().replace("’", "'")
-            ]
-            if len(offer_links) > 1:
+            ctas_in_node = [x for x in node.select("a[href], button") if _is_offer_cta(x)]
+            if len(ctas_in_node) > 1:
                 break
             txt = node.get_text(" ", strip=True)
-            if "€" in txt and (node.select_one("img") or node.select_one("h2, h3, h4, a[href]")):
+            has_img = bool(node.select_one("img"))
+            price_count = len(re.findall(r"\d+(?:[.,]\d{1,2})?\s*€", txt))
+            if has_img and price_count >= 1:
                 best_card = node
-                if len(re.findall(r"\d+(?:[.,]\d{1,2})?\s*€", txt)) >= 2:
+                if price_count >= 2:
                     break
             node = node.parent
         if best_card is not None and id(best_card) not in seen_containers:
             seen_containers.add(id(best_card))
-            candidate_cards.append((best_card, a))
+            candidate_cards.append((best_card, cta if cta.name == "a" else cta.find_parent("a", href=True)))
 
-    # Passe 2 : repli générique si la mise en page PromoJDS change le libellé du bouton
+    # Passe 2 : repli via les images PromoJDS ("promotions jeux de société pour ...")
     if not candidate_cards:
-        for block in soup.select("article, [class*='promo'], [class*='card'], li"):
-            if id(block) in seen_containers:
+        for img in soup.select("img[alt]"):
+            alt = str(img.get("alt") or "").lower()
+            if "promotion" not in alt and "files.promojds.fr" not in str(img.get("src") or ""):
                 continue
-            txt = block.get_text(" ", strip=True)
-            if len(txt) > 900:
-                continue
-            if len(re.findall(r"\d+(?:[.,]\d{1,2})?\s*€", txt)) >= 2 and block.select_one("a[href]"):
-                seen_containers.add(id(block))
-                candidate_cards.append((block, None))
+            node = img.parent
+            best_card = None
+            for _ in range(7):
+                if not node or getattr(node, "name", None) in ("body", "html", "main"):
+                    break
+                if len(node.select("img")) > 3:
+                    break
+                txt = node.get_text(" ", strip=True)
+                if len(re.findall(r"\d+(?:[.,]\d{1,2})?\s*€", txt)) >= 2:
+                    best_card = node
+                    break
+                node = node.parent
+            if best_card is not None and id(best_card) not in seen_containers:
+                seen_containers.add(id(best_card))
+                candidate_cards.append((best_card, None))
 
     for card, offer_anchor in candidate_cards[:60]:
         if len(items) >= 35:
@@ -951,11 +963,17 @@ def parse_promojds_shop_html(
         if not (promo_price and original_price and discount_pct and original_price > promo_price):
             continue
 
-        # Lien vers le produit (priorité au bouton "Voir l'offre")
+        # Lien vers le produit (priorité au bouton "Voir l'offre" ou lien externe boutique)
         raw_href = ""
         if offer_anchor and offer_anchor.get("href"):
             raw_href = str(offer_anchor.get("href")).strip()
-        else:
+        if not raw_href:
+            for a in card.select("a[href]"):
+                cand_h = str(a.get("href") or "").strip()
+                if cand_h and ("http" in cand_h or "/promo" in cand_h or "/jeu" in cand_h):
+                    raw_href = cand_h
+                    break
+        if not raw_href:
             any_a = card.select_one("a[href]")
             if any_a:
                 raw_href = str(any_a.get("href") or "").strip()
