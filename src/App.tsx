@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  ArrowUp,
   CalendarClock,
   Columns2,
   ExternalLink,
@@ -11,6 +12,7 @@ import {
   SlidersHorizontal,
   Star,
   Tag,
+  X,
 } from 'lucide-react';
 import { GameCard, type CardDensity } from './components/GameCard.tsx';
 import { GameDetailModal } from './components/GameDetailModal.tsx';
@@ -34,9 +36,17 @@ function formatFrenchDate(iso: string): string {
   });
 }
 
+function getInitialViewMode(): SplitViewMode {
+  if (typeof window !== 'undefined' && window.innerWidth < 1280) {
+    return 'promos';
+  }
+  return 'split';
+}
+
 export default function App() {
   const [page, setPage] = useState<ActivePage>('dashboard');
   const [data, setData] = useState<DashboardPayload | null>(null);
+  const [isStaticMode, setIsStaticMode] = useState(false);
   const [loading, setLoading] = useState(true);
   const [scanning, setScanning] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -47,8 +57,10 @@ export default function App() {
   const [playerFilter, setPlayerFilter] = useState<PlayerFilter>('all');
   const [minDiscount, setMinDiscount] = useState<number>(0);
   const [wishlistOnly, setWishlistOnly] = useState(false);
-  const [viewMode, setViewMode] = useState<SplitViewMode>('split');
+  const [viewMode, setViewMode] = useState<SplitViewMode>(getInitialViewMode);
   const [density, setDensity] = useState<CardDensity>('visual');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Modale fiche détaillée grand format
   const [selectedModal, setSelectedModal] = useState<{
@@ -61,17 +73,21 @@ export default function App() {
     setLoading(true);
     setErrorMsg(null);
     try {
+      let staticFallback = false;
       let res = await fetch('/api/dashboard');
       if (!res.ok) {
-        res = await fetch('./data.json');
+        staticFallback = true;
+        res = await fetch('./data.json', { cache: 'no-cache' });
       }
       if (!res.ok) throw new Error('Impossible de charger les données LudoRadar.');
       const payload = (await res.json()) as DashboardPayload;
+      setIsStaticMode(staticFallback);
       setData(payload);
     } catch (err) {
       try {
-        const staticRes = await fetch('./data.json');
+        const staticRes = await fetch('./data.json', { cache: 'no-cache' });
         if (staticRes.ok) {
+          setIsStaticMode(true);
           setData((await staticRes.json()) as DashboardPayload);
           return;
         }
@@ -88,7 +104,21 @@ export default function App() {
     fetchDashboard();
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 480);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const handleRunScan = async () => {
+    if (isStaticMode) {
+      setScanning(true);
+      await fetchDashboard();
+      setScanning(false);
+      return;
+    }
     setScanning(true);
     setErrorMsg(null);
     try {
@@ -208,6 +238,11 @@ export default function App() {
     setWishlistOnly(false);
   };
 
+  const activeExtraFiltersCount =
+    (selectedShop !== 'all' ? 1 : 0) +
+    (playerFilter !== 'all' ? 1 : 0) +
+    (minDiscount > 0 ? 1 : 0);
+
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
     selectedShop !== 'all' ||
@@ -220,15 +255,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090D16] text-slate-100 flex flex-col">
-      {/* Barre supérieure compacte */}
-      <header className="sticky top-0 z-30 bg-[#090D16]/95 backdrop-blur-md border-b border-slate-800/90">
-        <div className="max-w-[1560px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-6 min-w-0">
+    <div className="min-h-screen bg-[#090D16] text-slate-100 flex flex-col max-w-full overflow-x-clip">
+      {/* Barre supérieure compacte compatible encoche iPhone */}
+      <header className="sticky top-0 z-30 bg-[#090D16]/95 backdrop-blur-md border-b border-slate-800/90 safe-top">
+        <div className="max-w-[1560px] mx-auto px-3 sm:px-6 h-12 sm:h-14 flex items-center justify-between gap-3 sm:gap-6">
+          <div className="flex items-center gap-3 sm:gap-6 min-w-0">
             <button
               type="button"
               onClick={() => setPage('dashboard')}
-              className="text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2"
+              className="text-base sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2"
             >
               <span>LudoRadar</span>
             </button>
@@ -258,72 +293,93 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {data ? (
-              <a
-                href={data.profile.myludoProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs transition-colors"
-                title="Ouvrir votre profil MyLudo"
-              >
-                {data.profile.avatarUrl ? (
-                  <img
-                    src={data.profile.avatarUrl}
-                    alt={data.profile.username}
-                    referrerPolicy="no-referrer"
-                    className="w-5 h-5 rounded-full object-cover"
-                  />
-                ) : null}
-                <span className="font-semibold text-slate-200">{data.profile.username}</span>
-                <span className="text-slate-500 font-mono tabular-nums">{data.profile.ownedCount}</span>
-                <span className="text-amber-400 font-mono tabular-nums">★ {data.profile.wishlistCount}</span>
-                <ExternalLink className="w-3 h-3 text-slate-500" />
-              </a>
+              <>
+                {/* Compact mobile stats pill */}
+                <a
+                  href={data.profile.myludoProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="md:hidden inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono tabular-nums"
+                  title="Ouvrir votre profil MyLudo"
+                >
+                  <span className="text-slate-200">{data.profile.ownedCount}</span>
+                  <span className="text-slate-700">·</span>
+                  <span className="text-amber-400">★{data.profile.wishlistCount}</span>
+                </a>
+
+                {/* Desktop MyLudo pill */}
+                <a
+                  href={data.profile.myludoProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs transition-colors"
+                  title="Ouvrir votre profil MyLudo"
+                >
+                  {data.profile.avatarUrl ? (
+                    <img
+                      src={data.profile.avatarUrl}
+                      alt={data.profile.username}
+                      referrerPolicy="no-referrer"
+                      className="w-5 h-5 rounded-full object-cover"
+                    />
+                  ) : null}
+                  <span className="font-semibold text-slate-200">{data.profile.username}</span>
+                  <span className="text-slate-500 font-mono tabular-nums">{data.profile.ownedCount}</span>
+                  <span className="text-amber-400 font-mono tabular-nums">★ {data.profile.wishlistCount}</span>
+                  <ExternalLink className="w-3 h-3 text-slate-500" />
+                </a>
+              </>
             ) : null}
 
             <button
               type="button"
               onClick={handleRunScan}
               disabled={scanning}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+              aria-label={isStaticMode ? 'Recharger les données' : 'Mettre à jour la veille'}
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${scanning ? 'animate-spin' : ''}`} />
-              <span>{scanning ? 'Analyse…' : 'Mettre à jour'}</span>
+              <span className="hidden sm:inline">
+                {scanning ? 'Analyse…' : isStaticMode ? 'Actualiser' : 'Mettre à jour'}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Navigation mobile */}
-        <div className="md:hidden border-t border-slate-800/80 px-4 py-2 flex items-center gap-4 overflow-x-auto text-xs font-medium">
+        {/* Navigation mobile : 4 onglets répartis sur toute la largeur sans débordement */}
+        <nav className="md:hidden grid grid-cols-4 border-t border-slate-800/80 text-xs font-semibold">
           {(
             [
-              ['dashboard', 'Tableau de bord'],
+              ['dashboard', 'Veille'],
               ['library', 'Ludothèque'],
               ['config', 'Sources'],
-              ['automation', 'Python & CI'],
+              ['automation', 'Auto'],
             ] as const
           ).map(([key, label]) => (
             <button
               key={key}
               type="button"
               onClick={() => setPage(key)}
-              className={`whitespace-nowrap shrink-0 pb-0.5 ${
-                page === key ? 'text-amber-400 border-b border-amber-400' : 'text-slate-400'
+              className={`py-2.5 text-center transition-colors border-b-2 ${
+                page === key
+                  ? 'text-amber-400 border-amber-400 bg-amber-400/5'
+                  : 'text-slate-400 border-transparent'
               }`}
             >
               {label}
             </button>
           ))}
-        </div>
+        </nav>
       </header>
 
-      <main className="flex-1 max-w-[1560px] w-full mx-auto px-4 sm:px-6 py-4 space-y-4">
+      <main className="flex-1 max-w-[1560px] w-full mx-auto px-3 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-4 min-w-0">
         {errorMsg ? (
-          <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-rose-950/50 border border-rose-800/70 text-xs text-rose-200">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-rose-950/50 border border-rose-800/70 text-xs text-rose-200">
+            <div className="flex items-center gap-2 min-w-0">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
-              <span>{errorMsg}</span>
+              <span className="break-words">{errorMsg}</span>
             </div>
             <button
               type="button"
@@ -336,18 +392,233 @@ export default function App() {
         ) : null}
 
         {loading || !data ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+            {[0, 1, 2, 3, 4, 5].map((idx) => (
               <div
                 key={idx}
-                className="h-80 rounded-2xl bg-[#111827] border border-slate-800 animate-pulse"
+                className="h-36 sm:h-80 rounded-2xl bg-[#111827] border border-slate-800 animate-pulse"
               />
             ))}
           </div>
         ) : page === 'dashboard' ? (
           <>
-            {/* Ruban de profil & filtres ultra-compact pour laisser 80% de l'écran aux jaquettes */}
-            <section className="rounded-xl bg-[#111827]/95 border border-slate-800/90 px-4 py-3 space-y-2.5">
+            {/* ==================== CONTRÔLES MOBILE (< md) : ULTRA-COMPACTS ==================== */}
+            <section className="md:hidden space-y-2.5">
+              {/* Switcher principal Promos / Sorties en 1 tap */}
+              <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#111827] border border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('promos')}
+                  className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-sm font-bold transition-colors ${
+                    viewMode !== 'upcoming'
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                      : 'text-slate-400'
+                  }`}
+                >
+                  <Tag className="w-3.5 h-3.5" />
+                  <span>Promos</span>
+                  <span className="font-mono text-xs opacity-80">({filteredDeals.length})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('upcoming')}
+                  className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-sm font-bold transition-colors ${
+                    viewMode === 'upcoming'
+                      ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
+                      : 'text-slate-400'
+                  }`}
+                >
+                  <CalendarClock className="w-3.5 h-3.5" />
+                  <span>Sorties</span>
+                  <span className="font-mono text-xs opacity-80">({filteredUpcoming.length})</span>
+                </button>
+              </div>
+
+              {/* Barre recherche (16px pour bloquer le zoom iOS) + Filtres + Wishlist */}
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1 min-w-0">
+                  <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Rechercher un jeu, auteur…"
+                    className="w-full pl-9 pr-8 py-2 rounded-xl bg-[#111827] border border-slate-800 text-base text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400/70"
+                  />
+                  {searchQuery ? (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Effacer la recherche"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  ) : null}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setWishlistOnly((v) => !v)}
+                  aria-label="Filtrer la wishlist uniquement"
+                  className={`inline-flex items-center justify-center w-10 h-10 rounded-xl border shrink-0 transition-colors ${
+                    wishlistOnly
+                      ? 'bg-amber-400/20 border-amber-400/70 text-amber-300'
+                      : 'bg-[#111827] border-slate-800 text-slate-400'
+                  }`}
+                >
+                  <Star className={`w-4 h-4 ${wishlistOnly ? 'fill-amber-400 text-amber-400' : ''}`} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setMobileFiltersOpen((v) => !v)}
+                  aria-expanded={mobileFiltersOpen}
+                  className={`relative inline-flex items-center gap-1.5 px-3 h-10 rounded-xl border text-xs font-semibold shrink-0 transition-colors ${
+                    mobileFiltersOpen || activeExtraFiltersCount > 0
+                      ? 'bg-amber-400/15 border-amber-400/60 text-amber-300'
+                      : 'bg-[#111827] border-slate-800 text-slate-200'
+                  }`}
+                >
+                  <SlidersHorizontal className="w-4 h-4" />
+                  <span>Filtres</span>
+                  {activeExtraFiltersCount > 0 ? (
+                    <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono text-[10px] font-bold leading-none">
+                      {activeExtraFiltersCount}
+                    </span>
+                  ) : null}
+                </button>
+              </div>
+
+              {/* Ruban horizontal 1 ligne des mécaniques favorites */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                {data.profile.topMechanics.map((m) => (
+                  <button
+                    key={m.name}
+                    type="button"
+                    onClick={() => setSearchQuery((prev) => (prev === m.name ? '' : m.name))}
+                    className={`px-2.5 py-1 rounded-full border text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                      searchQuery.toLowerCase() === m.name.toLowerCase()
+                        ? 'bg-amber-400/20 border-amber-400/70 text-amber-200'
+                        : 'bg-[#111827] border-slate-800 text-slate-300'
+                    }`}
+                  >
+                    {m.name}
+                  </button>
+                ))}
+              </div>
+
+              {/* Tiroir de filtres avancés (ouvert à la demande sur iPhone) */}
+              {mobileFiltersOpen ? (
+                <div className="rounded-2xl bg-[#111827] border border-slate-800 p-3.5 space-y-3">
+                  <div className="grid grid-cols-1 gap-2.5">
+                    <div className="space-y-1">
+                      <label htmlFor="m-shop" className="text-xs font-medium text-slate-400">
+                        Boutique
+                      </label>
+                      <select
+                        id="m-shop"
+                        value={selectedShop}
+                        onChange={(e) => setSelectedShop(e.target.value)}
+                        className="w-full min-w-0 px-3 py-2 rounded-xl bg-[#090D16] border border-slate-800 text-base text-slate-100 focus:outline-none focus:border-amber-400/70"
+                      >
+                        <option value="all">Toutes les boutiques</option>
+                        {allShops.map((shop) => (
+                          <option key={shop} value={shop}>
+                            {shop}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div className="space-y-1">
+                        <label htmlFor="m-disc" className="text-xs font-medium text-slate-400">
+                          Réduction min.
+                        </label>
+                        <select
+                          id="m-disc"
+                          value={minDiscount}
+                          onChange={(e) => setMinDiscount(Number(e.target.value))}
+                          className="w-full min-w-0 px-3 py-2 rounded-xl bg-[#090D16] border border-slate-800 text-base text-slate-100 focus:outline-none focus:border-amber-400/70"
+                        >
+                          <option value={0}>Toutes</option>
+                          <option value={20}>≥ 20 %</option>
+                          <option value={30}>≥ 30 %</option>
+                          <option value={40}>≥ 40 %</option>
+                          <option value={50}>≥ 50 %</option>
+                        </select>
+                      </div>
+
+                      <div className="space-y-1">
+                        <span className="block text-xs font-medium text-slate-400">Affichage</span>
+                        <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#090D16] border border-slate-800 h-[42px]">
+                          <button
+                            type="button"
+                            onClick={() => setDensity('visual')}
+                            className={`rounded-lg text-xs font-semibold ${
+                              density === 'visual' ? 'bg-amber-400/20 text-amber-300' : 'text-slate-400'
+                            }`}
+                          >
+                            Compact
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDensity('detailed')}
+                            className={`rounded-lg text-xs font-semibold ${
+                              density === 'detailed' ? 'bg-slate-800 text-white' : 'text-slate-400'
+                            }`}
+                          >
+                            Fiches
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      <span className="block text-xs font-medium text-slate-400">Nombre de joueurs</span>
+                      <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#090D16] border border-slate-800">
+                        {(
+                          [
+                            ['all', 'Tous'],
+                            ['solo', 'Solo'],
+                            ['2p', '2 j'],
+                            ['3plus', '3+ j'],
+                          ] as const
+                        ).map(([val, label]) => (
+                          <button
+                            key={val}
+                            type="button"
+                            onClick={() => setPlayerFilter(val)}
+                            className={`py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                              playerFilter === val ? 'bg-slate-800 text-white' : 'text-slate-400'
+                            }`}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs text-slate-400">
+                    <span className="font-mono">Maj : {formatFrenchDate(data.profile.lastScanAt)}</span>
+                    {hasActiveFilters ? (
+                      <button
+                        type="button"
+                        onClick={resetFilters}
+                        className="text-amber-300 font-semibold"
+                      >
+                        Réinitialiser
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
+            </section>
+
+            {/* ==================== CONTRÔLES TABLETTE / DESKTOP (md+) ==================== */}
+            <section className="hidden md:block rounded-xl bg-[#111827]/95 border border-slate-800/90 px-4 py-3 space-y-2.5">
               {/* Ligne 1 : Rappel profil ludique + Top mécaniques cliquables */}
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs">
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -404,7 +675,7 @@ export default function App() {
                   aria-label="Filtrer par boutique"
                   value={selectedShop}
                   onChange={(e) => setSelectedShop(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#090D16] border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-400/70 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#090D16] border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-400/70 cursor-pointer max-w-[200px]"
                 >
                   <option value="all">Toutes boutiques</option>
                   {allShops.map((shop) => (
@@ -539,16 +810,16 @@ export default function App() {
               </div>
             </section>
 
-            {/* Division visuelle 2 grandes colonnes côte à côte */}
+            {/* Division visuelle : 1 onglet actif sur mobile, 2 grandes colonnes côte à côte sur desktop */}
             <div
-              className={`grid gap-6 items-start ${
+              className={`grid gap-5 sm:gap-6 items-start min-w-0 ${
                 viewMode === 'split' ? 'grid-cols-1 xl:grid-cols-2' : 'grid-cols-1'
               }`}
             >
               {/* Colonne gauche : Promos & Bons Plans */}
               {viewMode !== 'upcoming' ? (
-                <section className="space-y-3.5">
-                  <div className="flex items-center justify-between gap-3 pb-2 border-b border-slate-800/90">
+                <section className="space-y-3 min-w-0">
+                  <div className="hidden md:flex items-center justify-between gap-3 pb-2 border-b border-slate-800/90">
                     <div className="flex items-center gap-2">
                       <Tag className="w-4 h-4 text-emerald-400" />
                       <h1 className="text-base font-bold text-white tracking-tight">
@@ -561,7 +832,7 @@ export default function App() {
                   </div>
 
                   {filteredDeals.length === 0 ? (
-                    <div className="p-8 rounded-2xl bg-[#111827] border border-slate-800 text-center space-y-2">
+                    <div className="p-6 sm:p-8 rounded-2xl bg-[#111827] border border-slate-800 text-center space-y-2">
                       <p className="text-sm font-medium text-slate-200">
                         Aucune promotion ne correspond à vos filtres actuels.
                       </p>
@@ -569,7 +840,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={resetFilters}
-                          className="mt-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer"
+                          className="mt-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer"
                         >
                           Afficher toutes les offres
                         </button>
@@ -580,9 +851,9 @@ export default function App() {
                       className={
                         density === 'visual'
                           ? viewMode === 'split'
-                            ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5'
-                            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'
-                          : 'space-y-3.5'
+                            ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5'
+                            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4'
+                          : 'space-y-3'
                       }
                     >
                       {filteredDeals.map((deal) => (
@@ -603,8 +874,8 @@ export default function App() {
 
               {/* Colonne droite : Futures Sorties */}
               {viewMode !== 'promos' ? (
-                <section className="space-y-3.5">
-                  <div className="flex items-center justify-between gap-3 pb-2 border-b border-slate-800/90">
+                <section className="space-y-3 min-w-0">
+                  <div className="hidden md:flex items-center justify-between gap-3 pb-2 border-b border-slate-800/90">
                     <div className="flex items-center gap-2">
                       <CalendarClock className="w-4 h-4 text-sky-400" />
                       <h2 className="text-base font-bold text-white tracking-tight">
@@ -617,19 +888,28 @@ export default function App() {
                   </div>
 
                   {filteredUpcoming.length === 0 ? (
-                    <div className="p-8 rounded-2xl bg-[#111827] border border-slate-800 text-center space-y-2">
+                    <div className="p-6 sm:p-8 rounded-2xl bg-[#111827] border border-slate-800 text-center space-y-2">
                       <p className="text-sm font-medium text-slate-200">
                         Aucune sortie à venir ne correspond à vos critères.
                       </p>
+                      {hasActiveFilters ? (
+                        <button
+                          type="button"
+                          onClick={resetFilters}
+                          className="mt-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer"
+                        >
+                          Réinitialiser les filtres
+                        </button>
+                      ) : null}
                     </div>
                   ) : (
                     <div
                       className={
                         density === 'visual'
                           ? viewMode === 'split'
-                            ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5'
-                            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'
-                          : 'space-y-3.5'
+                            ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5'
+                            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4'
+                          : 'space-y-3'
                       }
                     >
                       {filteredUpcoming.map((release) => (
@@ -652,25 +932,41 @@ export default function App() {
         ) : page === 'library' ? (
           <LibraryView
             profileUrl={data.profile.myludoProfileUrl}
+            ownedCount={data.profile.ownedCount}
+            wishlistCount={data.profile.wishlistCount}
+            isStaticMode={isStaticMode}
             onDataUpdated={(updated) => setData(updated)}
           />
         ) : page === 'config' ? (
           <SourcesConfigView
             config={data.config}
             logs={data.lastScanLogs}
+            isStaticMode={isStaticMode}
             onConfigSaved={(updated) => setData(updated)}
           />
         ) : (
-          <AutomationView />
+          <AutomationView isStaticMode={isStaticMode} />
         )}
       </main>
 
-      <footer className="border-t border-slate-800/80 mt-10">
-        <div className="max-w-[1560px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-          <span>LudoRadar · Veille personnelle de jeux de société (France)</span>
-          <span>Cliquez sur une boîte pour ouvrir la fiche complète · Cache SQLite · FastAPI + Playwright</span>
+      <footer className="border-t border-slate-800/80 mt-8 safe-bottom">
+        <div className="max-w-[1560px] mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-slate-500">
+          <span>LudoRadar · Veille ludique France</span>
+          <span>Touchez un jeu pour voir sa fiche complète</span>
         </div>
       </footer>
+
+      {/* Bouton flottant retour en haut sur mobile */}
+      {showScrollTop ? (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Remonter en haut"
+          className="fixed bottom-5 right-4 z-40 p-3 rounded-full bg-amber-400 text-slate-950 shadow-xl shadow-black/50 border border-amber-300/60 active:scale-95 transition-transform cursor-pointer"
+        >
+          <ArrowUp className="w-4 h-4" />
+        </button>
+      ) : null}
 
       {selectedModal ? (
         <GameDetailModal
