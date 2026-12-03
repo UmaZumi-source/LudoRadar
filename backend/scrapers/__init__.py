@@ -48,11 +48,22 @@ async def run_full_live_scan(config: dict[str, Any], db: LudoDatabase) -> list[d
     if shops_cfg.get("ludum", {}).get("enabled", True):
         deal_tasks.append(LudumPromoScraper().scrape(timeout_s, delay_s, wishlist_titles))
     if shops_cfg.get("okkazeo", {}).get("enabled", True) and filters_cfg.get("include_okkazeo_used", True):
-        deal_tasks.append(OkkazeoScraper().scrape(timeout_s, delay_s, wishlist_titles))
+        deal_tasks.append(
+            OkkazeoScraper(rss_candidates=shops_cfg.get("okkazeo", {}).get("rss_candidates")).scrape(
+                timeout_s, delay_s, wishlist_titles
+            )
+        )
 
     for key, label, url in DEDICATED_SHOP_PROMOS:
         if shops_cfg.get(key, {}).get("enabled", True):
-            deal_tasks.append(PrestaShopPromoScraper(key, label, url).scrape(timeout_s, delay_s, wishlist_titles))
+            deal_tasks.append(
+                PrestaShopPromoScraper(
+                    key,
+                    label,
+                    url,
+                    rss_candidates=shops_cfg.get(key, {}).get("rss_candidates"),
+                ).scrape(timeout_s, delay_s, wishlist_titles)
+            )
 
     upcoming_tasks = []
     if shops_cfg.get("philibert", {}).get("enabled", True):

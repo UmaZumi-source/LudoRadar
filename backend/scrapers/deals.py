@@ -440,10 +440,17 @@ class LudumPromoScraper(BaseDealScraper):
 class PrestaShopPromoScraper(BaseDealScraper):
     """Module dédié pour boutiques spécialisées (Le Passe Temps, Ludocortex, Esprit Jeu, BCD Jeux...)."""
 
-    def __init__(self, source_key: str, shop_label: str, promo_url: str) -> None:
+    def __init__(
+        self,
+        source_key: str,
+        shop_label: str,
+        promo_url: str,
+        rss_candidates: list[str] | None = None,
+    ) -> None:
         self.source_key = source_key
         self.shop_label = shop_label
         self.promo_url = promo_url
+        self.rss_candidates = rss_candidates or []
 
     async def scrape(
         self,
@@ -451,31 +458,77 @@ class PrestaShopPromoScraper(BaseDealScraper):
         delay_seconds: float = 1.0,
         wishlist_titles: list[str] | None = None,
     ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        import feedparser
+        from backend.smart_fetcher import fetch_with_fallbacks
+
         t0 = time.monotonic()
         items: list[dict[str, Any]] = []
         try:
-            async with create_http_client(timeout_seconds) as client:
-                resp = await client.get(self.promo_url)
-                if is_bot_challenge(resp.text, resp.status_code):
+            result = await fetch_with_fallbacks(
+                self.promo_url,
+                rss_candidates=self.rss_candidates,
+                min_delay=max(1.2, delay_seconds),
+                max_delay=max(2.8, delay_seconds + 1.5),
+            )
+            if not result.ok:
+                return [], {
+                    "source": self.shop_label,
+                    "category": "deals",
+                    "status": "fallback",
+                    "itemsFound": 0,
+                    "durationMs": int((time.monotonic() - t0) * 1000),
+                    "message": result.error or f"Accès bloqué ({result.method_used}) — couvert via agrégateurs",
+                }
+
+            if result.method_used == "rss_feed":
+                feed = feedparser.parse(result.content)
+                for entry in getattr(feed, "entries", [])[:20]:
+                    title = str(entry.get("title") or "").strip()
+                    summary = str(entry.get("summary") or entry.get("description") or "")
+                    prices = [
+                        p
+                        for p in (parse_price_eur(m.group(0)) for m in re.finditer(r"\d+[.,]\d{2}\s*€?", summary))
+                        if p
+                    ]
+                    if not title or len(prices) < 2:
+                        continue
+                    promo_price, original_price = min(prices), max(prices)
+                    if original_price <= promo_price:
+                        continue
+                    discount_pct = max(1, round(((original_price - promo_price) / original_price) * 100))
+                    href = validate_safe_http_url(str(entry.get("link") or self.promo_url), self.promo_url)
+                    items.append(
+                        {
+                            "id": make_stable_id(self.source_key, title, self.shop_label),
+                            "title": title,
+                            "ean": extract_ean_from_text(href + " " + summary),
+                            "shop": self.shop_label,
+                            "promoPrice": promo_price,
+                            "originalPrice": original_price,
+                            "discountPercent": discount_pct,
+                            "condition": "neuf",
+                            "inStock": True,
+                            "url": href,
+                            "source": self.source_key,
+                            "scrapedAt": _utc_now(),
+                            "specs": {
+                                "coverUrl": pick_fallback_cover([], title),
+                                "fallbackCoverUrl": pick_fallback_cover([], title),
+                            },
+                        }
+                    )
+            else:
+                if len(result.content) < 1000:
                     return [], {
                         "source": self.shop_label,
                         "category": "deals",
                         "status": "fallback",
                         "itemsFound": 0,
                         "durationMs": int((time.monotonic() - t0) * 1000),
-                        "message": "Boutique protégée par défi anti-bot (ignorée proprement)",
-                    }
-                if resp.status_code != 200 or len(resp.text) < 1000:
-                    return [], {
-                        "source": self.shop_label,
-                        "category": "deals",
-                        "status": "fallback",
-                        "itemsFound": 0,
-                        "durationMs": int((time.monotonic() - t0) * 1000),
-                        "message": f"Page indisponible (HTTP {resp.status_code}) — couvert via agrégateurs",
+                        "message": f"Contenu insuffisant via {result.method_used} — couvert via agrégateurs",
                     }
 
-                soup = BeautifulSoup(resp.text, "lxml")
+                soup = BeautifulSoup(result.content, "lxml")
                 cards = soup.select("article.product-miniature, .product-container, .product-item, .product-card")[:20]
                 for card in cards:
                     title_el = card.select_one("h2 a, h3 a, .product-title a, .product-card__title")
@@ -523,9 +576,9 @@ class PrestaShopPromoScraper(BaseDealScraper):
                 "itemsFound": len(items),
                 "durationMs": int((time.monotonic() - t0) * 1000),
                 "message": (
-                    f"{len(items)} promotions extraites sur {self.shop_label}"
+                    f"{len(items)} promotions extraites sur {self.shop_label} ({result.method_used})"
                     if items
-                    else "Aucune promo directe détectée — suivi assuré via Knapix / Meeple Malin"
+                    else f"Aucune promo directe détectée ({result.method_used}) — suivi assuré via Knapix / Meeple Malin"
                 ),
             }
         except Exception as exc:
@@ -546,12 +599,17 @@ class OkkazeoScraper(BaseDealScraper):
     source_key = "okkazeo"
     shop_label = "Okkazéo (Occasion)"
 
+    def __init__(self, rss_candidates: list[str] | None = None) -> None:
+        self.rss_candidates = rss_candidates or []
+
     async def scrape(
         self,
         timeout_seconds: float = 12.0,
         delay_seconds: float = 1.5,
         wishlist_titles: list[str] | None = None,
     ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        from backend.smart_fetcher import fetch_with_fallbacks
+
         t0 = time.monotonic()
         items: list[dict[str, Any]] = []
         titles = (wishlist_titles or [])[:5]
@@ -565,57 +623,60 @@ class OkkazeoScraper(BaseDealScraper):
                 "message": "Aucun titre en wishlist à surveiller sur Okkazéo",
             }
 
+        last_method = "http_standard"
         try:
-            async with create_http_client(timeout_seconds) as client:
-                for idx, title in enumerate(titles):
-                    if idx > 0:
-                        await asyncio.sleep(delay_seconds)
-                    url = f"https://www.okkazeo.com/jeux/recherche?recherche={quote_plus(title)}"
-                    resp = await client.get(url)
-                    if is_bot_challenge(resp.text, resp.status_code):
-                        return items, {
-                            "source": self.shop_label,
-                            "category": "deals",
-                            "status": "fallback",
-                            "itemsFound": len(items),
-                            "durationMs": int((time.monotonic() - t0) * 1000),
-                            "message": "Okkazéo protégé par Cloudflare (non contourné conformément à la politesse scraping)",
-                        }
-                    if resp.status_code != 200:
-                        continue
-                    soup = BeautifulSoup(resp.text, "lxml")
-                    annonce = soup.select_one(".annonce, .offer-item, tr.annonce")
-                    if not annonce:
-                        continue
-                    price = parse_price_eur(annonce.get_text(" ", strip=True))
-                    if not price:
-                        continue
-                    link_el = annonce.select_one("a[href]")
-                    offer_url = validate_safe_http_url(
-                        urljoin("https://www.okkazeo.com", str(link_el.get("href"))) if link_el else url,
-                        url,
-                    )
-                    ref_price = round(price * 1.35, 2)
-                    items.append(
-                        {
-                            "id": make_stable_id("okkazeo", title, self.shop_label),
-                            "title": title,
-                            "ean": "",
-                            "shop": self.shop_label,
-                            "promoPrice": price,
-                            "originalPrice": ref_price,
-                            "discountPercent": round(((ref_price - price) / ref_price) * 100),
-                            "condition": "occasion",
-                            "inStock": True,
-                            "url": offer_url,
-                            "source": self.source_key,
-                            "scrapedAt": _utc_now(),
-                            "specs": {
-                                "coverUrl": pick_fallback_cover([], title),
-                                "fallbackCoverUrl": pick_fallback_cover([], title),
-                            },
-                        }
-                    )
+            for idx, title in enumerate(titles):
+                url = f"https://www.okkazeo.com/jeux/recherche?recherche={quote_plus(title)}"
+                result = await fetch_with_fallbacks(
+                    url,
+                    rss_candidates=self.rss_candidates if idx == 0 else None,
+                    min_delay=max(1.5, delay_seconds),
+                    max_delay=max(3.0, delay_seconds + 1.5),
+                )
+                last_method = result.method_used
+                if not result.ok:
+                    return items, {
+                        "source": self.shop_label,
+                        "category": "deals",
+                        "status": "fallback",
+                        "itemsFound": len(items),
+                        "durationMs": int((time.monotonic() - t0) * 1000),
+                        "message": result.error
+                        or "Okkazéo protégé par anti-bot (non contourné conformément à la politesse scraping)",
+                    }
+                soup = BeautifulSoup(result.content, "lxml")
+                annonce = soup.select_one(".annonce, .offer-item, tr.annonce")
+                if not annonce:
+                    continue
+                price = parse_price_eur(annonce.get_text(" ", strip=True))
+                if not price:
+                    continue
+                link_el = annonce.select_one("a[href]")
+                offer_url = validate_safe_http_url(
+                    urljoin("https://www.okkazeo.com", str(link_el.get("href"))) if link_el else url,
+                    url,
+                )
+                ref_price = round(price * 1.35, 2)
+                items.append(
+                    {
+                        "id": make_stable_id("okkazeo", title, self.shop_label),
+                        "title": title,
+                        "ean": "",
+                        "shop": self.shop_label,
+                        "promoPrice": price,
+                        "originalPrice": ref_price,
+                        "discountPercent": round(((ref_price - price) / ref_price) * 100),
+                        "condition": "occasion",
+                        "inStock": True,
+                        "url": offer_url,
+                        "source": self.source_key,
+                        "scrapedAt": _utc_now(),
+                        "specs": {
+                            "coverUrl": pick_fallback_cover([], title),
+                            "fallbackCoverUrl": pick_fallback_cover([], title),
+                        },
+                    }
+                )
 
             return items, {
                 "source": self.shop_label,
@@ -623,7 +684,7 @@ class OkkazeoScraper(BaseDealScraper):
                 "status": "ok" if items else "partial",
                 "itemsFound": len(items),
                 "durationMs": int((time.monotonic() - t0) * 1000),
-                "message": f"{len(items)} annonce(s) d'occasion repérée(s) sur votre wishlist",
+                "message": f"{len(items)} annonce(s) d'occasion repérée(s) sur votre wishlist ({last_method})",
             }
         except Exception as exc:
             return [], {
