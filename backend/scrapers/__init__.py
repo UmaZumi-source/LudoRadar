@@ -1,0 +1,110 @@
+"""Orchestrateur des scrapers modulaires LudoRadar (Promos + Futures Sorties + Enrichissement SQLite)."""
+from __future__ import annotations
+
+import asyncio
+import logging
+from typing import Any
+
+from backend.db import LudoDatabase
+from backend.scrapers.deals import (
+    DEDICATED_SHOP_PROMOS,
+    KnapixScraper,
+    LudumPromoScraper,
+    MeepleMalinScraper,
+    OkkazeoScraper,
+    PrestaShopPromoScraper,
+)
+from backend.scrapers.upcoming import (
+    LudovoxRssScraper,
+    LudumPreorderScraper,
+    MyLudoUpcomingScraper,
+    PhilibertPreorderScraper,
+)
+
+logger = logging.getLogger("ludoradar.scrapers")
+
+
+async def run_full_live_scan(config: dict[str, Any], db: LudoDatabase) -> list[dict[str, Any]]:
+    """
+    Exécute tous les scrapers activés dans config.yaml en parallèle avec isolation d'erreurs,
+    enrichit les fiches via MyLudo + cache SQLite, puis persiste les résultats.
+    """
+    from backend.enrichment import enrich_batch_with_myludo
+    shops_cfg = config.get("shops", {})
+    scraping_cfg = config.get("scraping", {})
+    filters_cfg = config.get("filters", {})
+
+    timeout_s = float(scraping_cfg.get("timeout_seconds", 12))
+    delay_s = float(scraping_cfg.get("request_delay_seconds", 1.2))
+    ttl_hours = int(scraping_cfg.get("cache_ttl_hours", 168))
+
+    wishlist_titles = [w["title"] for w in db.get_wishlist_games()]
+
+    deal_tasks = []
+    if shops_cfg.get("meeple_malin", {}).get("enabled", True):
+        deal_tasks.append(MeepleMalinScraper().scrape(timeout_s, delay_s, wishlist_titles))
+    if shops_cfg.get("knapix", {}).get("enabled", True):
+        deal_tasks.append(KnapixScraper().scrape(timeout_s, delay_s, wishlist_titles))
+    if shops_cfg.get("ludum", {}).get("enabled", True):
+        deal_tasks.append(LudumPromoScraper().scrape(timeout_s, delay_s, wishlist_titles))
+    if shops_cfg.get("okkazeo", {}).get("enabled", True) and filters_cfg.get("include_okkazeo_used", True):
+        deal_tasks.append(OkkazeoScraper().scrape(timeout_s, delay_s, wishlist_titles))
+
+    for key, label, url in DEDICATED_SHOP_PROMOS:
+        if shops_cfg.get(key, {}).get("enabled", True):
+            deal_tasks.append(PrestaShopPromoScraper(key, label, url).scrape(timeout_s, delay_s, wishlist_titles))
+
+    upcoming_tasks = []
+    if shops_cfg.get("philibert", {}).get("enabled", True):
+        upcoming_tasks.append(PhilibertPreorderScraper().scrape(timeout_s))
+    if shops_cfg.get("ludum", {}).get("enabled", True):
+        upcoming_tasks.append(LudumPreorderScraper().scrape(timeout_s))
+    if shops_cfg.get("myludo_releases", {}).get("enabled", True):
+        upcoming_tasks.append(MyLudoUpcomingScraper().scrape(max(18.0, timeout_s)))
+    if shops_cfg.get("ludovox", {}).get("enabled", True):
+        upcoming_tasks.append(LudovoxRssScraper().scrape(timeout_s))
+
+    deal_results, upcoming_results = await asyncio.gather(
+        asyncio.gather(*deal_tasks, return_exceptions=True),
+        asyncio.gather(*upcoming_tasks, return_exceptions=True),
+    )
+
+    all_deals: list[dict[str, Any]] = []
+    all_upcoming: list[dict[str, Any]] = []
+    logs: list[dict[str, Any]] = []
+
+    for res in deal_results:
+        if isinstance(res, Exception):
+            logger.warning("Scraper deal exception : %s", res)
+            continue
+        items, log = res
+        all_deals.extend(items)
+        logs.append(log)
+
+    for res in upcoming_results:
+        if isinstance(res, Exception):
+            logger.warning("Scraper upcoming exception : %s", res)
+            continue
+        items, log = res
+        all_upcoming.extend(items)
+        logs.append(log)
+
+    # Enrichissement SQLite + MyLudo pour mécaniques, auteurs, éditeurs, EAN, résumés VF
+    await enrich_batch_with_myludo(all_deals, db, ttl_hours=ttl_hours, max_remote_lookups=28)
+    await enrich_batch_with_myludo(all_upcoming, db, ttl_hours=ttl_hours, max_remote_lookups=24)
+
+    from backend.scrapers.common import normalize_title_strict
+
+    if all_deals:
+        db.replace_deals_for_sources(all_deals, clear_all=True)
+        db.record_prices(
+            [
+                (normalize_title_strict(d["title"]), d["shop"], float(d["promoPrice"]))
+                for d in all_deals
+            ]
+        )
+    if all_upcoming:
+        db.replace_upcoming_for_sources(all_upcoming, clear_all=True)
+
+    db.save_scan_logs(logs)
+    return logs

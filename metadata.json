@@ -1,0 +1,6 @@
+{
+  "name": "LudoRadar",
+  "description": "Tableau de bord personnel de veille de jeux de société : analyse MyLudo, suivi quotidien des promotions France et futures sorties avec scoring d'affinité.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

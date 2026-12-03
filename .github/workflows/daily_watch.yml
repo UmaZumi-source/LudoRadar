@@ -1,0 +1,83 @@
+name: LudoRadar Daily Watch
+
+on:
+  schedule:
+    # Tous les matins à 06:30 UTC (07:30 heure de Paris en hiver / 08:30 en été)
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  daily-watch:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Build frontend dashboard
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "backend/requirements.txt"
+
+      - name: Install Python dependencies & Playwright Chromium
+        run: |
+          pip install -r backend/requirements.txt
+          playwright install chromium --with-deps
+
+      - name: Restore SQLite enrichment cache
+        uses: actions/cache@v4
+        with:
+          path: data/ludoradar.db
+          key: ludoradar-sqlite-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            ludoradar-sqlite-${{ runner.os }}-
+
+      - name: Run LudoRadar daily watch & static export
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python -m backend.main --sync-myludo --run-once --export-static docs/
+
+      - name: Commit updated static snapshot
+        run: |
+          git config user.name "LudoRadar Bot"
+          git config user.email "bot@ludoradar.local"
+          git add docs/ || true
+          git diff --staged --quiet || git commit -m "chore(watch): mise à jour quotidienne LudoRadar ($(date +'%Y-%m-%d'))"
+          git push || true
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

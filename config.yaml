@@ -1,0 +1,97 @@
+# Configuration LudoRadar — Veille quotidienne de jeux de société (France)
+profile:
+  myludo_url: "https://www.myludo.fr/#!/profil/umamira-15912"
+  username: "umamira-15912"
+  fallback_owned_json: "data/myludo_owned.json"
+  fallback_wishlist_csv: "data/myludo_wishlist.csv"
+
+filters:
+  min_discount_percent: 15
+  max_price_eur: 95
+  exclude_out_of_stock: true
+  include_okkazeo_used: true
+  french_only: true
+  exclude_accessories: true
+  min_affinity_alert_percent: 85
+
+shops:
+  knapix:
+    enabled: true
+    label: "Knapix (Agrégateur)"
+    type: "deals"
+  meeple_malin:
+    enabled: true
+    label: "Meeple Malin"
+    type: "deals"
+  okkazeo:
+    enabled: true
+    label: "Okkazéo (Occasion)"
+    type: "deals"
+  le_passe_temps:
+    enabled: true
+    label: "Le Passe Temps"
+    type: "deals"
+  ludocortex:
+    enabled: true
+    label: "Ludocortex"
+    type: "deals"
+  philibert:
+    enabled: true
+    label: "Philibert"
+    type: "both"
+  esprit_jeu:
+    enabled: true
+    label: "Esprit Jeu"
+    type: "deals"
+  ludum:
+    enabled: true
+    label: "Ludum"
+    type: "both"
+  play_in:
+    enabled: true
+    label: "Play In"
+    type: "both"
+  bcd_jeux:
+    enabled: true
+    label: "BCD Jeux"
+    type: "deals"
+  ultrajeux:
+    enabled: true
+    label: "UltraJeux"
+    type: "deals"
+  myludo_releases:
+    enabled: true
+    label: "MyLudo (Sorties à venir)"
+    type: "upcoming"
+  ludovox:
+    enabled: true
+    label: "LudoVox (RSS Localisations VF)"
+    type: "upcoming"
+
+scraping:
+  request_delay_seconds: 1.5
+  timeout_seconds: 12
+  cache_ttl_hours: 168
+  user_agent: "LudoRadar/1.0 (+personal-boardgame-watch; polite-bot)"
+
+scoring:
+  weights:
+    mechanics: 0.42
+    themes: 0.18
+    authors: 0.20
+    publishers: 0.12
+    player_count: 0.08
+  wishlist_base_score: 88
+  wishlist_desire_multiplier: 1.2
+
+ai:
+  enabled_when_key_present: true
+  provider: "gemini"
+  model: "gemini-4-hydrogen"
+
+notifications:
+  notify_on_wishlist: true
+  notify_on_high_affinity: true
+  high_affinity_threshold: 85
+  telegram_enabled: true
+  discord_enabled: true
