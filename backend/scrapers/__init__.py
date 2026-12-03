@@ -9,6 +9,7 @@ from backend.db import LudoDatabase
 from backend.scrapers.deals import (
     DEDICATED_SHOP_PROMOS,
     KnapixScraper,
+    LePasseTempsScraper,
     LudumPromoScraper,
     MeepleMalinScraper,
     OkkazeoScraper,
@@ -56,6 +57,12 @@ async def run_full_live_scan(config: dict[str, Any], db: LudoDatabase) -> list[d
     if shops_cfg.get("ludum", {}).get("enabled", True):
         deal_tasks.append(
             LudumPromoScraper(rss_feeds=shops_cfg.get("ludum", {}).get("rss_feeds")).scrape(
+                timeout_s, delay_s, wishlist_titles
+            )
+        )
+    if shops_cfg.get("le_passe_temps", {}).get("enabled", True):
+        deal_tasks.append(
+            LePasseTempsScraper(rss_feeds=shops_cfg.get("le_passe_temps", {}).get("rss_feeds")).scrape(
                 timeout_s, delay_s, wishlist_titles
             )
         )

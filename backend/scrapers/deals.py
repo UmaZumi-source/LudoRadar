@@ -717,8 +717,285 @@ class OkkazeoScraper(BaseDealScraper):
             }
 
 
+class LePasseTempsScraper(BaseDealScraper):
+    """Scraper dédié à Le Passe Temps (Toulouse — www.le-passe-temps.com)."""
+
+    source_key = "le_passe_temps"
+    shop_label = "Le Passe Temps"
+    BASE_URL = "https://www.le-passe-temps.com/"
+    CANDIDATE_URLS = (
+        "https://www.le-passe-temps.com/promotions",
+        "https://www.le-passe-temps.com/480-nos-bonnes-affaires",
+    )
+
+    def __init__(self, rss_feeds: list[str] | None = None) -> None:
+        self.rss_feeds = rss_feeds or []
+
+    @staticmethod
+    def _extract_cover(card: Any, page_url: str) -> str:
+        img_el = card.select_one("img")
+        if not img_el:
+            return ""
+        for attr in (
+            "data-full-size-image-url",
+            "data-image-large-src",
+            "data-image-medium-src",
+            "data-image-home-src",
+            "data-original",
+            "data-src",
+            "data-lazy",
+            "src",
+        ):
+            raw = str(img_el.get(attr) or "").strip()
+            if not raw or raw.startswith("data:image") or "blank." in raw.lower():
+                continue
+            return raw if raw.startswith("http") else urljoin(page_url, raw)
+        return ""
+
+    @staticmethod
+    def _is_out_of_stock(card: Any) -> bool:
+        if card.select_one(".out-of-stock, .product-unavailable, .rupture, .sold-out, .product-flag.out_of_stock"):
+            return True
+        flag_text = " ".join(
+            el.get_text(" ", strip=True).lower()
+            for el in card.select(".product-flag, .product-flags, .availability, .stock, .badge")
+        )
+        if any(m in flag_text for m in ("rupture", "hors stock", "indisponible", "épuisé", "epuise")):
+            if "bientôt" not in flag_text and "bientot" not in flag_text:
+                return True
+        return False
+
+    def _parse_cards(self, html: str, page_url: str, seen_urls: set[str]) -> tuple[list[dict[str, Any]], int, str | None]:
+        soup = BeautifulSoup(html, "lxml")
+        cards = soup.select(
+            "article.product-miniature, .js-product-miniature, .product-container, "
+            "li.ajax_block_product, .product-item, .product-card, [itemtype*='schema.org/Product']"
+        )
+        extracted: list[dict[str, Any]] = []
+
+        for card in cards[:48]:
+            if self._is_out_of_stock(card):
+                continue
+
+            title_el = card.select_one(
+                "h2.product-title a, h3.product-title a, .product-title a, "
+                ".product-name a, a.product-name, h2 a, h3 a, .product-card__title"
+            )
+            if not title_el:
+                continue
+
+            visible_title = title_el.get_text(" ", strip=True)
+            attr_title = str(title_el.get("title") or "").strip()
+            title = attr_title if (attr_title and (visible_title.endswith(("...", "…")) or len(attr_title) > len(visible_title))) else visible_title
+            if not title:
+                continue
+
+            href = validate_safe_http_url(urljoin(page_url, str(title_el.get("href") or "")), page_url)
+            if href in seen_urls:
+                continue
+
+            # Extraction prix promo & prix barré (toutes variantes PrestaShop)
+            promo_el = card.select_one(
+                ".product-price-and-shipping .price:not(.regular-price):not(.old-price), "
+                ".current-price .price, .price:not(.regular-price):not(.old-price), "
+                ".product-price, [itemprop='price']"
+            )
+            old_el = card.select_one(".regular-price, .old-price, .price-old, del, s, .was-price")
+            disc_el = card.select_one(
+                ".discount-percentage, .discount-amount, .product-flag.discount, "
+                ".product-flag.on-sale, .reduction_percent, .badge-discount"
+            )
+
+            promo_price = parse_price_eur(
+                (promo_el.get("content") or promo_el.get_text(" ", strip=True)) if promo_el else ""
+            )
+            original_price = parse_price_eur(old_el.get_text(" ", strip=True) if old_el else "")
+
+            # Repli si un conteneur prix contient les deux montants sans classe .regular-price
+            if not (promo_price and original_price and original_price > promo_price):
+                price_box = card.select_one(".product-price-and-shipping, .product-prices, .content_price")
+                if price_box:
+                    box_prices = [
+                        p
+                        for p in (
+                            parse_price_eur(m.group(0))
+                            for m in re.finditer(r"\d+(?:[.,]\d{1,2})?\s*€", price_box.get_text(" ", strip=True))
+                        )
+                        if p
+                    ]
+                    if len(box_prices) >= 2:
+                        lo, hi = min(box_prices), max(box_prices)
+                        if hi > lo:
+                            promo_price, original_price = lo, hi
+
+            discount_pct: int | None = None
+            if promo_price and original_price and original_price > promo_price:
+                discount_pct = max(1, round(((original_price - promo_price) / original_price) * 100))
+            elif promo_price and disc_el:
+                disc_txt = disc_el.get_text(" ", strip=True)
+                pct_m = re.search(r"(\d{1,2})\s*%", disc_txt)
+                if pct_m:
+                    pct_val = int(pct_m.group(1))
+                    if 5 <= pct_val <= 90:
+                        discount_pct = pct_val
+                        original_price = round(promo_price / (1.0 - pct_val / 100.0), 2)
+                else:
+                    amt_val = parse_price_eur(disc_txt)
+                    if amt_val and amt_val > 0.5:
+                        original_price = round(promo_price + amt_val, 2)
+                        discount_pct = max(1, round((amt_val / original_price) * 100))
+
+            if not (promo_price and original_price and discount_pct and original_price > promo_price):
+                continue
+
+            seen_urls.add(href)
+            cover = self._extract_cover(card, page_url)
+            ean = extract_ean_from_text(
+                href + " " + cover + " " + str(card.get("data-ean") or "") + " " + str(card.get("data-gtin") or "")
+            )
+
+            extracted.append(
+                {
+                    "id": make_stable_id(self.source_key, title, self.shop_label),
+                    "title": title,
+                    "ean": ean,
+                    "shop": self.shop_label,
+                    "promoPrice": promo_price,
+                    "originalPrice": original_price,
+                    "discountPercent": discount_pct,
+                    "condition": "neuf",
+                    "inStock": True,
+                    "url": href,
+                    "source": self.source_key,
+                    "scrapedAt": _utc_now(),
+                    "specs": {
+                        "coverUrl": cover if cover.startswith("http") else pick_fallback_cover([], title),
+                        "fallbackCoverUrl": pick_fallback_cover([], title),
+                    },
+                }
+            )
+
+        next_url: str | None = None
+        next_el = soup.select_one("a.next[href], a[rel='next'][href], li.pagination_next a[href]")
+        if next_el:
+            raw_next = str(next_el.get("href") or "").strip()
+            if raw_next and not raw_next.startswith("#") and "javascript:" not in raw_next.lower():
+                candidate_next = validate_safe_http_url(urljoin(page_url, raw_next), "")
+                if candidate_next and candidate_next != page_url:
+                    next_url = candidate_next
+
+        return extracted, len(cards), next_url
+
+    async def scrape(
+        self,
+        timeout_seconds: float = 12.0,
+        delay_seconds: float = 1.0,
+        wishlist_titles: list[str] | None = None,
+    ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        from backend.smart_fetcher import fetch_with_fallbacks
+
+        t0 = time.monotonic()
+        items: list[dict[str, Any]] = []
+        seen_urls: set[str] = set()
+        visited_pages: set[str] = set()
+        last_method = "http_standard"
+        diagnostics: list[str] = []
+
+        try:
+            # 1) Explorer les pages promos / bonnes affaires officielles (avec pagination jusqu'à 2 pages par section)
+            urls_to_check: list[str] = list(self.CANDIDATE_URLS)
+
+            for idx, start_url in enumerate(urls_to_check):
+                if len(items) >= 70:
+                    break
+                current_url: str | None = start_url
+                pages_for_section = 0
+
+                while current_url and pages_for_section < 2 and len(items) < 70:
+                    if current_url in visited_pages:
+                        break
+                    visited_pages.add(current_url)
+                    pages_for_section += 1
+
+                    result = await fetch_with_fallbacks(
+                        current_url,
+                        rss_candidates=self.rss_feeds if (idx == 0 and pages_for_section == 1) else None,
+                        min_delay=max(1.0, delay_seconds * 0.8),
+                        max_delay=max(2.2, delay_seconds + 1.0),
+                    )
+                    last_method = result.method_used
+                    if not result.ok or len(result.content) < 1000:
+                        diagnostics.append(f"{current_url} -> {result.method_used} ({result.status_code})")
+                        break
+
+                    found, raw_cards, next_url = self._parse_cards(result.content, current_url, seen_urls)
+                    items.extend(found)
+                    diagnostics.append(f"{current_url} -> {len(found)}/{raw_cards}")
+                    current_url = next_url if found else None
+
+            # 2) Repli découverte dynamique depuis l'accueil si les URLs connues ont changé
+            if not items:
+                home_res = await fetch_with_fallbacks(
+                    self.BASE_URL,
+                    min_delay=max(1.0, delay_seconds * 0.8),
+                    max_delay=max(2.2, delay_seconds + 1.0),
+                )
+                last_method = home_res.method_used
+                if home_res.ok and len(home_res.content) >= 1000:
+                    home_soup = BeautifulSoup(home_res.content, "lxml")
+                    discovered: list[str] = []
+                    for a in home_soup.select("a[href]"):
+                        href_raw = str(a.get("href") or "").strip()
+                        label = a.get_text(" ", strip=True).lower()
+                        combined = f"{href_raw.lower()} {label}"
+                        if any(k in combined for k in ("bonne", "promo", "destock", "solde", "prix-bas", "bons-plans")):
+                            full = validate_safe_http_url(urljoin(self.BASE_URL, href_raw), "")
+                            if (
+                                full
+                                and "le-passe-temps.com" in full
+                                and full not in visited_pages
+                                and full not in discovered
+                            ):
+                                discovered.append(full)
+                    for d_url in discovered[:2]:
+                        visited_pages.add(d_url)
+                        d_res = await fetch_with_fallbacks(
+                            d_url,
+                            min_delay=max(1.0, delay_seconds * 0.8),
+                            max_delay=max(2.2, delay_seconds + 1.0),
+                        )
+                        last_method = d_res.method_used
+                        if d_res.ok and len(d_res.content) >= 1000:
+                            found, raw_cards, _ = self._parse_cards(d_res.content, d_url, seen_urls)
+                            items.extend(found)
+                            diagnostics.append(f"{d_url} -> {len(found)}/{raw_cards}")
+
+            logger.info("Le Passe Temps diagnostics: %s", "; ".join(diagnostics))
+            return items, {
+                "source": self.shop_label,
+                "category": "deals",
+                "status": "ok" if items else "fallback",
+                "itemsFound": len(items),
+                "durationMs": int((time.monotonic() - t0) * 1000),
+                "message": (
+                    f"[{last_method}] {len(items)} promotions extraites sur le-passe-temps.com"
+                    if items
+                    else f"[{last_method}] Aucune promo extraite sur le-passe-temps.com ({'; '.join(diagnostics[:3])})"
+                ),
+            }
+        except Exception as exc:
+            logger.warning("Le Passe Temps erreur : %s", exc)
+            return [], {
+                "source": self.shop_label,
+                "category": "deals",
+                "status": "fallback",
+                "itemsFound": 0,
+                "durationMs": int((time.monotonic() - t0) * 1000),
+                "message": f"[blocked] Erreur Le Passe Temps ({exc})",
+            }
+
+
 DEDICATED_SHOP_PROMOS: list[tuple[str, str, str]] = [
-    ("le_passe_temps", "Le Passe Temps", "https://www.lepassetemps.com/promotions"),
     ("ludocortex", "Ludocortex", "https://www.ludocortex.fr/fr/promotions"),
     ("esprit_jeu", "Esprit Jeu", "https://www.espritjeu.com/promotions.html"),
     ("bcd_jeux", "BCD Jeux", "https://www.bcd-jeux.fr/promotions"),

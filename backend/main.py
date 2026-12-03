@@ -382,6 +382,9 @@ async def export_static_site(payload: dict[str, Any], export_static_dir: Path) -
         "www.philibertnet.com",
         "www.agorajeux.com",
         "www.ludum.fr",
+        "www.le-passe-temps.com",
+        "le-passe-temps.com",
+        "www.bcd-jeux.fr",
     }
 
     async with httpx.AsyncClient(
