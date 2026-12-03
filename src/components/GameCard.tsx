@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Calendar,
@@ -10,6 +10,7 @@ import {
   Sparkles,
   Star,
   Tag,
+  Trash2,
   Users,
 } from 'lucide-react';
 import type { DealItem, UpcomingRelease } from '../types.ts';
@@ -113,6 +114,208 @@ function AffinityRing({ score, isWishlist }: { score: number; isWishlist: boolea
   );
 }
 
+const SWIPE_REVEAL_WIDTH = 84;
+const SWIPE_OPEN_THRESHOLD = 52;
+const SWIPE_DISMISS_RATIO = 0.45;
+const SWIPE_EXIT_MS = 190;
+
+interface SwipeableCardWrapperProps {
+  onDismiss?: () => void;
+  children: ReactNode;
+}
+
+function SwipeableCardWrapper({ onDismiss, children }: SwipeableCardWrapperProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const startXRef = useRef(0);
+  const startYRef = useRef(0);
+  const startOffsetRef = useRef(0);
+  const directionRef = useRef<'undecided' | 'horizontal' | 'vertical'>('undecided');
+  const suppressClickUntilRef = useRef(0);
+  const exitTimerRef = useRef<number | null>(null);
+
+  const [offsetX, setOffsetX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (exitTimerRef.current !== null) {
+        window.clearTimeout(exitTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Referme la carte si l'utilisateur touche ailleurs sur l'écran alors que le bouton est dévoilé
+  useEffect(() => {
+    if (offsetX >= 0 || isDragging || isExiting) return;
+    const handleOutsideTouch = (event: TouchEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOffsetX(0);
+      }
+    };
+    document.addEventListener('touchstart', handleOutsideTouch, { passive: true });
+    return () => document.removeEventListener('touchstart', handleOutsideTouch);
+  }, [offsetX, isDragging, isExiting]);
+
+  if (!onDismiss) {
+    return <>{children}</>;
+  }
+
+  const triggerExitDismiss = () => {
+    if (isExiting) return;
+    const width = containerRef.current?.offsetWidth || 360;
+    setIsDragging(false);
+    setIsExiting(true);
+    setOffsetX(-(width + 32));
+    exitTimerRef.current = window.setTimeout(() => {
+      onDismiss();
+    }, SWIPE_EXIT_MS);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (isExiting) return;
+    if (typeof window !== 'undefined' && window.innerWidth >= 640) return;
+    if (e.touches.length !== 1) return;
+
+    startXRef.current = e.touches[0].clientX;
+    startYRef.current = e.touches[0].clientY;
+    startOffsetRef.current = offsetX;
+    directionRef.current = 'undecided';
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (isExiting) return;
+    if (typeof window !== 'undefined' && window.innerWidth >= 640) return;
+    if (directionRef.current === 'vertical') return;
+    if (e.touches.length !== 1) return;
+
+    const dx = e.touches[0].clientX - startXRef.current;
+    const dy = e.touches[0].clientY - startYRef.current;
+
+    if (directionRef.current === 'undecided') {
+      if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+        directionRef.current = 'vertical';
+        return;
+      }
+      if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        // Ne pas bloquer un glissement vers la droite si la carte est déjà fermée
+        if (startOffsetRef.current === 0 && dx > 0) {
+          directionRef.current = 'vertical';
+          return;
+        }
+        directionRef.current = 'horizontal';
+        setIsDragging(true);
+      } else {
+        return;
+      }
+    }
+
+    const width = containerRef.current?.offsetWidth || 360;
+    const nextX = Math.max(-width, Math.min(0, startOffsetRef.current + dx));
+    setOffsetX(nextX);
+  };
+
+  const handleTouchEnd = () => {
+    if (isExiting) return;
+    const wasHorizontal = directionRef.current === 'horizontal';
+    directionRef.current = 'undecided';
+
+    if (!wasHorizontal) return;
+
+    suppressClickUntilRef.current = Date.now() + 350;
+    setIsDragging(false);
+
+    const width = containerRef.current?.offsetWidth || 360;
+    const absOffset = Math.abs(offsetX);
+
+    // Glissement long (> 45 % de la largeur) : masquage direct avec animation de sortie
+    if (absOffset > width * SWIPE_DISMISS_RATIO) {
+      triggerExitDismiss();
+      return;
+    }
+
+    // Si déjà ouverte et glissement vers la droite, refermer
+    if (startOffsetRef.current < 0 && offsetX > startOffsetRef.current + 20) {
+      setOffsetX(0);
+      return;
+    }
+
+    // Glissement court (~80 px) : reste ouverte sur le bouton rouge
+    if (absOffset >= SWIPE_OPEN_THRESHOLD) {
+      setOffsetX(-SWIPE_REVEAL_WIDTH);
+    } else {
+      setOffsetX(0);
+    }
+  };
+
+  const handleForegroundClickCapture = (e: React.MouseEvent) => {
+    if (Date.now() < suppressClickUntilRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    if (offsetX < 0 && !isExiting) {
+      e.preventDefault();
+      e.stopPropagation();
+      setOffsetX(0);
+    }
+  };
+
+  const cardWidth = containerRef.current?.offsetWidth || 360;
+  const isPastAutoDismiss = Math.abs(offsetX) > cardWidth * SWIPE_DISMISS_RATIO;
+  const showBackdrop = offsetX < 0 || isExiting;
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative rounded-2xl overflow-hidden sm:overflow-visible min-w-0 h-full ${
+        isExiting ? 'transition-opacity duration-200 opacity-0' : ''
+      }`}
+    >
+      {/* Fond rouge révélé derrière la carte à droite sur mobile (< sm) */}
+      {showBackdrop ? (
+        <div
+          className={`sm:hidden absolute inset-0 rounded-2xl flex items-center justify-end transition-colors duration-150 ${
+            isPastAutoDismiss ? 'bg-rose-500' : 'bg-rose-600'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              triggerExitDismiss();
+            }}
+            aria-label="Masquer cette offre"
+            className="w-[84px] h-full flex flex-col items-center justify-center gap-1 text-white active:bg-rose-700 cursor-pointer shrink-0 select-none"
+          >
+            <Trash2
+              className={`w-5 h-5 transition-transform duration-150 ${
+                isPastAutoDismiss ? 'scale-115' : 'scale-100'
+              }`}
+            />
+            <span className="text-[11px] font-bold tracking-tight">Masquer</span>
+          </button>
+        </div>
+      ) : null}
+
+      {/* Carte au premier plan (touch-pan-y préserve le scroll vertical iOS) */}
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+        onClickCapture={handleForegroundClickCapture}
+        style={offsetX !== 0 ? { transform: `translateX(${offsetX}px)` } : undefined}
+        className={`relative z-10 h-full touch-pan-y ${
+          isDragging ? '' : 'transition-transform duration-200 ease-out'
+        }`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export function GameCard(props: GameCardProps) {
   const {
     kind,
@@ -185,13 +388,14 @@ export function GameCard(props: GameCardProps) {
   // Tablette / Desktop (sm+) : carte vitrine verticale avec grande jaquette
   if (density === 'visual') {
     return (
-      <article
-        className={`group flex flex-row sm:flex-col rounded-2xl bg-[#111827] border transition-all duration-200 overflow-hidden shadow-md sm:hover:shadow-xl sm:hover:-translate-y-0.5 min-w-0 ${
-          isPinned
-            ? 'border-amber-400/60 hover:border-amber-400/80'
-            : 'border-slate-800/90 hover:border-slate-600/90'
-        }`}
-      >
+      <SwipeableCardWrapper onDismiss={onDismiss}>
+        <article
+          className={`group h-full flex flex-row sm:flex-col rounded-2xl bg-[#111827] border transition-all duration-200 overflow-hidden shadow-md sm:hover:shadow-xl sm:hover:-translate-y-0.5 min-w-0 ${
+            isPinned
+              ? 'border-amber-400/60 hover:border-amber-400/80'
+              : 'border-slate-800/90 hover:border-slate-600/90'
+          }`}
+        >
         {/* Vignette mobile / Grande jaquette desktop */}
         <div
           role="button"
@@ -468,6 +672,7 @@ export function GameCard(props: GameCardProps) {
           </div>
         </div>
       </article>
+      </SwipeableCardWrapper>
     );
   }
 
@@ -480,13 +685,14 @@ export function GameCard(props: GameCardProps) {
         : 'text-slate-300';
 
   return (
-    <article
-      className={`group flex flex-col sm:flex-row gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#111827] border transition-colors duration-150 min-w-0 ${
-        isPinned
-          ? 'border-amber-400/60 hover:border-amber-400/80'
-          : 'border-slate-800/90 hover:border-slate-700'
-      }`}
-    >
+    <SwipeableCardWrapper onDismiss={onDismiss}>
+      <article
+        className={`group flex flex-col sm:flex-row gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#111827] border transition-colors duration-150 min-w-0 ${
+          isPinned
+            ? 'border-amber-400/60 hover:border-amber-400/80'
+            : 'border-slate-800/90 hover:border-slate-700'
+        }`}
+      >
       {/* Jaquette agrandie et non coupée */}
       <div
         role="button"
@@ -729,5 +935,6 @@ export function GameCard(props: GameCardProps) {
         </div>
       </div>
     </article>
+    </SwipeableCardWrapper>
   );
 }

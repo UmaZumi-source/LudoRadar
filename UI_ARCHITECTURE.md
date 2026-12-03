@@ -158,10 +158,15 @@ flowchart TD
 
 Reçoit `kind`, `item`, `density`, `aiAvailable`, `isNew`, `isPinned`, `onTogglePin`, `onDismiss`, `onRequestAiExplain`, `onOpenDetail`.
 
-1. **Mode `visual` (par défaut) :**
-   - **Mobile (`< sm`) — Carte horizontale compacte (`flex-row`) :** vignette gauche (`104px`, `-XX%` + pilule affinité), colonne droite avec date de sortie (si `upcoming`), badge cyan `Nouveau` (si nouveau), titre + bouton `Pin`, specs, badges Wishlist/Extension, encadré `matchReason`, prix + boutique (+ indicateur `+N` si multi-boutiques) + CTA `Offre ↗` / `Voir ↗`.
-   - **Tablette / Desktop (`sm+`) — Carte vitrine verticale (`flex-col`) :** grande jaquette (`h-56`) avec badges promo/date/`Nouveau`/Wishlist + `AffinityRing` + Extension/BGG, bouton `Pin` à côté du titre, et action secondaire `EyeOff` (masquer) au survol dans le pied de carte.
-2. **Mode `detailed` (`Fiches`) :** fiche complète avec badge `Nouveau`, bouton `Pin`, bouton `Masquer` (`EyeOff`), résumé VF et bouton optionnel `IA`.
+- **Geste tactile mobile (`SwipeableCardWrapper`, `< sm`) :**
+  - Glissement vers la gauche (`touch-action: pan-y`, verrouillage horizontal uniquement si `|deltaX| > 12` et `|deltaX| > |deltaY| * 1.5`) révélant derrière la carte un fond rouge (`bg-rose-600`) avec icône `Trash2` + libellé `Masquer`.
+  - **Glissement court (~84 px) :** la carte reste ouverte sur le bouton rouge (tap poubelle → `onDismiss()`, tap ailleurs ou glissement droite → referme la carte).
+  - **Glissement long (> 45 % de la largeur) :** déclenche directement `onDismiss()` après une courte animation de sortie vers la gauche.
+  - Supprime les clics parasites post-swipe pour éviter l'ouverture involontaire de `GameDetailModal`. L'offre masquée reste restaurable en bas de grille (`dismissedIds`).
+- **Mode `visual` (par défaut) :**
+  - **Mobile (`< sm`) — Carte horizontale compacte (`flex-row`) :** vignette gauche (`104px`, `-XX%` + pilule affinité), colonne droite avec date de sortie (si `upcoming`), badge cyan `Nouveau` (si nouveau), titre + bouton `Pin`, specs, badges Wishlist/Extension, encadré `matchReason`, prix + boutique (+ indicateur `+N` si multi-boutiques) + CTA `Offre ↗` / `Voir ↗`.
+  - **Tablette / Desktop (`sm+`) — Carte vitrine verticale (`flex-col`) :** grande jaquette (`h-56`) avec badges promo/date/`Nouveau`/Wishlist + `AffinityRing` + Extension/BGG, bouton `Pin` à côté du titre, et action secondaire `EyeOff` (masquer) au survol dans le pied de carte.
+- **Mode `detailed` (`Fiches`) :** fiche complète avec badge `Nouveau`, bouton `Pin`, bouton `Masquer` (`EyeOff`), résumé VF et bouton optionnel `IA` (également compatible swipe-left-to-dismiss sur mobile).
 
 ---
 
