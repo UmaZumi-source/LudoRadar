@@ -753,57 +753,102 @@ class LePasseTempsScraper(BaseDealScraper):
         return ""
 
     @staticmethod
-    def _is_out_of_stock(card: Any) -> bool:
-        if card.select_one(".out-of-stock, .product-unavailable, .rupture, .sold-out, .product-flag.out_of_stock"):
-            return True
+    def _is_hidden_el(el: Any) -> bool:
+        classes = " ".join(el.get("class") or []).lower()
+        style = str(el.get("style") or "").replace(" ", "").lower()
+        return any(c in classes.split() for c in ("d-none", "hidden", "hide", "sr-only")) or "display:none" in style
+
+    @classmethod
+    def _is_out_of_stock(cls, card: Any) -> bool:
+        for el in card.select(".out-of-stock, .product-unavailable, .rupture, .sold-out, .product-flag.out_of_stock"):
+            if not cls._is_hidden_el(el):
+                return True
         flag_text = " ".join(
             el.get_text(" ", strip=True).lower()
-            for el in card.select(".product-flag, .product-flags, .availability, .stock, .badge")
+            for el in card.select(".product-flag, .product-flags, .availability, .stock")
+            if not cls._is_hidden_el(el)
         )
         if any(m in flag_text for m in ("rupture", "hors stock", "indisponible", "épuisé", "epuise")):
             if "bientôt" not in flag_text and "bientot" not in flag_text:
                 return True
         return False
 
-    def _parse_cards(self, html: str, page_url: str, seen_urls: set[str]) -> tuple[list[dict[str, Any]], int, str | None]:
+    def _parse_cards(self, html: str, page_url: str, seen_urls: set[str]) -> tuple[list[dict[str, Any]], int, str | None, str]:
         soup = BeautifulSoup(html, "lxml")
-        cards = soup.select(
-            "article.product-miniature, .js-product-miniature, .product-container, "
-            "li.ajax_block_product, .product-item, .product-card, [itemtype*='schema.org/Product']"
-        )
+        cards: list[Any] = []
+        matched_selector = "none"
+        for selector in (
+            "article.product-miniature",
+            ".js-product-miniature",
+            "li.ajax_block_product",
+            ".product-container",
+            ".product-item",
+            ".product-card",
+            "[itemtype*='schema.org/Product']",
+        ):
+            found_cards = soup.select(selector)
+            if found_cards:
+                cards = found_cards
+                matched_selector = selector
+                break
+
         extracted: list[dict[str, Any]] = []
+        skip_oos = 0
+        skip_title = 0
+        skip_price = 0
 
-        for card in cards[:48]:
+        for card in cards[:60]:
             if self._is_out_of_stock(card):
+                skip_oos += 1
                 continue
 
+            # Extraction titre + lien (gère <h2><a>, <a><h2>, <h4>, .product-title, img[alt])
             title_el = card.select_one(
-                "h2.product-title a, h3.product-title a, .product-title a, "
-                ".product-name a, a.product-name, h2 a, h3 a, .product-card__title"
+                "h2.product-title a[href], h3.product-title a[href], h4.product-title a[href], "
+                ".product-title a[href], .product-name a[href], a.product-name[href], a.product-title[href], "
+                "h2 a[href], h3 a[href], h4 a[href], .product-card__title"
             )
+            link_el = title_el if (title_el and title_el.name == "a" and title_el.get("href")) else None
+
             if not title_el:
+                title_el = card.select_one(".product-title, .product-name, [itemprop='name'], h2, h3, h4, h5, .title")
+                if title_el:
+                    link_el = title_el.find_parent("a", href=True) or title_el.select_one("a[href]")
+
+            if not link_el:
+                link_el = card.select_one("a[href*='.html'], a.thumbnail[href], a.product_img_link[href], a[href]")
+
+            visible_title = title_el.get_text(" ", strip=True) if title_el else ""
+            attr_title = str((title_el.get("title") if title_el else "") or (link_el.get("title") if link_el else "") or "").strip()
+            if not visible_title and not attr_title:
+                img_for_alt = card.select_one("img[alt]")
+                if img_for_alt:
+                    visible_title = str(img_for_alt.get("alt") or "").strip()
+
+            title = (
+                attr_title
+                if (attr_title and (not visible_title or visible_title.endswith(("...", "…")) or len(attr_title) > len(visible_title)))
+                else visible_title
+            )
+            raw_href = str(link_el.get("href") or "").strip() if link_el else ""
+            if not title or not raw_href:
+                skip_title += 1
                 continue
 
-            visible_title = title_el.get_text(" ", strip=True)
-            attr_title = str(title_el.get("title") or "").strip()
-            title = attr_title if (attr_title and (visible_title.endswith(("...", "…")) or len(attr_title) > len(visible_title))) else visible_title
-            if not title:
-                continue
-
-            href = validate_safe_http_url(urljoin(page_url, str(title_el.get("href") or "")), page_url)
+            href = validate_safe_http_url(urljoin(page_url, raw_href), page_url)
             if href in seen_urls:
                 continue
 
-            # Extraction prix promo & prix barré (toutes variantes PrestaShop)
+            # Extraction prix promo & prix barré (toutes variantes PrestaShop + repli texte complet de la carte)
             promo_el = card.select_one(
                 ".product-price-and-shipping .price:not(.regular-price):not(.old-price), "
                 ".current-price .price, .price:not(.regular-price):not(.old-price), "
                 ".product-price, [itemprop='price']"
             )
-            old_el = card.select_one(".regular-price, .old-price, .price-old, del, s, .was-price")
+            old_el = card.select_one(".regular-price, .old-price, .price-old, del, s, .was-price, .line-through")
             disc_el = card.select_one(
                 ".discount-percentage, .discount-amount, .product-flag.discount, "
-                ".product-flag.on-sale, .reduction_percent, .badge-discount"
+                ".product-flag.on-sale, .reduction_percent, .badge-discount, .promo-badge"
             )
 
             promo_price = parse_price_eur(
@@ -811,41 +856,61 @@ class LePasseTempsScraper(BaseDealScraper):
             )
             original_price = parse_price_eur(old_el.get_text(" ", strip=True) if old_el else "")
 
-            # Repli si un conteneur prix contient les deux montants sans classe .regular-price
+            # Repli 1 : scanner tous les prix € dans le bloc prix ou dans la carte entière
             if not (promo_price and original_price and original_price > promo_price):
-                price_box = card.select_one(".product-price-and-shipping, .product-prices, .content_price")
-                if price_box:
-                    box_prices = [
+                price_scope = card.select_one(
+                    ".product-price-and-shipping, .product-prices, .content_price, .prices, .price-box"
+                ) or card
+                scope_text = price_scope.get_text(" ", strip=True)
+                all_prices = sorted(
+                    {
                         p
                         for p in (
                             parse_price_eur(m.group(0))
-                            for m in re.finditer(r"\d+(?:[.,]\d{1,2})?\s*€", price_box.get_text(" ", strip=True))
+                            for m in re.finditer(r"(?:\d+(?:[.,]\d{1,2})?\s*€|€\s*\d+(?:[.,]\d{1,2})?)", scope_text)
                         )
                         if p
-                    ]
-                    if len(box_prices) >= 2:
-                        lo, hi = min(box_prices), max(box_prices)
-                        if hi > lo:
-                            promo_price, original_price = lo, hi
+                    }
+                )
+                if len(all_prices) < 2 and price_scope is not card:
+                    card_text = card.get_text(" ", strip=True)
+                    all_prices = sorted(
+                        {
+                            p
+                            for p in (
+                                parse_price_eur(m.group(0))
+                                for m in re.finditer(r"(?:\d+(?:[.,]\d{1,2})?\s*€|€\s*\d+(?:[.,]\d{1,2})?)", card_text)
+                            )
+                            if p
+                        }
+                    )
+                if len(all_prices) >= 2:
+                    promo_price, original_price = all_prices[0], all_prices[-1]
+                elif len(all_prices) == 1 and not promo_price:
+                    promo_price = all_prices[0]
 
             discount_pct: int | None = None
             if promo_price and original_price and original_price > promo_price:
                 discount_pct = max(1, round(((original_price - promo_price) / original_price) * 100))
-            elif promo_price and disc_el:
-                disc_txt = disc_el.get_text(" ", strip=True)
-                pct_m = re.search(r"(\d{1,2})\s*%", disc_txt)
+            elif promo_price:
+                disc_txt = disc_el.get_text(" ", strip=True) if disc_el else card.get_text(" ", strip=True)
+                pct_m = re.search(r"-\s*(\d{1,2})\s*%", disc_txt)
+                if not pct_m and disc_el:
+                    pct_m = re.search(r"(\d{1,2})\s*%", disc_txt)
                 if pct_m:
                     pct_val = int(pct_m.group(1))
                     if 5 <= pct_val <= 90:
                         discount_pct = pct_val
                         original_price = round(promo_price / (1.0 - pct_val / 100.0), 2)
                 else:
-                    amt_val = parse_price_eur(disc_txt)
+                    amt_m = re.search(r"-\s*(\d+(?:[.,]\d{1,2})?)\s*€", disc_txt)
+                    amt_val = parse_price_eur(amt_m.group(1)) if amt_m else None
                     if amt_val and amt_val > 0.5:
                         original_price = round(promo_price + amt_val, 2)
                         discount_pct = max(1, round((amt_val / original_price) * 100))
 
             if not (promo_price and original_price and discount_pct and original_price > promo_price):
+                skip_price += 1
                 continue
 
             seen_urls.add(href)
@@ -875,6 +940,18 @@ class LePasseTempsScraper(BaseDealScraper):
                 }
             )
 
+        if cards and not extracted:
+            sample_html = re.sub(r"\s+", " ", str(cards[0]))[:700]
+            logger.info(
+                "Le Passe Temps debug (%s, sel=%s, oos=%d, no_title=%d, no_price=%d): %s",
+                page_url,
+                matched_selector,
+                skip_oos,
+                skip_title,
+                skip_price,
+                sample_html,
+            )
+
         next_url: str | None = None
         next_el = soup.select_one("a.next[href], a[rel='next'][href], li.pagination_next a[href]")
         if next_el:
@@ -884,7 +961,8 @@ class LePasseTempsScraper(BaseDealScraper):
                 if candidate_next and candidate_next != page_url:
                     next_url = candidate_next
 
-        return extracted, len(cards), next_url
+        diag = f"sel={matched_selector},oos={skip_oos},title={skip_title},price={skip_price}"
+        return extracted, len(cards), next_url, diag
 
     async def scrape(
         self,
@@ -928,9 +1006,9 @@ class LePasseTempsScraper(BaseDealScraper):
                         diagnostics.append(f"{current_url} -> {result.method_used} ({result.status_code})")
                         break
 
-                    found, raw_cards, next_url = self._parse_cards(result.content, current_url, seen_urls)
+                    found, raw_cards, next_url, diag = self._parse_cards(result.content, current_url, seen_urls)
                     items.extend(found)
-                    diagnostics.append(f"{current_url} -> {len(found)}/{raw_cards}")
+                    diagnostics.append(f"{current_url} -> {len(found)}/{raw_cards} ({diag})")
                     current_url = next_url if found else None
 
             # 2) Repli découverte dynamique depuis l'accueil si les URLs connues ont changé
@@ -948,11 +1026,12 @@ class LePasseTempsScraper(BaseDealScraper):
                         href_raw = str(a.get("href") or "").strip()
                         label = a.get_text(" ", strip=True).lower()
                         combined = f"{href_raw.lower()} {label}"
-                        if any(k in combined for k in ("bonne", "promo", "destock", "solde", "prix-bas", "bons-plans")):
+                        if any(k in combined for k in ("bonnes-affaires", "bonnes affaires", "promotion", "destock", "solde", "bons-plans")):
                             full = validate_safe_http_url(urljoin(self.BASE_URL, href_raw), "")
                             if (
                                 full
                                 and "le-passe-temps.com" in full
+                                and not full.endswith(".html")
                                 and full not in visited_pages
                                 and full not in discovered
                             ):
@@ -966,9 +1045,9 @@ class LePasseTempsScraper(BaseDealScraper):
                         )
                         last_method = d_res.method_used
                         if d_res.ok and len(d_res.content) >= 1000:
-                            found, raw_cards, _ = self._parse_cards(d_res.content, d_url, seen_urls)
+                            found, raw_cards, _, diag = self._parse_cards(d_res.content, d_url, seen_urls)
                             items.extend(found)
-                            diagnostics.append(f"{d_url} -> {len(found)}/{raw_cards}")
+                            diagnostics.append(f"{d_url} -> {len(found)}/{raw_cards} ({diag})")
 
             logger.info("Le Passe Temps diagnostics: %s", "; ".join(diagnostics))
             return items, {
@@ -980,7 +1059,7 @@ class LePasseTempsScraper(BaseDealScraper):
                 "message": (
                     f"[{last_method}] {len(items)} promotions extraites sur le-passe-temps.com"
                     if items
-                    else f"[{last_method}] Aucune promo extraite sur le-passe-temps.com ({'; '.join(diagnostics[:3])})"
+                    else f"[{last_method}] Aucune promo extraite sur le-passe-temps.com ({'; '.join(diagnostics[:2])})"
                 ),
             }
         except Exception as exc:
