@@ -3,8 +3,10 @@ import {
   ArrowUpRight,
   Calendar,
   Clock,
+  EyeOff,
   Layers,
   Loader2,
+  Pin,
   Sparkles,
   Star,
   Tag,
@@ -17,6 +19,10 @@ export type CardDensity = 'visual' | 'detailed';
 interface BaseCardProps {
   density?: CardDensity;
   aiAvailable: boolean;
+  isNew?: boolean;
+  isPinned?: boolean;
+  onTogglePin?: () => void;
+  onDismiss?: () => void;
   onRequestAiExplain: (kind: 'deal' | 'upcoming', id: string) => Promise<void>;
   onOpenDetail?: (kind: 'deal' | 'upcoming', item: DealItem | UpcomingRelease, resolvedCover: string) => void;
 }
@@ -108,7 +114,18 @@ function AffinityRing({ score, isWishlist }: { score: number; isWishlist: boolea
 }
 
 export function GameCard(props: GameCardProps) {
-  const { kind, item, density = 'visual', aiAvailable, onRequestAiExplain, onOpenDetail } = props;
+  const {
+    kind,
+    item,
+    density = 'visual',
+    aiAvailable,
+    isNew = false,
+    isPinned = false,
+    onTogglePin,
+    onDismiss,
+    onRequestAiExplain,
+    onOpenDetail,
+  } = props;
   const resolvedInitial = resolveCoverUrl(item.specs.coverUrl, item.specs.fallbackCoverUrl);
   const [imgSrc, setImgSrc] = useState(resolvedInitial);
   const [imgFailed, setImgFailed] = useState(false);
@@ -120,8 +137,11 @@ export function GameCard(props: GameCardProps) {
   }, [item.specs.coverUrl, item.specs.fallbackCoverUrl]);
 
   const handleImageError = () => {
-    if (imgSrc !== item.specs.fallbackCoverUrl && item.specs.fallbackCoverUrl) {
-      setImgSrc(item.specs.fallbackCoverUrl);
+    const safeFallback = item.specs.fallbackCoverUrl?.startsWith('/')
+      ? `.${item.specs.fallbackCoverUrl}`
+      : item.specs.fallbackCoverUrl;
+    if (imgSrc !== safeFallback && safeFallback) {
+      setImgSrc(safeFallback);
     } else {
       setImgFailed(true);
     }
@@ -137,9 +157,20 @@ export function GameCard(props: GameCardProps) {
     }
   };
 
+  const handlePinClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onTogglePin?.();
+  };
+
+  const handleDismissClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onDismiss?.();
+  };
+
   const isDeal = kind === 'deal';
   const deal = isDeal ? (item as DealItem) : null;
   const upcoming = !isDeal ? (item as UpcomingRelease) : null;
+  const otherOffersCount = deal?.otherOffers?.length ?? 0;
 
   const affinityBadgeClasses = item.isWishlist
     ? 'bg-amber-400/95 text-slate-950 border-amber-300/60'
@@ -154,7 +185,13 @@ export function GameCard(props: GameCardProps) {
   // Tablette / Desktop (sm+) : carte vitrine verticale avec grande jaquette
   if (density === 'visual') {
     return (
-      <article className="group flex flex-row sm:flex-col rounded-2xl bg-[#111827] border border-slate-800/90 hover:border-slate-600/90 transition-all duration-200 overflow-hidden shadow-md sm:hover:shadow-xl sm:hover:-translate-y-0.5 min-w-0">
+      <article
+        className={`group flex flex-row sm:flex-col rounded-2xl bg-[#111827] border transition-all duration-200 overflow-hidden shadow-md sm:hover:shadow-xl sm:hover:-translate-y-0.5 min-w-0 ${
+          isPinned
+            ? 'border-amber-400/60 hover:border-amber-400/80'
+            : 'border-slate-800/90 hover:border-slate-600/90'
+        }`}
+      >
         {/* Vignette mobile / Grande jaquette desktop */}
         <div
           role="button"
@@ -194,7 +231,7 @@ export function GameCard(props: GameCardProps) {
             </div>
           )}
 
-          {/* Badge promo / date haut gauche */}
+          {/* Badge promo / date / nouveau haut gauche */}
           <div className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 z-20 flex flex-col gap-1 items-start max-w-[calc(100%-12px)] sm:max-w-[70%]">
             {isDeal && deal ? (
               <span className="px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-emerald-600 text-white font-mono text-[11px] sm:text-xs font-bold tabular-nums shadow-lg">
@@ -204,6 +241,12 @@ export function GameCard(props: GameCardProps) {
               <span className="hidden sm:inline-flex px-2.5 py-1 rounded-lg bg-sky-600/95 text-white font-mono text-[11px] font-semibold shadow-lg items-center gap-1 max-w-full">
                 <Calendar className="w-3 h-3 shrink-0" />
                 <span className="truncate">{upcoming.releaseDate}</span>
+              </span>
+            ) : null}
+
+            {isNew ? (
+              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-cyan-500/90 text-slate-950 text-[10px] font-bold tracking-wide uppercase shadow-md">
+                Nouveau
               </span>
             ) : null}
 
@@ -263,22 +306,52 @@ export function GameCard(props: GameCardProps) {
         {/* Corps compact & lisible */}
         <div className="flex-1 min-w-0 p-3 sm:p-3.5 sm:pt-2.5 flex flex-col justify-between gap-2">
           <div className="space-y-1.5 sm:space-y-2 min-w-0">
-            {upcoming ? (
-              <div className="sm:hidden inline-flex items-center gap-1 text-xs font-mono font-semibold text-sky-400">
-                <Calendar className="w-3 h-3 shrink-0" />
-                <span className="truncate">{upcoming.releaseDate}</span>
+            {/* Mobile : date sortie + badge Nouveau en tête */}
+            {(upcoming || isNew) ? (
+              <div className="sm:hidden flex items-center justify-between gap-1.5 min-w-0">
+                {upcoming ? (
+                  <div className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-sky-400 min-w-0">
+                    <Calendar className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{upcoming.releaseDate}</span>
+                  </div>
+                ) : (
+                  <span />
+                )}
+                {isNew ? (
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold uppercase tracking-wide shrink-0">
+                    Nouveau
+                  </span>
+                ) : null}
               </div>
             ) : null}
 
-            <button
-              type="button"
-              onClick={() => onOpenDetail?.(kind, item, imgSrc)}
-              className="text-left block w-full cursor-pointer min-w-0"
-            >
-              <h3 className="text-[15px] font-bold leading-snug text-slate-50 group-hover:text-amber-300 transition-colors line-clamp-2 break-words">
-                {item.title}
-              </h3>
-            </button>
+            <div className="flex items-start justify-between gap-1.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => onOpenDetail?.(kind, item, imgSrc)}
+                className="text-left block flex-1 min-w-0 cursor-pointer"
+              >
+                <h3 className="text-[15px] font-bold leading-snug text-slate-50 group-hover:text-amber-300 transition-colors line-clamp-2 break-words">
+                  {item.title}
+                </h3>
+              </button>
+
+              {onTogglePin ? (
+                <button
+                  type="button"
+                  onClick={handlePinClick}
+                  aria-label={isPinned ? 'Retirer des épinglés' : 'Épingler ce jeu'}
+                  title={isPinned ? 'Retirer des épinglés' : 'Épingler ce jeu'}
+                  className={`p-1.5 -mt-0.5 -mr-1 rounded-lg transition-colors shrink-0 cursor-pointer ${
+                    isPinned
+                      ? 'text-amber-400 bg-amber-400/15'
+                      : 'text-slate-500 hover:text-slate-200 hover:bg-slate-800/70'
+                  }`}
+                >
+                  <Pin className={`w-3.5 h-3.5 ${isPinned ? 'fill-amber-400' : ''}`} />
+                </button>
+              ) : null}
+            </div>
 
             {/* Specs compactes et lisibles */}
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[11px] text-slate-400 font-mono tabular-nums">
@@ -339,7 +412,7 @@ export function GameCard(props: GameCardProps) {
             </button>
           </div>
 
-          {/* Pied de carte : Prix + Boutique + CTA */}
+          {/* Pied de carte : Prix + Boutique + Actions */}
           <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80 min-w-0">
             {isDeal && deal ? (
               <div className="min-w-0">
@@ -351,7 +424,14 @@ export function GameCard(props: GameCardProps) {
                     {formatEur(deal.originalPrice)}
                   </span>
                 </div>
-                <div className="text-xs sm:text-[11px] text-slate-400 truncate">{deal.shop}</div>
+                <div className="flex items-center gap-1.5 text-xs sm:text-[11px] text-slate-400 min-w-0">
+                  <span className="truncate">{deal.shop}</span>
+                  {otherOffersCount > 0 ? (
+                    <span className="px-1 py-0.2 rounded bg-slate-800 text-slate-300 font-mono text-[10px] shrink-0">
+                      +{otherOffersCount}
+                    </span>
+                  ) : null}
+                </div>
               </div>
             ) : upcoming ? (
               <div className="min-w-0">
@@ -362,15 +442,29 @@ export function GameCard(props: GameCardProps) {
               </div>
             ) : null}
 
-            <a
-              href={getSafeExternalUrl(item.url)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs sm:text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>{isDeal ? 'Offre' : 'Voir'}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {onDismiss ? (
+                <button
+                  type="button"
+                  onClick={handleDismissClick}
+                  aria-label="Masquer cette offre"
+                  title="Masquer cette offre"
+                  className="hidden sm:inline-flex items-center justify-center p-1.5 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-slate-800 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all cursor-pointer"
+                >
+                  <EyeOff className="w-3.5 h-3.5" />
+                </button>
+              ) : null}
+
+              <a
+                href={getSafeExternalUrl(item.url)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs sm:text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>{isDeal ? 'Offre' : 'Voir'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </article>
@@ -386,7 +480,13 @@ export function GameCard(props: GameCardProps) {
         : 'text-slate-300';
 
   return (
-    <article className="group flex flex-col sm:flex-row gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#111827] border border-slate-800/90 hover:border-slate-700 transition-colors duration-150 min-w-0">
+    <article
+      className={`group flex flex-col sm:flex-row gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#111827] border transition-colors duration-150 min-w-0 ${
+        isPinned
+          ? 'border-amber-400/60 hover:border-amber-400/80'
+          : 'border-slate-800/90 hover:border-slate-700'
+      }`}
+    >
       {/* Jaquette agrandie et non coupée */}
       <div
         role="button"
@@ -446,36 +546,59 @@ export function GameCard(props: GameCardProps) {
       {/* Contenu complet */}
       <div className="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
         <div className="space-y-2 min-w-0">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium">
-            {item.isWishlist ? (
-              <span className="inline-flex items-center gap-1 text-amber-400 font-semibold">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                Wishlist {item.wishlistDesire ? `(${item.wishlistDesire}/10)` : ''}
-              </span>
-            ) : null}
-            {item.isWishlist ? <span className="text-slate-600">·</span> : null}
-            <span className={`font-mono tabular-nums font-semibold ${affinityColor}`}>
-              Affinité {item.affinityScore} %
-            </span>
-            {item.expansion.isExpansion ? (
-              <>
-                <span className="text-slate-600">·</span>
-                <span
-                  className={`break-words ${
-                    item.expansion.baseGameStatus === 'owned'
-                      ? 'text-emerald-400'
-                      : item.expansion.baseGameStatus === 'wishlist'
-                        ? 'text-amber-300'
-                        : 'text-slate-400'
-                  }`}
-                >
-                  {item.expansion.baseGameStatus === 'owned'
-                    ? `Extension · Base possédée (${item.expansion.baseGameTitle})`
-                    : item.expansion.baseGameStatus === 'wishlist'
-                      ? `Extension · Base en wishlist (${item.expansion.baseGameTitle})`
-                      : 'Extension (jeu de base requis)'}
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium min-w-0">
+              {isNew ? (
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold uppercase tracking-wide">
+                  Nouveau
                 </span>
-              </>
+              ) : null}
+              {item.isWishlist ? (
+                <span className="inline-flex items-center gap-1 text-amber-400 font-semibold">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  Wishlist {item.wishlistDesire ? `(${item.wishlistDesire}/10)` : ''}
+                </span>
+              ) : null}
+              {item.isWishlist ? <span className="text-slate-600">·</span> : null}
+              <span className={`font-mono tabular-nums font-semibold ${affinityColor}`}>
+                Affinité {item.affinityScore} %
+              </span>
+              {item.expansion.isExpansion ? (
+                <>
+                  <span className="text-slate-600">·</span>
+                  <span
+                    className={`break-words ${
+                      item.expansion.baseGameStatus === 'owned'
+                        ? 'text-emerald-400'
+                        : item.expansion.baseGameStatus === 'wishlist'
+                          ? 'text-amber-300'
+                          : 'text-slate-400'
+                    }`}
+                  >
+                    {item.expansion.baseGameStatus === 'owned'
+                      ? `Extension · Base possédée (${item.expansion.baseGameTitle})`
+                      : item.expansion.baseGameStatus === 'wishlist'
+                        ? `Extension · Base en wishlist (${item.expansion.baseGameTitle})`
+                        : 'Extension (jeu de base requis)'}
+                  </span>
+                </>
+              ) : null}
+            </div>
+
+            {onTogglePin ? (
+              <button
+                type="button"
+                onClick={handlePinClick}
+                aria-label={isPinned ? 'Retirer des épinglés' : 'Épingler ce jeu'}
+                title={isPinned ? 'Retirer des épinglés' : 'Épingler ce jeu'}
+                className={`p-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${
+                  isPinned
+                    ? 'text-amber-400 bg-amber-400/15'
+                    : 'text-slate-500 hover:text-slate-200 hover:bg-slate-800/70'
+                }`}
+              >
+                <Pin className={`w-4 h-4 ${isPinned ? 'fill-amber-400' : ''}`} />
+              </button>
             ) : null}
           </div>
 
@@ -548,6 +671,11 @@ export function GameCard(props: GameCardProps) {
                 <Tag className="w-3 h-3 text-slate-500 shrink-0" />
                 <span className="truncate">{deal.shop}</span>
               </span>
+              {otherOffersCount > 0 ? (
+                <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">
+                  +{otherOffersCount} boutique{otherOffersCount > 1 ? 's' : ''}
+                </span>
+              ) : null}
             </div>
           ) : upcoming ? (
             <div className="flex items-baseline gap-2 flex-wrap min-w-0">
@@ -563,6 +691,19 @@ export function GameCard(props: GameCardProps) {
           ) : null}
 
           <div className="flex items-center gap-2 shrink-0">
+            {onDismiss ? (
+              <button
+                type="button"
+                onClick={handleDismissClick}
+                aria-label="Masquer cette offre"
+                title="Masquer cette offre"
+                className="inline-flex items-center gap-1 px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition-colors cursor-pointer"
+              >
+                <EyeOff className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Masquer</span>
+              </button>
+            ) : null}
+
             {aiAvailable ? (
               <button
                 type="button"

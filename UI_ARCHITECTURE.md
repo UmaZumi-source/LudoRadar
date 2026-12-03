@@ -14,7 +14,7 @@
   - **Icônes :** `lucide-react`
   - **Polices :** `Plus Jakarta Sans` (titres), `DM Sans` (corps), `JetBrains Mono` (prix, notes, dates, compteurs en `tabular-nums`)
 - **Deux modes d'exécution :**
-  1. **Mode Statique (GitHub Pages — production iPhone/Web) :** l'app tente `GET /api/dashboard`, puis bascule automatiquement sur `./data.json` (`isStaticMode = true`). Les jaquettes protégées contre le hotlinking sont pré-téléchargées dans `./covers/*.jpg`. Les écrans d'édition serveur passent proprement en lecture seule / liens GitHub.
+  1. **Mode Statique (GitHub Pages — production iPhone/Web) :** l'app tente `GET /api/dashboard`, puis bascule automatiquement sur `./data.json?t=${Date.now()}` avec `{ cache: 'no-store' }` (`isStaticMode = true`, anti-cache Safari iOS). Les jaquettes protégées contre le hotlinking sont pré-téléchargées dans `./covers/*.jpg`. Les écrans d'édition serveur passent proprement en lecture seule / liens GitHub.
   2. **Mode Serveur Local (FastAPI + SQLite) :** toutes les routes `/api/*` sont actives (lancement d'un scan, import CSV/JSON, édition `config.yaml`, résumé IA Gemini).
 - **Support PWA iPhone :** `manifest.json`, `apple-touch-icon.png` (180×180), `icon-512.png`, `viewport-fit=cover`, `apple-mobile-web-app-capable="yes"`, gestion `env(safe-area-inset-top / bottom)`.
 
@@ -36,7 +36,9 @@ LudoRadar/
 │   ├── main.tsx                         # Montage React (createRoot -> <App />)
 │   ├── index.css                        # Tokens polices, fond #090D16, overflow-x: clip, safe-top/bottom, .no-scrollbar
 │   ├── types.ts                         # Interfaces TypeScript complètes (DashboardPayload, DealItem, UpcomingRelease…)
-│   ├── App.tsx                          # Shell principal, header, navigation, état des filtres, routage par onglet
+│   ├── App.tsx                          # Shell principal, header, navigation, filtres, tris, mémoire locale, routage onglets
+│   ├── hooks/
+│   │   └── useLocalBoardState.ts        # Mémoire locale localStorage (`ludoradar_user_state_v1`) : seenIds, pinnedIds, dismissedIds
 │   ├── assets/images/                   # 6 jaquettes de secours thématiques (fallback si cover distante indisponible)
 │   │   ├── cover_coop_observatory_*.jpg
 │   │   ├── cover_deckbuilding_botanical_*.jpg
@@ -45,8 +47,8 @@ LudoRadar/
 │   │   ├── cover_strategy_railways_*.jpg
 │   │   └── cover_trick_taking_ocean_*.jpg
 │   └── components/
-│       ├── GameCard.tsx                 # Carte jeu (promo ou sortie) : mode 'visual' (horizontal mobile / vertical desktop) & 'detailed'
-│       ├── GameDetailModal.tsx          # Fiche détaillée : tiroir bas iOS mobile (CTA épinglé) / modale 2 colonnes desktop
+│       ├── GameCard.tsx                 # Carte jeu (promo ou sortie) : mode 'visual' & 'detailed', badge Nouveau, Pin, EyeOff (desktop)
+│       ├── GameDetailModal.tsx          # Fiche détaillée : Bottom Sheet swipe-down iOS, multi-boutiques, Partage natif, Pin, Masquer
 │       ├── LibraryView.tsx              # Onglet Ludothèque (carte synthèse en statique, import/sync/table en local)
 │       ├── SourcesConfigView.tsx        # Onglet Sources & Config (seuils config.yaml, boutiques, journal du dernier scan)
 │       └── AutomationView.tsx           # Onglet Automatisation (infos cron GitHub Actions + explorateur fichiers en local)
@@ -66,9 +68,10 @@ LudoRadar/
 ```mermaid
 flowchart TD
     Main["main.tsx"] --> App["App.tsx (Shell & État Global)"]
+    App --> LocalHook["hooks/useLocalBoardState.ts (localStorage)"]
 
     App --> Header["Header Sticky (safe-top)"]
-    Header --> Brand["Logo LudoRadar + Stats MyLudo + Bouton Actualiser"]
+    Header --> Brand["Logo LudoRadar + Stats MyLudo + Bouton Actualiser (anti-cache)"]
     Header --> DesktopNav["Nav Desktop (md+) : 4 onglets"]
     Header --> MobileNav["Nav Mobile (< md) : Grille 4 colonnes"]
 
@@ -81,49 +84,44 @@ flowchart TD
 
     PageDash --> MobileControls["Contrôles Mobile (< md)"]
     MobileControls --> Switcher["Switcher 2 onglets : Promos / Sorties"]
-    MobileControls --> SearchBar["Recherche 16px + Bouton Wishlist + Bouton Filtres"]
+    MobileControls --> SearchBar["Recherche 16px + Wishlist + Épinglés + Filtres"]
     MobileControls --> TasteStrip["Ruban horizontal 1 ligne : Vos goûts"]
-    MobileControls --> FilterDrawer["Tiroir Filtres repliable (Boutique, Réduc, Joueurs, Compact/Fiches)"]
+    MobileControls --> FilterDrawer["Tiroir Filtres & Tri repliable (Tri 16px, Boutique, Réduc, Joueurs, Compact/Fiches)"]
 
-    PageDash --> DesktopControls["Ruban Filtres Desktop (md+)"]
+    PageDash --> DesktopControls["Ruban Filtres & Tri Desktop (md+)"]
+    PageDash --> NewBanner["Bandeau Nouveautés + Tout marquer comme vu"]
     PageDash --> ResultsGrid["Grille Promos &/ou Futures Sorties"]
-    ResultsGrid --> GameCard["GameCard (kind: deal | upcoming)"]
-    GameCard --> VisualMode["Mode visual : Horizontal compact mobile / Vitrine verticale desktop"]
-    GameCard --> DetailedMode["Mode detailed : Fiche étendue avec résumé VF"]
+    ResultsGrid --> GameCard["GameCard (badge Nouveau, bouton Pin, EyeOff desktop)"]
+    ResultsGrid --> DismissedPanel["Lien bas de grille : Afficher / Restaurer les offres masquées"]
 
     App --> ScrollTop["Bouton flottant Retour en haut (scrollY > 480)"]
     App --> Footer["Pied de page (safe-bottom)"]
     App --> DetailModal["GameDetailModal (ouvert au clic sur une carte)"]
-    DetailModal --> ModalMobile["Mobile : Bottom Sheet + Barre Prix/Offre fixe en bas"]
-    DetailModal --> ModalDesktop["Desktop : Modale 2 colonnes (Jaquette HD + Détails)"]
+    DetailModal --> ModalMobile["Mobile : Bottom Sheet swipe-down + Share2 + Barre Prix/Offre fixe"]
+    DetailModal --> ModalDesktop["Desktop : Modale 2 colonnes + Autres boutiques + Partager + Masquer"]
 ```
 
 ---
 
 ## 4. Arborescence Fonctionnelle Détaillée par Écran
 
-### A. Structure Globale (`src/App.tsx`)
+### A. Structure Globale (`src/App.tsx` & `src/hooks/useLocalBoardState.ts`)
 
+- **Chargement anti-cache (`isStaticMode`) :**
+  - Chargement initial et clic sur `Actualiser` : `fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })`.
+- **Mémoire locale persistante (`useLocalBoardState.ts`, clé `ludoradar_user_state_v1`) :**
+  - Identifiant stable par jeu (`getStableGameKey`) : `ean:<chiffres>` si EAN valide (≥ 8 chiffres), sinon `title:<titre normalisé sans accents/ponctuation>`.
+  - `seenIds` : détecte les nouveautés depuis la session précédente (`sessionNewKeys`), les affiche avec un badge cyan `Nouveau` + bandeau *« X nouveautés · Tout marquer comme vu »*, et enregistre automatiquement les clés affichées après 5 s pour la prochaine visite.
+  - `pinnedIds` : jeux épinglés localement sans toucher à MyLudo, accessibles via le filtre rapide `Épinglés (N)`.
+  - `dismissedIds` : offres masquées des listes principales, restaurables individuellement ou globalement via le panneau repliable en bas de grille.
 - **États globaux principaux :**
   - `page`: `'dashboard' | 'library' | 'config' | 'automation'`
-  - `data`: `DashboardPayload | null` (chargé depuis `/api/dashboard` ou fallback `./data.json`)
-  - `isStaticMode`: `boolean` (détecté automatiquement sur GitHub Pages)
-  - `loading` / `scanning` / `errorMsg`
-  - **Filtres temps réel :** `searchQuery`, `selectedShop`, `playerFilter` (`'all' | 'solo' | '2p' | '3plus'`), `minDiscount` (`0 | 20 | 30 | 40 | 50`), `wishlistOnly` (`boolean`)
-  - **Affichage :**
-    - `viewMode`: `'split' | 'promos' | 'upcoming'` (initialisé à `'promos'` si largeur `< 1280px`, sinon `'split'`)
-    - `density`: `'visual' | 'detailed'`
-    - `mobileFiltersOpen`: `boolean` (tiroir de filtres mobile fermé par défaut)
-    - `showScrollTop`: `boolean` (bouton flottant `↑` si `window.scrollY > 480`)
-  - **Modale active :** `selectedModal`: `{ kind: 'deal' | 'upcoming'; item: DealItem | UpcomingRelease; coverSrc: string } | null`
+  - `data`: `DashboardPayload | null`
+  - **Filtres & tris temps réel :** `searchQuery`, `selectedShop`, `playerFilter` (`'all' | 'solo' | '2p' | '3plus'`), `minDiscount` (`0 | 20 | 30 | 40 | 50`), `wishlistOnly`, `pinnedOnly`, `dealSort` (`'affinity' | 'new' | 'discount' | 'price_asc'`), `upcomingSort` (`'affinity' | 'new' | 'release_date'`).
+  - **Affichage :** `viewMode` (`'split' | 'promos' | 'upcoming'`, défaut `'promos'` si `< 1280px`), `density` (`'visual' | 'detailed'`), `mobileFiltersOpen`, `showDismissedDeals`, `showDismissedUpcoming`, `showScrollTop`.
 
 - **Header Sticky (`<header>`) :**
-  - **Ligne 1 (`h-12 sm:h-14`, `safe-top`) :**
-    - Gauche : Bouton titre `LudoRadar` (retour à `dashboard`) + Navigation desktop (`hidden md:flex` : *Tableau de bord*, *Ludothèque*, *Sources & Config*, *Automatisation*).
-    - Droite :
-      - Mobile (`md:hidden`) : pilule compacte lien MyLudo (`1145 · ★28`).
-      - Desktop (`hidden lg:inline-flex`) : pilule complète (avatar + pseudo + possédés + `★ wishlist` + icône lien externe).
-      - Bouton action ambre : icône `RefreshCw` (+ libellé `Actualiser` en statique ou `Mettre à jour` en local sur `sm+`).
+  - **Ligne 1 (`h-12 sm:h-14`, `safe-top`) :** logo `LudoRadar`, nav desktop (`md+`), pilule MyLudo (`md:hidden` compacte / `lg+` complète), bouton `Actualiser` / `Mettre à jour`.
   - **Ligne 2 mobile (`md:hidden`) :** grille 4 colonnes égales sans scroll horizontal : `Veille` | `Ludothèque` | `Sources` | `Auto`.
 
 ---
@@ -131,73 +129,49 @@ flowchart TD
 ### B. Onglet 1 : Tableau de bord / Veille (`page === 'dashboard'`)
 
 #### 1. Zone de contrôles Mobile (`md:hidden`)
-1. **Sélecteur principal 2 colonnes :**
-   - `Promos (N)` (accent émeraude)
-   - `Sorties (N)` (accent bleu ciel)
+1. **Sélecteur principal 2 colonnes :** `Promos (N)` / `Sorties (N)`.
 2. **Barre d'action rapide (1 ligne) :**
-   - Champ recherche (`text-base` = 16 px pour éviter le zoom automatique Safari iOS) avec bouton croix d'effacement
-   - Bouton icône `★` (filtre Wishlist uniquement)
-   - Bouton `Filtres` avec badge numérique du nombre de filtres actifs
-3. **Ruban horizontal 1 ligne (`overflow-x-auto no-scrollbar`) :**
-   - Puces cliquables des mécaniques préférées issues de MyLudo (`Coopération`, `Déduction`, `Énigme`, `Observation`, `Logique`, `Gestion de main`…) — un tap filtre instantanément.
-4. **Tiroir de filtres avancés (conditionnel : `mobileFiltersOpen`) :**
-   - Sélecteur `Boutique` (`text-base`, pleine largeur)
-   - Grille 2 colonnes : `Réduction min.` (`Toutes`, `≥ 20 %`…`≥ 50 %`) + `Affichage` (`Compact` / `Fiches`)
-   - Sélecteur `Nombre de joueurs` (4 boutons : `Tous` | `Solo` | `2 j` | `3+ j`)
-   - Pied du tiroir : date du dernier scan + bouton `Réinitialiser` (si filtres actifs)
+   - Champ recherche (`text-base` = 16 px anti-zoom iOS) avec croix d'effacement
+   - Bouton icône `★` (Wishlist)
+   - Bouton icône `Pin` avec compteur d'épinglés
+   - Bouton `Filtres` avec badge du nombre de filtres/tris actifs
+3. **Ruban horizontal 1 ligne (`overflow-x-auto no-scrollbar`) :** puces cliquables des mécaniques favorites.
+4. **Tiroir de filtres & tri avancés (`mobileFiltersOpen`) :**
+   - Sélecteur `Trier par` (`text-base` 16 px) adapté à l'onglet actif (Promos : Affinité, Nouveautés, Réduction %, Prix croissant / Sorties : Affinité, Nouveautés, Date de sortie)
+   - Sélecteur `Boutique` (`text-base`)
+   - Grille 2 colonnes : `Réduction min.` (`text-base`) + `Affichage` (`Compact` / `Fiches`)
+   - Sélecteur `Nombre de joueurs` (`Tous` | `Solo` | `2 j` | `3+ j`)
+   - Pied du tiroir : date du dernier scan + `Réinitialiser`
 
 #### 2. Zone de contrôles Tablette / Desktop (`hidden md:block`)
-- **Ligne 1 :** `Vos goûts` (puces cliquables) à gauche + compteurs (`possédés · wishlist · exclus · Scan : date`) à droite.
-- **Ligne 2 :** Recherche + Select Boutique + Select Réduction + Boutons Joueurs + Bouton Wishlist + Réinitialiser + Switcher `2 col. / Promos / Sorties` + Switcher `Galerie / Fiches`.
+- **Ligne 1 :** `Vos goûts` + compteurs (`possédés · wishlist · exclus · Scan`).
+- **Ligne 2 :** Recherche + Select Tri rapide (`ArrowUpDown`) + Select Boutique + Select Réduction + Joueurs + `Wishlist` + `Épinglés (N)` + `Réinitialiser` + Switcher `2 col. / Promos / Sorties` + Switcher `Galerie / Fiches`.
 
-#### 3. Liste / Grille des résultats
-- **Section Promos & Bons Plans (`viewMode !== 'upcoming'`) :**
-  - En-tête de section (affiché sur `md+`, masqué sur mobile car déjà porté par le switcher)
-  - État vide avec bouton `Afficher toutes les offres`
-  - Grille responsive :
-    - `visual` + `split` : `grid-cols-1 sm:grid-cols-2`
-    - `visual` + vue unique : `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`
-    - `detailed` : liste verticale (`space-y-3`)
-- **Section Futures Sorties (`viewMode !== 'promos'`) :** même logique de grille.
+#### 3. Bandeau Nouveautés & Grilles de résultats
+- Bandeau discret cyan si `visibleNewCount > 0` avec bouton `Tout marquer comme vu`.
+- Grilles responsive Promos & Futures Sorties (`GameCard`).
+- En bas de chaque grille, si des offres sont masquées : lien `Afficher les X offres masquées` dépliant la liste avec boutons `Restaurer` et `Tout restaurer`.
 
 ---
 
 ### C. Composant Carte Jeu (`src/components/GameCard.tsx`)
 
-Reçoit `kind` (`'deal' | 'upcoming'`), `item`, `density` (`'visual' | 'detailed'`), `aiAvailable`, `onRequestAiExplain`, `onOpenDetail`.
+Reçoit `kind`, `item`, `density`, `aiAvailable`, `isNew`, `isPinned`, `onTogglePin`, `onDismiss`, `onRequestAiExplain`, `onOpenDetail`.
 
 1. **Mode `visual` (par défaut) :**
-   - **Mobile (`< sm`) — Carte horizontale compacte (`flex-row`) :**
-     - **Colonne gauche (`104px` de large) :** jaquette entière (`object-contain`) sur halo flouté ambiant, badge `-XX%` en haut à gauche (pour les promos), pilule d'affinité `XX%` (+ étoile si wishlist) en bas à droite.
-     - **Colonne droite (`flex-1 min-w-0`) :**
-       - Date de sortie complète en bleu ciel avec icône calendrier (uniquement pour `upcoming`)
-       - Titre du jeu (`15px`, gras, 2 lignes max, `break-words`) — cliquable pour ouvrir la fiche
-       - Métadonnées compactes (`1–4 j · 90 min` + `BGG X.X` si dispo)
-       - Badges inline `Wishlist` / `Extension` si applicable
-       - Encadré `matchReason` (2 lignes max, cliquable pour ouvrir la fiche)
-       - Pied de carte : Prix promo (vert) + prix barré + boutique à gauche, bouton ambre `Offre ↗` ou `Voir ↗` à droite.
-   - **Tablette / Desktop (`sm+`) — Carte vitrine verticale (`flex-col`) :**
-     - Grande scène jaquette (`h-56`) avec badge promo/date, badge Wishlist, jauge circulaire SVG `AffinityRing`, badge Extension et note BGG.
-     - Corps : titre, specs (`joueurs · durée · âge`), jusqu'à 3 pastilles mécaniques, encadré `matchReason`, pied prix + boutique + CTA.
-
-2. **Mode `detailed` (`Fiches`) :**
-   - Mobile : colonne verticale (`h-40` jaquette + bloc texte complet).
-   - Desktop : 2 colonnes (`w-44/48` jaquette + bloc texte complet).
-   - Affiche en plus : toutes les mécaniques, l'éditeur, le résumé VF (`summaryFr`, 3 lignes), le bloc complet *« Pourquoi ce jeu vous correspond »*, et le bouton optionnel `IA` (Gemini) si `aiAvailable`.
+   - **Mobile (`< sm`) — Carte horizontale compacte (`flex-row`) :** vignette gauche (`104px`, `-XX%` + pilule affinité), colonne droite avec date de sortie (si `upcoming`), badge cyan `Nouveau` (si nouveau), titre + bouton `Pin`, specs, badges Wishlist/Extension, encadré `matchReason`, prix + boutique (+ indicateur `+N` si multi-boutiques) + CTA `Offre ↗` / `Voir ↗`.
+   - **Tablette / Desktop (`sm+`) — Carte vitrine verticale (`flex-col`) :** grande jaquette (`h-56`) avec badges promo/date/`Nouveau`/Wishlist + `AffinityRing` + Extension/BGG, bouton `Pin` à côté du titre, et action secondaire `EyeOff` (masquer) au survol dans le pied de carte.
+2. **Mode `detailed` (`Fiches`) :** fiche complète avec badge `Nouveau`, bouton `Pin`, bouton `Masquer` (`EyeOff`), résumé VF et bouton optionnel `IA`.
 
 ---
 
 ### D. Modale Fiche Détaillée (`src/components/GameDetailModal.tsx`)
 
-Ouverte en cliquant sur la jaquette, le titre ou la raison du match d'une carte. Fermeture par clic sur le fond, bouton `×` ou touche `Échap`.
+Ouverte au clic sur une carte. Fermeture par clic fond, bouton `×`, touche `Échap` ou **glissement vers le bas (`swipe down`)** sur mobile (poignée supérieure + défilement en haut).
 
-- **Sur Mobile (`< md`) :**
-  - Présentation en **tiroir bas (Bottom Sheet)** (`rounded-t-3xl`, `max-h-[92dvh]`).
-  - Défilement unifié : la jaquette (`h-52`) défile avec le contenu pour libérer tout l'écran de lecture.
-  - **Barre d'action fixe en bas** (`safe-bottom`) : Prix promo + prix barré + boutique à gauche, bouton `Voir l'offre ↗` / `Précommande ↗` (+ bouton `IA` si actif) à droite.
-- **Sur Desktop (`md+`) :**
-  - Modale centrée 2 colonnes (`max-w-3xl`) : colonne gauche jaquette HD (`320px`), colonne droite scrollable avec pied d'action intégré.
-- **Informations affichées :** badges Wishlist / Affinité / Extension, titre complet, joueurs / durée / âge, toutes les mécaniques + 2 thèmes, auteur(s), éditeur(s), résumé VF complet (`summaryFr`), encadré justification (`matchReason`).
+- **Actions haut droite :** bouton `Pin` (épingler) + bouton `×` (fermer).
+- **Contenu complet :** badges `Nouveau` / Wishlist / Affinité / Extension, titre, specs, mécaniques & thèmes, auteurs/éditeurs, résumé VF, encadré affinité, bloc **« Autres boutiques »** (`otherOffers` avec prix et lien `↗`), et bouton discret **« Masquer cette offre »** (`EyeOff`).
+- **Barre d'action fixe en bas sur mobile (`safe-bottom`) & pied desktop :** Prix + boutique à gauche, bouton partage natif **`Share2`** (`navigator.share` sur iOS avec repli copie presse-papier + feedback `Check`) + bouton `IA` (si actif) + CTA `Voir l'offre ↗` / `Précommande ↗`.
 
 ---
 

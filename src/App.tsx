@@ -2,14 +2,20 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   ArrowUp,
+  ArrowUpDown,
   CalendarClock,
+  CheckCheck,
   Columns2,
   ExternalLink,
+  Eye,
   LayoutGrid,
   List,
+  Pin,
   RefreshCw,
+  RotateCcw,
   Search,
   SlidersHorizontal,
+  Sparkles,
   Star,
   Tag,
   X,
@@ -19,11 +25,14 @@ import { GameDetailModal } from './components/GameDetailModal.tsx';
 import { LibraryView } from './components/LibraryView.tsx';
 import { SourcesConfigView } from './components/SourcesConfigView.tsx';
 import { AutomationView } from './components/AutomationView.tsx';
+import { getStableGameKey, useLocalBoardState } from './hooks/useLocalBoardState.ts';
 import type { DashboardPayload, DealItem, UpcomingRelease } from './types.ts';
 
 type ActivePage = 'dashboard' | 'library' | 'config' | 'automation';
 type SplitViewMode = 'split' | 'promos' | 'upcoming';
 type PlayerFilter = 'all' | 'solo' | '2p' | '3plus';
+type DealSort = 'affinity' | 'new' | 'discount' | 'price_asc';
+type UpcomingSort = 'affinity' | 'new' | 'release_date';
 
 function formatFrenchDate(iso: string): string {
   const date = new Date(iso);
@@ -43,6 +52,12 @@ function getInitialViewMode(): SplitViewMode {
   return 'split';
 }
 
+function normalizeReleaseSortKey(value?: string): string {
+  const trimmed = (value ?? '').trim();
+  if (!trimmed || trimmed === '9999-99-99') return '9999-12-31';
+  return trimmed;
+}
+
 export default function App() {
   const [page, setPage] = useState<ActivePage>('dashboard');
   const [data, setData] = useState<DashboardPayload | null>(null);
@@ -51,15 +66,20 @@ export default function App() {
   const [scanning, setScanning] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Filtres temps réel du tableau de bord
+  // Filtres & tris temps réel du tableau de bord
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedShop, setSelectedShop] = useState('all');
   const [playerFilter, setPlayerFilter] = useState<PlayerFilter>('all');
   const [minDiscount, setMinDiscount] = useState<number>(0);
   const [wishlistOnly, setWishlistOnly] = useState(false);
+  const [pinnedOnly, setPinnedOnly] = useState(false);
+  const [dealSort, setDealSort] = useState<DealSort>('affinity');
+  const [upcomingSort, setUpcomingSort] = useState<UpcomingSort>('affinity');
   const [viewMode, setViewMode] = useState<SplitViewMode>(getInitialViewMode);
   const [density, setDensity] = useState<CardDensity>('visual');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [showDismissedDeals, setShowDismissedDeals] = useState(false);
+  const [showDismissedUpcoming, setShowDismissedUpcoming] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Modale fiche détaillée grand format
@@ -69,15 +89,43 @@ export default function App() {
     coverSrc: string;
   } | null>(null);
 
-  const fetchDashboard = async () => {
+  // Clés stables (EAN prioritaire, sinon titre normalisé) pour la mémoire locale
+  const allItemKeys = useMemo(() => {
+    if (!data) return [];
+    const keys: string[] = [];
+    for (const d of data.deals) keys.push(getStableGameKey(d));
+    for (const u of data.upcoming) keys.push(getStableGameKey(u));
+    return keys;
+  }, [data]);
+
+  const {
+    sessionNewKeys,
+    isNew,
+    isPinned,
+    isDismissed,
+    markAllSeen,
+    togglePin,
+    dismissItem,
+    restoreItem,
+    restoreAllDismissed,
+  } = useLocalBoardState(allItemKeys);
+
+  const fetchStaticJson = () => fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+
+  const fetchDashboard = async (preferStatic = false) => {
     setLoading(true);
     setErrorMsg(null);
     try {
-      let staticFallback = false;
-      let res = await fetch('/api/dashboard');
-      if (!res.ok) {
-        staticFallback = true;
-        res = await fetch('./data.json', { cache: 'no-cache' });
+      let staticFallback = preferStatic;
+      let res: Response;
+      if (preferStatic) {
+        res = await fetchStaticJson();
+      } else {
+        res = await fetch('/api/dashboard');
+        if (!res.ok) {
+          staticFallback = true;
+          res = await fetchStaticJson();
+        }
       }
       if (!res.ok) throw new Error('Impossible de charger les données LudoRadar.');
       const payload = (await res.json()) as DashboardPayload;
@@ -85,7 +133,7 @@ export default function App() {
       setData(payload);
     } catch (err) {
       try {
-        const staticRes = await fetch('./data.json', { cache: 'no-cache' });
+        const staticRes = await fetchStaticJson();
         if (staticRes.ok) {
           setIsStaticMode(true);
           setData((await staticRes.json()) as DashboardPayload);
@@ -101,7 +149,7 @@ export default function App() {
   };
 
   useEffect(() => {
-    fetchDashboard();
+    fetchDashboard(false);
   }, []);
 
   useEffect(() => {
@@ -115,7 +163,7 @@ export default function App() {
   const handleRunScan = async () => {
     if (isStaticMode) {
       setScanning(true);
-      await fetchDashboard();
+      await fetchDashboard(true);
       setScanning(false);
       return;
     }
@@ -172,6 +220,7 @@ export default function App() {
   }, [data]);
 
   const matchesCommonFilters = (
+    stableKey: string,
     title: string,
     shop: string,
     isWishlist: boolean,
@@ -181,7 +230,9 @@ export default function App() {
     authors: string[],
     publishers: string[],
   ) => {
+    if (isDismissed(stableKey)) return false;
     if (wishlistOnly && !isWishlist) return false;
+    if (pinnedOnly && !isPinned(stableKey)) return false;
     if (selectedShop !== 'all' && shop !== selectedShop) return false;
 
     if (playerFilter === 'solo' && minPlayers > 1) return false;
@@ -198,10 +249,12 @@ export default function App() {
 
   const filteredDeals = useMemo(() => {
     if (!data) return [];
-    return data.deals.filter(
-      (d) =>
+    const list = data.deals.filter((d) => {
+      const key = getStableGameKey(d);
+      return (
         d.discountPercent >= minDiscount &&
         matchesCommonFilters(
+          key,
           d.title,
           d.shop,
           d.isWishlist,
@@ -210,14 +263,33 @@ export default function App() {
           d.specs.mechanics,
           d.specs.authors,
           d.specs.publishers,
-        ),
-    );
-  }, [data, searchQuery, selectedShop, playerFilter, minDiscount, wishlistOnly]);
+        )
+      );
+    });
+
+    if (dealSort === 'affinity') return list;
+
+    return [...list].sort((a, b) => {
+      if (dealSort === 'new') {
+        const diff = Number(isNew(getStableGameKey(b))) - Number(isNew(getStableGameKey(a)));
+        return diff !== 0 ? diff : b.affinityScore - a.affinityScore;
+      }
+      if (dealSort === 'discount') {
+        return b.discountPercent - a.discountPercent || b.affinityScore - a.affinityScore;
+      }
+      if (dealSort === 'price_asc') {
+        return a.promoPrice - b.promoPrice || b.affinityScore - a.affinityScore;
+      }
+      return 0;
+    });
+  }, [data, searchQuery, selectedShop, playerFilter, minDiscount, wishlistOnly, pinnedOnly, dealSort, isDismissed, isPinned, isNew]);
 
   const filteredUpcoming = useMemo(() => {
     if (!data) return [];
-    return data.upcoming.filter((u) =>
-      matchesCommonFilters(
+    const list = data.upcoming.filter((u) => {
+      const key = getStableGameKey(u);
+      return matchesCommonFilters(
+        key,
         u.title,
         u.shop,
         u.isWishlist,
@@ -226,9 +298,64 @@ export default function App() {
         u.specs.mechanics,
         u.specs.authors,
         [u.publisher, ...u.specs.publishers],
-      ),
-    );
-  }, [data, searchQuery, selectedShop, playerFilter, wishlistOnly]);
+      );
+    });
+
+    if (upcomingSort === 'affinity') return list;
+
+    return [...list].sort((a, b) => {
+      if (upcomingSort === 'new') {
+        const diff = Number(isNew(getStableGameKey(b))) - Number(isNew(getStableGameKey(a)));
+        return diff !== 0 ? diff : b.affinityScore - a.affinityScore;
+      }
+      if (upcomingSort === 'release_date') {
+        const dateCmp = normalizeReleaseSortKey(a.releaseDateSort).localeCompare(
+          normalizeReleaseSortKey(b.releaseDateSort),
+        );
+        return dateCmp !== 0 ? dateCmp : b.affinityScore - a.affinityScore;
+      }
+      return 0;
+    });
+  }, [data, searchQuery, selectedShop, playerFilter, wishlistOnly, pinnedOnly, upcomingSort, isDismissed, isPinned, isNew]);
+
+  // Compteurs épinglés, nouveautés visibles et offres masquées
+  const pinnedVisibleCount = useMemo(() => {
+    if (!data) return 0;
+    const matched = new Set<string>();
+    for (const d of data.deals) {
+      const k = getStableGameKey(d);
+      if (!isDismissed(k) && isPinned(k)) matched.add(k);
+    }
+    for (const u of data.upcoming) {
+      const k = getStableGameKey(u);
+      if (!isDismissed(k) && isPinned(k)) matched.add(k);
+    }
+    return matched.size;
+  }, [data, isDismissed, isPinned]);
+
+  const visibleNewCount = useMemo(() => {
+    if (!data || sessionNewKeys.size === 0) return 0;
+    const keys = new Set<string>();
+    for (const d of data.deals) {
+      const k = getStableGameKey(d);
+      if (!isDismissed(k) && sessionNewKeys.has(k)) keys.add(k);
+    }
+    for (const u of data.upcoming) {
+      const k = getStableGameKey(u);
+      if (!isDismissed(k) && sessionNewKeys.has(k)) keys.add(k);
+    }
+    return keys.size;
+  }, [data, sessionNewKeys, isDismissed]);
+
+  const dismissedDeals = useMemo(() => {
+    if (!data) return [];
+    return data.deals.filter((d) => isDismissed(getStableGameKey(d)));
+  }, [data, isDismissed]);
+
+  const dismissedUpcoming = useMemo(() => {
+    if (!data) return [];
+    return data.upcoming.filter((u) => isDismissed(getStableGameKey(u)));
+  }, [data, isDismissed]);
 
   const resetFilters = () => {
     setSearchQuery('');
@@ -236,22 +363,59 @@ export default function App() {
     setPlayerFilter('all');
     setMinDiscount(0);
     setWishlistOnly(false);
+    setPinnedOnly(false);
+    setDealSort('affinity');
+    setUpcomingSort('affinity');
   };
+
+  const activeSortIsCustom =
+    viewMode === 'upcoming'
+      ? upcomingSort !== 'affinity'
+      : viewMode === 'promos'
+        ? dealSort !== 'affinity'
+        : dealSort !== 'affinity' || upcomingSort !== 'affinity';
 
   const activeExtraFiltersCount =
     (selectedShop !== 'all' ? 1 : 0) +
     (playerFilter !== 'all' ? 1 : 0) +
-    (minDiscount > 0 ? 1 : 0);
+    (minDiscount > 0 ? 1 : 0) +
+    (activeSortIsCustom ? 1 : 0);
 
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
     selectedShop !== 'all' ||
     playerFilter !== 'all' ||
     minDiscount > 0 ||
-    wishlistOnly;
+    wishlistOnly ||
+    pinnedOnly ||
+    activeSortIsCustom;
 
   const openDetailModal = (kind: 'deal' | 'upcoming', item: DealItem | UpcomingRelease, coverSrc: string) => {
     setSelectedModal({ kind, item, coverSrc });
+  };
+
+  // Sélecteur unifié pour le bandeau Desktop en mode 2 colonnes
+  const desktopSplitSortValue =
+    dealSort === 'discount' || dealSort === 'price_asc'
+      ? dealSort
+      : upcomingSort === 'release_date'
+        ? 'release_date'
+        : dealSort === 'new' || upcomingSort === 'new'
+          ? 'new'
+          : 'affinity';
+
+  const handleDesktopSplitSortChange = (val: string) => {
+    if (val === 'affinity') {
+      setDealSort('affinity');
+      setUpcomingSort('affinity');
+    } else if (val === 'new') {
+      setDealSort('new');
+      setUpcomingSort('new');
+    } else if (val === 'discount' || val === 'price_asc') {
+      setDealSort(val);
+    } else if (val === 'release_date') {
+      setUpcomingSort('release_date');
+    }
   };
 
   return (
@@ -434,23 +598,23 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Barre recherche (16px pour bloquer le zoom iOS) + Filtres + Wishlist */}
-              <div className="flex items-center gap-2">
+              {/* Barre recherche (16px pour bloquer le zoom iOS) + Wishlist + Épinglés + Filtres */}
+              <div className="flex items-center gap-1.5 min-w-0">
                 <div className="relative flex-1 min-w-0">
                   <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Rechercher un jeu, auteur…"
-                    className="w-full pl-9 pr-8 py-2 rounded-xl bg-[#111827] border border-slate-800 text-base text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400/70"
+                    placeholder="Rechercher un jeu…"
+                    className="w-full min-w-0 pl-9 pr-7 py-2 rounded-xl bg-[#111827] border border-slate-800 text-base text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400/70"
                   />
                   {searchQuery ? (
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
                       aria-label="Effacer la recherche"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -472,9 +636,25 @@ export default function App() {
 
                 <button
                   type="button"
+                  onClick={() => setPinnedOnly((v) => !v)}
+                  aria-label={`Filtrer les jeux épinglés (${pinnedVisibleCount})`}
+                  className={`relative inline-flex items-center justify-center gap-1 px-2.5 h-10 rounded-xl border shrink-0 transition-colors ${
+                    pinnedOnly
+                      ? 'bg-amber-400/20 border-amber-400/70 text-amber-300'
+                      : 'bg-[#111827] border-slate-800 text-slate-300'
+                  }`}
+                >
+                  <Pin className={`w-4 h-4 ${pinnedOnly ? 'fill-amber-400 text-amber-400' : ''}`} />
+                  {pinnedVisibleCount > 0 ? (
+                    <span className="font-mono text-xs font-bold tabular-nums">{pinnedVisibleCount}</span>
+                  ) : null}
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setMobileFiltersOpen((v) => !v)}
                   aria-expanded={mobileFiltersOpen}
-                  className={`relative inline-flex items-center gap-1.5 px-3 h-10 rounded-xl border text-xs font-semibold shrink-0 transition-colors ${
+                  className={`relative inline-flex items-center gap-1 px-2.5 h-10 rounded-xl border text-xs font-semibold shrink-0 transition-colors ${
                     mobileFiltersOpen || activeExtraFiltersCount > 0
                       ? 'bg-amber-400/15 border-amber-400/60 text-amber-300'
                       : 'bg-[#111827] border-slate-800 text-slate-200'
@@ -483,7 +663,7 @@ export default function App() {
                   <SlidersHorizontal className="w-4 h-4" />
                   <span>Filtres</span>
                   {activeExtraFiltersCount > 0 ? (
-                    <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono text-[10px] font-bold leading-none">
+                    <span className="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono text-[10px] font-bold leading-none">
                       {activeExtraFiltersCount}
                     </span>
                   ) : null}
@@ -508,10 +688,42 @@ export default function App() {
                 ))}
               </div>
 
-              {/* Tiroir de filtres avancés (ouvert à la demande sur iPhone) */}
+              {/* Tiroir de filtres & tri avancés (ouvert à la demande sur iPhone) */}
               {mobileFiltersOpen ? (
                 <div className="rounded-2xl bg-[#111827] border border-slate-800 p-3.5 space-y-3">
                   <div className="grid grid-cols-1 gap-2.5">
+                    {/* Sélecteur de tri rapide (16px pour éviter le zoom iOS) */}
+                    <div className="space-y-1">
+                      <label htmlFor="m-sort" className="text-xs font-medium text-slate-400 flex items-center gap-1.5">
+                        <ArrowUpDown className="w-3.5 h-3.5 text-slate-500" />
+                        <span>Trier par</span>
+                      </label>
+                      {viewMode === 'upcoming' ? (
+                        <select
+                          id="m-sort"
+                          value={upcomingSort}
+                          onChange={(e) => setUpcomingSort(e.target.value as UpcomingSort)}
+                          className="w-full min-w-0 px-3 py-2 rounded-xl bg-[#090D16] border border-slate-800 text-base text-slate-100 focus:outline-none focus:border-amber-400/70"
+                        >
+                          <option value="affinity">Affinité %</option>
+                          <option value="new">Nouveautés d’abord</option>
+                          <option value="release_date">Date de sortie (proche → lointaine)</option>
+                        </select>
+                      ) : (
+                        <select
+                          id="m-sort"
+                          value={dealSort}
+                          onChange={(e) => setDealSort(e.target.value as DealSort)}
+                          className="w-full min-w-0 px-3 py-2 rounded-xl bg-[#090D16] border border-slate-800 text-base text-slate-100 focus:outline-none focus:border-amber-400/70"
+                        >
+                          <option value="affinity">Affinité %</option>
+                          <option value="new">Nouveautés d’abord</option>
+                          <option value="discount">Réduction %</option>
+                          <option value="price_asc">Prix croissant</option>
+                        </select>
+                      )}
+                    </div>
+
                     <div className="space-y-1">
                       <label htmlFor="m-shop" className="text-xs font-medium text-slate-400">
                         Boutique
@@ -658,9 +870,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Ligne 2 : Filtres temps réel + Sélecteurs de vue & Galerie/Détaillé */}
+              {/* Ligne 2 : Filtres temps réel + Tri + Sélecteurs de vue & Galerie/Détaillé */}
               <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
-                <div className="relative flex-1 min-w-[200px]">
+                <div className="relative flex-1 min-w-[180px]">
                   <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
@@ -671,11 +883,59 @@ export default function App() {
                   />
                 </div>
 
+                {/* Sélecteur de tri rapide Desktop */}
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#090D16] border border-slate-800 text-xs">
+                  <ArrowUpDown className="w-3 h-3 text-slate-500 shrink-0" />
+                  {viewMode === 'promos' ? (
+                    <select
+                      aria-label="Trier les promotions"
+                      value={dealSort}
+                      onChange={(e) => setDealSort(e.target.value as DealSort)}
+                      className="bg-transparent text-slate-200 focus:outline-none cursor-pointer"
+                    >
+                      <option value="affinity" className="bg-[#090D16]">Tri : Affinité %</option>
+                      <option value="new" className="bg-[#090D16]">Nouveautés d’abord</option>
+                      <option value="discount" className="bg-[#090D16]">Réduction %</option>
+                      <option value="price_asc" className="bg-[#090D16]">Prix croissant</option>
+                    </select>
+                  ) : viewMode === 'upcoming' ? (
+                    <select
+                      aria-label="Trier les futures sorties"
+                      value={upcomingSort}
+                      onChange={(e) => setUpcomingSort(e.target.value as UpcomingSort)}
+                      className="bg-transparent text-slate-200 focus:outline-none cursor-pointer"
+                    >
+                      <option value="affinity" className="bg-[#090D16]">Tri : Affinité %</option>
+                      <option value="new" className="bg-[#090D16]">Nouveautés d’abord</option>
+                      <option value="release_date" className="bg-[#090D16]">Date de sortie (proche → lointaine)</option>
+                    </select>
+                  ) : (
+                    <select
+                      aria-label="Trier les résultats"
+                      value={desktopSplitSortValue}
+                      onChange={(e) => handleDesktopSplitSortChange(e.target.value)}
+                      className="bg-transparent text-slate-200 focus:outline-none cursor-pointer"
+                    >
+                      <optgroup label="Commun" className="bg-[#090D16]">
+                        <option value="affinity" className="bg-[#090D16]">Tri : Affinité %</option>
+                        <option value="new" className="bg-[#090D16]">Nouveautés d’abord</option>
+                      </optgroup>
+                      <optgroup label="Promos" className="bg-[#090D16]">
+                        <option value="discount" className="bg-[#090D16]">Promos : Réduction %</option>
+                        <option value="price_asc" className="bg-[#090D16]">Promos : Prix croissant</option>
+                      </optgroup>
+                      <optgroup label="Futures sorties" className="bg-[#090D16]">
+                        <option value="release_date" className="bg-[#090D16]">Sorties : Date (proche → lointaine)</option>
+                      </optgroup>
+                    </select>
+                  )}
+                </div>
+
                 <select
                   aria-label="Filtrer par boutique"
                   value={selectedShop}
                   onChange={(e) => setSelectedShop(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#090D16] border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-400/70 cursor-pointer max-w-[200px]"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#090D16] border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-400/70 cursor-pointer max-w-[180px]"
                 >
                   <option value="all">Toutes boutiques</option>
                   {allShops.map((shop) => (
@@ -715,7 +975,7 @@ export default function App() {
                       key={val}
                       type="button"
                       onClick={() => setPlayerFilter(val)}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`px-2 py-1 rounded-md text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                         playerFilter === val
                           ? 'bg-slate-800 text-white'
                           : 'text-slate-400 hover:text-slate-200'
@@ -730,7 +990,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setWishlistOnly((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                     wishlistOnly
                       ? 'bg-amber-400/15 border-amber-400/70 text-amber-300'
                       : 'bg-[#090D16] border-slate-800 text-slate-300 hover:border-slate-700'
@@ -738,6 +998,20 @@ export default function App() {
                 >
                   <Star className={`w-3.5 h-3.5 ${wishlistOnly ? 'fill-amber-400 text-amber-400' : 'text-slate-400'}`} />
                   <span>Wishlist</span>
+                </button>
+
+                {/* Épinglés uniquement */}
+                <button
+                  type="button"
+                  onClick={() => setPinnedOnly((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                    pinnedOnly
+                      ? 'bg-amber-400/15 border-amber-400/70 text-amber-300'
+                      : 'bg-[#090D16] border-slate-800 text-slate-300 hover:border-slate-700'
+                  }`}
+                >
+                  <Pin className={`w-3.5 h-3.5 ${pinnedOnly ? 'fill-amber-400 text-amber-400' : 'text-slate-400'}`} />
+                  <span>Épinglés ({pinnedVisibleCount})</span>
                 </button>
 
                 {hasActiveFilters ? (
@@ -810,6 +1084,26 @@ export default function App() {
               </div>
             </section>
 
+            {/* Bandeau discret des nouveautés depuis la dernière visite */}
+            {visibleNewCount > 0 ? (
+              <div className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-cyan-950/35 border border-cyan-500/30 text-xs">
+                <div className="flex items-center gap-2 text-cyan-200 min-w-0">
+                  <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <span className="truncate">
+                    <strong className="font-mono tabular-nums">{visibleNewCount}</strong> nouveauté{visibleNewCount > 1 ? 's' : ''} depuis votre dernière visite
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={markAllSeen}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                >
+                  <CheckCheck className="w-3.5 h-3.5" />
+                  <span>Tout marquer comme vu</span>
+                </button>
+              </div>
+            ) : null}
+
             {/* Division visuelle : 1 onglet actif sur mobile, 2 grandes colonnes côte à côte sur desktop */}
             <div
               className={`grid gap-5 sm:gap-6 items-start min-w-0 ${
@@ -856,19 +1150,87 @@ export default function App() {
                           : 'space-y-3'
                       }
                     >
-                      {filteredDeals.map((deal) => (
-                        <GameCard
-                          key={deal.id}
-                          kind="deal"
-                          item={deal}
-                          density={density}
-                          aiAvailable={data.profile.aiAvailable}
-                          onRequestAiExplain={handleAiExplain}
-                          onOpenDetail={openDetailModal}
-                        />
-                      ))}
+                      {filteredDeals.map((deal) => {
+                        const key = getStableGameKey(deal);
+                        return (
+                          <GameCard
+                            key={deal.id}
+                            kind="deal"
+                            item={deal}
+                            density={density}
+                            aiAvailable={data.profile.aiAvailable}
+                            isNew={isNew(key)}
+                            isPinned={isPinned(key)}
+                            onTogglePin={() => togglePin(key)}
+                            onDismiss={() => dismissItem(key)}
+                            onRequestAiExplain={handleAiExplain}
+                            onOpenDetail={openDetailModal}
+                          />
+                        );
+                      })}
                     </div>
                   )}
+
+                  {/* Offres masquées (Promos) */}
+                  {dismissedDeals.length > 0 ? (
+                    <div className="pt-2 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setShowDismissedDeals((v) => !v)}
+                          className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>
+                            {showDismissedDeals
+                              ? 'Replier les offres masquées'
+                              : `Afficher les ${dismissedDeals.length} offre${dismissedDeals.length > 1 ? 's' : ''} masquée${dismissedDeals.length > 1 ? 's' : ''}`}
+                          </span>
+                        </button>
+
+                        {showDismissedDeals ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              restoreAllDismissed();
+                              setShowDismissedDeals(false);
+                              setShowDismissedUpcoming(false);
+                            }}
+                            className="inline-flex items-center gap-1 text-xs text-amber-300 hover:text-amber-200 font-medium cursor-pointer"
+                          >
+                            <RotateCcw className="w-3 h-3" />
+                            <span>Tout restaurer</span>
+                          </button>
+                        ) : null}
+                      </div>
+
+                      {showDismissedDeals ? (
+                        <div className="rounded-xl bg-[#111827]/70 border border-slate-800 divide-y divide-slate-800/80">
+                          {dismissedDeals.map((deal) => {
+                            const key = getStableGameKey(deal);
+                            return (
+                              <div key={deal.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+                                <div className="min-w-0">
+                                  <div className="text-xs font-medium text-slate-300 truncate">{deal.title}</div>
+                                  <div className="text-[11px] text-slate-500 font-mono">
+                                    {deal.promoPrice.toFixed(2).replace('.', ',')} € · {deal.shop}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => restoreItem(key)}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-medium shrink-0 cursor-pointer"
+                                >
+                                  <RotateCcw className="w-3 h-3" />
+                                  <span>Restaurer</span>
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </section>
               ) : null}
 
@@ -912,19 +1274,87 @@ export default function App() {
                           : 'space-y-3'
                       }
                     >
-                      {filteredUpcoming.map((release) => (
-                        <GameCard
-                          key={release.id}
-                          kind="upcoming"
-                          item={release}
-                          density={density}
-                          aiAvailable={data.profile.aiAvailable}
-                          onRequestAiExplain={handleAiExplain}
-                          onOpenDetail={openDetailModal}
-                        />
-                      ))}
+                      {filteredUpcoming.map((release) => {
+                        const key = getStableGameKey(release);
+                        return (
+                          <GameCard
+                            key={release.id}
+                            kind="upcoming"
+                            item={release}
+                            density={density}
+                            aiAvailable={data.profile.aiAvailable}
+                            isNew={isNew(key)}
+                            isPinned={isPinned(key)}
+                            onTogglePin={() => togglePin(key)}
+                            onDismiss={() => dismissItem(key)}
+                            onRequestAiExplain={handleAiExplain}
+                            onOpenDetail={openDetailModal}
+                          />
+                        );
+                      })}
                     </div>
                   )}
+
+                  {/* Sorties masquées */}
+                  {dismissedUpcoming.length > 0 ? (
+                    <div className="pt-2 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setShowDismissedUpcoming((v) => !v)}
+                          className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>
+                            {showDismissedUpcoming
+                              ? 'Replier les offres masquées'
+                              : `Afficher les ${dismissedUpcoming.length} offre${dismissedUpcoming.length > 1 ? 's' : ''} masquée${dismissedUpcoming.length > 1 ? 's' : ''}`}
+                          </span>
+                        </button>
+
+                        {showDismissedUpcoming ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              restoreAllDismissed();
+                              setShowDismissedDeals(false);
+                              setShowDismissedUpcoming(false);
+                            }}
+                            className="inline-flex items-center gap-1 text-xs text-amber-300 hover:text-amber-200 font-medium cursor-pointer"
+                          >
+                            <RotateCcw className="w-3 h-3" />
+                            <span>Tout restaurer</span>
+                          </button>
+                        ) : null}
+                      </div>
+
+                      {showDismissedUpcoming ? (
+                        <div className="rounded-xl bg-[#111827]/70 border border-slate-800 divide-y divide-slate-800/80">
+                          {dismissedUpcoming.map((rel) => {
+                            const key = getStableGameKey(rel);
+                            return (
+                              <div key={rel.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+                                <div className="min-w-0">
+                                  <div className="text-xs font-medium text-slate-300 truncate">{rel.title}</div>
+                                  <div className="text-[11px] text-slate-500 font-mono">
+                                    {rel.releaseDate} · {rel.shop}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => restoreItem(key)}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-medium shrink-0 cursor-pointer"
+                                >
+                                  <RotateCcw className="w-3 h-3" />
+                                  <span>Restaurer</span>
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </section>
               ) : null}
             </div>
@@ -968,16 +1398,23 @@ export default function App() {
         </button>
       ) : null}
 
-      {selectedModal ? (
-        <GameDetailModal
-          kind={selectedModal.kind}
-          item={selectedModal.item}
-          coverSrc={selectedModal.coverSrc}
-          aiAvailable={data?.profile.aiAvailable ?? false}
-          onRequestAiExplain={handleAiExplain}
-          onClose={() => setSelectedModal(null)}
-        />
-      ) : null}
+      {selectedModal ? (() => {
+        const modalKey = getStableGameKey(selectedModal.item);
+        return (
+          <GameDetailModal
+            kind={selectedModal.kind}
+            item={selectedModal.item}
+            coverSrc={selectedModal.coverSrc}
+            aiAvailable={data?.profile.aiAvailable ?? false}
+            isNew={isNew(modalKey)}
+            isPinned={isPinned(modalKey)}
+            onTogglePin={() => togglePin(modalKey)}
+            onDismiss={() => dismissItem(modalKey)}
+            onRequestAiExplain={handleAiExplain}
+            onClose={() => setSelectedModal(null)}
+          />
+        );
+      })() : null}
     </div>
   );
 }
