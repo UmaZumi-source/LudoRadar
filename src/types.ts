@@ -129,6 +129,7 @@ export interface ShopConfigEntry {
   label: string;
   type: 'deals' | 'upcoming' | 'both';
   rss_feeds?: string[];
+  aggregator_fallback_url?: string;
 }
 
 export interface LudoRadarConfig {

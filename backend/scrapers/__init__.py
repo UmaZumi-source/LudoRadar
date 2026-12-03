@@ -14,6 +14,7 @@ from backend.scrapers.deals import (
     MeepleMalinScraper,
     OkkazeoScraper,
     PrestaShopPromoScraper,
+    PromoJdsShopScraper,
 )
 from backend.scrapers.upcoming import (
     LudovoxRssScraper,
@@ -61,10 +62,12 @@ async def run_full_live_scan(config: dict[str, Any], db: LudoDatabase) -> list[d
             )
         )
     if shops_cfg.get("le_passe_temps", {}).get("enabled", True):
+        lpt_cfg = shops_cfg.get("le_passe_temps", {})
         deal_tasks.append(
-            LePasseTempsScraper(rss_feeds=shops_cfg.get("le_passe_temps", {}).get("rss_feeds")).scrape(
-                timeout_s, delay_s, wishlist_titles
-            )
+            LePasseTempsScraper(
+                rss_feeds=lpt_cfg.get("rss_feeds"),
+                aggregator_fallback_url=lpt_cfg.get("aggregator_fallback_url"),
+            ).scrape(timeout_s, delay_s, wishlist_titles)
         )
     if shops_cfg.get("okkazeo", {}).get("enabled", True) and filters_cfg.get("include_okkazeo_used", True):
         deal_tasks.append(
@@ -73,14 +76,34 @@ async def run_full_live_scan(config: dict[str, Any], db: LudoDatabase) -> list[d
             )
         )
 
+    handled_shop_keys = {"meeple_malin", "knapix", "ludum", "le_passe_temps", "okkazeo"}
     for key, label, url in DEDICATED_SHOP_PROMOS:
+        handled_shop_keys.add(key)
         if shops_cfg.get(key, {}).get("enabled", True):
+            shop_entry = shops_cfg.get(key, {})
             deal_tasks.append(
                 PrestaShopPromoScraper(
                     key,
                     label,
                     url,
-                    rss_feeds=shops_cfg.get(key, {}).get("rss_feeds"),
+                    rss_feeds=shop_entry.get("rss_feeds"),
+                    aggregator_fallback_url=shop_entry.get("aggregator_fallback_url"),
+                ).scrape(timeout_s, delay_s, wishlist_titles)
+            )
+
+    # Boutiques activées sans scraper direct mais dotées d'un repli PromoJDS (ex. Play In, UltraJeux)
+    for key, shop_entry in shops_cfg.items():
+        if key in handled_shop_keys or not shop_entry.get("enabled", True):
+            continue
+        if shop_entry.get("type") not in ("deals", "both"):
+            continue
+        fb_url = (shop_entry.get("aggregator_fallback_url") or "").strip()
+        if fb_url and key != "philibert":
+            deal_tasks.append(
+                PromoJdsShopScraper(
+                    key,
+                    str(shop_entry.get("label") or key),
+                    fb_url,
                 ).scrape(timeout_s, delay_s, wishlist_titles)
             )
 

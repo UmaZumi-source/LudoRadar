@@ -199,9 +199,11 @@ Ouverte au clic sur une carte. Fermeture par clic fond, bouton `×`, touche `Éc
   - 6 cases à cocher (ruptures de stock, VF uniquement, exclure accessoires, Okkazéo occasion, Telegram, Discord)
   - Bouton `Enregistrer la configuration` (masqué et champs désactivés en mode statique GitHub Pages).
 - **Bloc droit (`Sources de veille activées`) :**
-  - Grille des boutiques/sources (`config.shops`) avec nom, type (`Promos`, `Futures sorties`, `Promos & Précommandes`), case activé/désactivé et champ optionnel `rss_feeds: []` dans `config.yaml` (utilisé en priorité par `backend/smart_fetcher.py`).
+  - Grille des boutiques/sources (`config.shops`) avec nom, type (`Promos`, `Futures sorties`, `Promos & Précommandes`), case activé/désactivé et champs optionnels dans `config.yaml` :
+    - `rss_feeds: []` (utilisé en priorité par `backend/smart_fetcher.py`),
+    - `aggregator_fallback_url` (page magasin publique `https://promojds.fr/magasin/<slug>` utilisée automatiquement en repli si l'accès direct à la boutique échoue ou est bloqué).
 - **Bloc bas (`Rapport du dernier scan par source`) :**
-  - Chaque entrée de `lastScanLogs` indique la méthode de récupération utilisée par `smart_fetcher.py` en préfixe du message (`[rss_feed]`, `[http_standard]`, `[playwright_local]` ou `[blocked]`).
+  - Chaque entrée de `lastScanLogs` indique la méthode de récupération utilisée en préfixe du message : `[rss_feed]`, `[http_standard]`, `[playwright_local]` (contexte persistant `browser_profile/` en local avec visite préalable de la racine du domaine et léger scroll), `[aggregator_fallback (promojds)]` ou `[blocked]`.
   - **Mobile (`md:hidden`) :** cartes empilées par source (nom, nombre d'entrées, message avec méthode, catégorie, durée en ms).
   - **Desktop (`hidden md:block`) :** tableau 5 colonnes.
 
@@ -209,7 +211,7 @@ Ouverte au clic sur une carte. Fermeture par clic fond, bouton `×`, touche `Éc
 
 ### G. Onglet 4 : Automatisation (`src/components/AutomationView.tsx`)
 
-- Carte explicative du planning quotidien GitHub Actions (`06h30 UTC` / `07h30` hiver / `08h30` été heure de Paris).
+- Carte explicative du planning quotidien GitHub Actions (`06h30 UTC` / `07h30` hiver / `08h30` été heure de Paris), séparé en 2 jobs (`daily-watch` puis `deploy`) pour garantir le déploiement GitHub Pages.
 - **En mode Statique :** 2 boutons directs vers GitHub Actions (`Lancer une mise à jour sur GitHub`) et le dépôt GitHub.
 - **En mode Local :** explorateur de fichiers du projet (`/api/deliverables`) avec sélection dans la colonne de gauche, visionneuse de code et bouton `Copier`.
 
@@ -238,7 +240,7 @@ interface DashboardPayload {
   };
   deals: DealItem[];            // Promos avec promoPrice, originalPrice, discountPercent, shop, url, specs, affinityScore, matchReason, isWishlist, expansion, otherOffers…
   upcoming: UpcomingRelease[];  // Sorties avec releaseDate, releaseDateSort, publisher, preorderPrice, shop, url, specs, affinityScore, matchReason, isWishlist, expansion…
-  config: LudoRadarConfig;      // Reflet de config.yaml
+  config: LudoRadarConfig;      // Reflet de config.yaml (dont shops.<key>.rss_feeds et aggregator_fallback_url)
   lastScanLogs: ScanSourceLog[];
   excludedOwnedCount: number;
 }
@@ -247,7 +249,7 @@ interface DashboardPayload {
 ### Résolution des jaquettes (`resolveCoverUrl` dans `GameCard.tsx`)
 - Chemin commençant par `./` → utilisé tel quel (cas des jaquettes locales `./covers/<hash>.jpg` et fallbacks `./src/assets/images/*.jpg` sur GitHub Pages).
 - Chemin commençant par `/` → préfixé d'un `.` pour fonctionner sous `/LudoRadar/`.
-- Domaines protégés (`philibertnet.com`, `www.agorajeux.com`, `www.ludum.fr`) en mode serveur local → proxifiés via `/api/cover?url=...`.
+- Domaines protégés (`philibertnet.com`, `www.agorajeux.com`, `www.ludum.fr`, `www.le-passe-temps.com`, `www.bcd-jeux.fr`, `files.promojds.fr`) : pré-téléchargés localement dans `docs/covers/` à l'export statique (et proxifiés via `/api/cover?url=...` en mode serveur local).
 - En cas d'erreur de chargement (`onError`), bascule automatique sur `specs.fallbackCoverUrl`, puis sur un bloc icône + titre si tout échoue.
 
 ---

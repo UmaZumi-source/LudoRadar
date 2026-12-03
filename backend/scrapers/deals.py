@@ -459,7 +459,7 @@ class LudumPromoScraper(BaseDealScraper):
 
 
 class PrestaShopPromoScraper(BaseDealScraper):
-    """Module dédié pour boutiques spécialisées (Le Passe Temps, Ludocortex, Esprit Jeu, BCD Jeux...)."""
+    """Module dédié pour boutiques spécialisées (Ludocortex, Esprit Jeu, BCD Jeux...) avec repli PromoJDS."""
 
     def __init__(
         self,
@@ -467,11 +467,45 @@ class PrestaShopPromoScraper(BaseDealScraper):
         shop_label: str,
         promo_url: str,
         rss_feeds: list[str] | None = None,
+        aggregator_fallback_url: str | None = None,
     ) -> None:
         self.source_key = source_key
         self.shop_label = shop_label
         self.promo_url = promo_url
         self.rss_feeds = rss_feeds or []
+        self.aggregator_fallback_url = (aggregator_fallback_url or "").strip() or None
+
+    async def _try_aggregator_fallback(
+        self,
+        t0: float,
+        delay_seconds: float,
+        direct_reason: str,
+    ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        if self.aggregator_fallback_url:
+            fb_items, fb_note = await fetch_promojds_shop_fallback(
+                self.source_key,
+                self.shop_label,
+                self.aggregator_fallback_url,
+                delay_seconds=delay_seconds,
+            )
+            if fb_items:
+                return fb_items, {
+                    "source": self.shop_label,
+                    "category": "deals",
+                    "status": "ok",
+                    "itemsFound": len(fb_items),
+                    "durationMs": int((time.monotonic() - t0) * 1000),
+                    "message": f"[aggregator_fallback (promojds)] {len(fb_items)} promotions extraites pour {self.shop_label} via PromoJDS",
+                }
+            direct_reason = f"{direct_reason} ; PromoJDS: {fb_note}"
+        return [], {
+            "source": self.shop_label,
+            "category": "deals",
+            "status": "fallback",
+            "itemsFound": 0,
+            "durationMs": int((time.monotonic() - t0) * 1000),
+            "message": direct_reason,
+        }
 
     async def scrape(
         self,
@@ -492,14 +526,11 @@ class PrestaShopPromoScraper(BaseDealScraper):
                 max_delay=max(2.8, delay_seconds + 1.5),
             )
             if not result.ok:
-                return [], {
-                    "source": self.shop_label,
-                    "category": "deals",
-                    "status": "fallback",
-                    "itemsFound": 0,
-                    "durationMs": int((time.monotonic() - t0) * 1000),
-                    "message": f"[{result.method_used}] {result.error or 'Accès bloqué — couvert via agrégateurs'}",
-                }
+                return await self._try_aggregator_fallback(
+                    t0,
+                    delay_seconds,
+                    f"[{result.method_used}] {result.error or 'Accès bloqué — couvert via agrégateurs'}",
+                )
 
             if result.method_used == "rss_feed":
                 feed = feedparser.parse(result.content)
@@ -540,14 +571,11 @@ class PrestaShopPromoScraper(BaseDealScraper):
                     )
             else:
                 if len(result.content) < 1000:
-                    return [], {
-                        "source": self.shop_label,
-                        "category": "deals",
-                        "status": "fallback",
-                        "itemsFound": 0,
-                        "durationMs": int((time.monotonic() - t0) * 1000),
-                        "message": f"[{result.method_used}] Contenu insuffisant — couvert via agrégateurs",
-                    }
+                    return await self._try_aggregator_fallback(
+                        t0,
+                        delay_seconds,
+                        f"[{result.method_used}] Contenu insuffisant — couvert via agrégateurs",
+                    )
 
                 soup = BeautifulSoup(result.content, "lxml")
                 cards = soup.select("article.product-miniature, .product-container, .product-item, .product-card")[:20]
@@ -590,28 +618,28 @@ class PrestaShopPromoScraper(BaseDealScraper):
                         }
                     )
 
+            if not items:
+                return await self._try_aggregator_fallback(
+                    t0,
+                    delay_seconds,
+                    f"[{result.method_used}] Aucune promo directe détectée — suivi assuré via agrégateurs",
+                )
+
             return items, {
                 "source": self.shop_label,
                 "category": "deals",
-                "status": "ok" if items else "fallback",
+                "status": "ok",
                 "itemsFound": len(items),
                 "durationMs": int((time.monotonic() - t0) * 1000),
-                "message": (
-                    f"[{result.method_used}] {len(items)} promotions extraites sur {self.shop_label}"
-                    if items
-                    else f"[{result.method_used}] Aucune promo directe détectée — suivi assuré via agrégateurs"
-                ),
+                "message": f"[{result.method_used}] {len(items)} promotions extraites sur {self.shop_label}",
             }
         except Exception as exc:
             logger.debug("Boutique %s ignorée : %s", self.shop_label, exc)
-            return [], {
-                "source": self.shop_label,
-                "category": "deals",
-                "status": "fallback",
-                "itemsFound": 0,
-                "durationMs": int((time.monotonic() - t0) * 1000),
-                "message": f"[blocked] Indisponible temporairement ({exc})",
-            }
+            return await self._try_aggregator_fallback(
+                t0,
+                delay_seconds,
+                f"[blocked] Indisponible temporairement ({exc})",
+            )
 
 
 class OkkazeoScraper(BaseDealScraper):
@@ -717,8 +745,327 @@ class OkkazeoScraper(BaseDealScraper):
             }
 
 
+def _parse_promojds_json_items(
+    html: str,
+    source_key: str,
+    shop_label: str,
+    fallback_url: str,
+) -> list[dict[str, Any]]:
+    """Tente d'extraire des promos structurées si la page PromoJDS embarque __NEXT_DATA__ ou JSON-LD."""
+    import json as _json
+
+    soup = BeautifulSoup(html, "lxml")
+    items: list[dict[str, Any]] = []
+    seen_titles: set[str] = set()
+
+    def _walk(obj: Any) -> None:
+        if len(items) >= 35:
+            return
+        if isinstance(obj, list):
+            for entry in obj:
+                _walk(entry)
+            return
+        if not isinstance(obj, dict):
+            return
+
+        # Détecter un objet promo JSON typique (title/name + price/newPrice + oldPrice/regularPrice)
+        raw_title = obj.get("title") or obj.get("name") or obj.get("gameName") or obj.get("productName")
+        raw_price = obj.get("price") or obj.get("promoPrice") or obj.get("newPrice") or obj.get("currentPrice")
+        raw_old = obj.get("oldPrice") or obj.get("originalPrice") or obj.get("regularPrice") or obj.get("usualPrice")
+        if raw_title and raw_price is not None and raw_old is not None and isinstance(raw_title, str):
+            promo_price = parse_price_eur(str(raw_price))
+            original_price = parse_price_eur(str(raw_old))
+            title = raw_title.strip()
+            norm = title.lower()
+            if title and norm not in seen_titles and promo_price and original_price and original_price > promo_price:
+                seen_titles.add(norm)
+                discount_pct = max(1, round(((original_price - promo_price) / original_price) * 100))
+                raw_url = str(obj.get("url") or obj.get("offerUrl") or obj.get("link") or fallback_url)
+                href = validate_safe_http_url(urljoin("https://promojds.fr", raw_url), fallback_url)
+                raw_img = str(obj.get("image") or obj.get("imageUrl") or obj.get("cover") or obj.get("thumbnail") or "")
+                if raw_img and not raw_img.startswith("http"):
+                    raw_img = urljoin("https://promojds.fr", raw_img)
+                items.append(
+                    {
+                        "id": make_stable_id(source_key, title, shop_label),
+                        "title": title,
+                        "ean": extract_ean_from_text(str(obj.get("ean") or "") + " " + href),
+                        "shop": shop_label,
+                        "promoPrice": promo_price,
+                        "originalPrice": original_price,
+                        "discountPercent": discount_pct,
+                        "condition": "neuf",
+                        "inStock": True,
+                        "url": href,
+                        "source": source_key,
+                        "scrapedAt": _utc_now(),
+                        "specs": {
+                            "coverUrl": raw_img if raw_img.startswith("http") else pick_fallback_cover([], title),
+                            "fallbackCoverUrl": pick_fallback_cover([], title),
+                        },
+                    }
+                )
+                return
+
+        for val in obj.values():
+            if isinstance(val, (dict, list)):
+                _walk(val)
+
+    for script in soup.select("script#__NEXT_DATA__, script[type='application/ld+json']"):
+        raw = (script.string or script.get_text() or "").strip()
+        if not raw or len(raw) < 20:
+            continue
+        try:
+            _walk(_json.loads(raw))
+        except Exception:
+            continue
+    return items
+
+
+def parse_promojds_shop_html(
+    html: str,
+    source_key: str,
+    shop_label: str,
+    fallback_url: str,
+) -> list[dict[str, Any]]:
+    """
+    Parse une page magasin PromoJDS (`https://promojds.fr/magasin/<slug>`) en attribuant
+    strictement `shop: shop_label` (jamais "PromoJDS") et en conservant jaquette et lien produit.
+    """
+    json_items = _parse_promojds_json_items(html, source_key, shop_label, fallback_url)
+    if json_items:
+        return json_items
+
+    soup = BeautifulSoup(html, "lxml")
+    items: list[dict[str, Any]] = []
+    seen_titles: set[str] = set()
+    seen_containers: set[int] = set()
+    candidate_cards: list[tuple[Any, Any | None]] = []
+
+    # Passe 1 : remonter depuis chaque lien "Voir l'offre" jusqu'à la carte promo correspondante
+    for a in soup.select("a[href]"):
+        link_txt = a.get_text(" ", strip=True).lower().replace("’", "'")
+        if "voir l'offre" not in link_txt and "voir l offre" not in link_txt:
+            continue
+        node = a.parent
+        best_card = None
+        for _ in range(6):
+            if not node or getattr(node, "name", None) in ("body", "html", "main", "section"):
+                break
+            offer_links = [
+                x for x in node.select("a[href]")
+                if "voir l'offre" in x.get_text(" ", strip=True).lower().replace("’", "'")
+            ]
+            if len(offer_links) > 1:
+                break
+            txt = node.get_text(" ", strip=True)
+            if "€" in txt and (node.select_one("img") or node.select_one("h2, h3, h4, a[href]")):
+                best_card = node
+                if len(re.findall(r"\d+(?:[.,]\d{1,2})?\s*€", txt)) >= 2:
+                    break
+            node = node.parent
+        if best_card is not None and id(best_card) not in seen_containers:
+            seen_containers.add(id(best_card))
+            candidate_cards.append((best_card, a))
+
+    # Passe 2 : repli générique si la mise en page PromoJDS change le libellé du bouton
+    if not candidate_cards:
+        for block in soup.select("article, [class*='promo'], [class*='card'], li"):
+            if id(block) in seen_containers:
+                continue
+            txt = block.get_text(" ", strip=True)
+            if len(txt) > 900:
+                continue
+            if len(re.findall(r"\d+(?:[.,]\d{1,2})?\s*€", txt)) >= 2 and block.select_one("a[href]"):
+                seen_containers.add(id(block))
+                candidate_cards.append((block, None))
+
+    for card, offer_anchor in candidate_cards[:60]:
+        if len(items) >= 35:
+            break
+
+        # Exclure les tags explicites Accessoire / JCC de PromoJDS
+        badge_tokens = {
+            el.get_text(" ", strip=True).lower()
+            for el in card.select("span, div, p, li")
+            if len(el.get_text(" ", strip=True)) <= 16
+        }
+        if "accessoire" in badge_tokens or "jcc" in badge_tokens:
+            continue
+
+        # Extraction du titre
+        title = ""
+        title_el = card.select_one("h2, h3, h4, [class*='title'], [class*='name']")
+        if title_el:
+            title = title_el.get_text(" ", strip=True)
+
+        if not title:
+            for a in card.select("a[href]"):
+                t_cand = a.get_text(" ", strip=True)
+                low_t = t_cand.lower().replace("’", "'")
+                if t_cand and len(t_cand) >= 2 and "voir l'offre" not in low_t and "€" not in t_cand:
+                    title = t_cand
+                    break
+
+        img_el = card.select_one("img")
+        if not title and img_el:
+            alt = str(img_el.get("alt") or "").strip()
+            alt = re.sub(r"^promotions?\s+jeux?\s+de\s+soci[eé]t[eé]\s+pour\s+", "", alt, flags=re.IGNORECASE).strip()
+            if alt:
+                title = alt.title() if alt.islower() else alt
+
+        if not title or len(title) < 2:
+            continue
+        norm_title = title.lower()
+        if norm_title in seen_titles:
+            continue
+
+        # Extraction prix promo, prix initial & pourcentage de remise (supporte − Unicode et -)
+        card_text = card.get_text(" ", strip=True)
+        prices = sorted(
+            {
+                p
+                for p in (
+                    parse_price_eur(m.group(0))
+                    for m in re.finditer(r"\d+(?:[.,]\d{1,2})?\s*€", card_text)
+                )
+                if p
+            }
+        )
+        promo_price: float | None = None
+        original_price: float | None = None
+        discount_pct: int | None = None
+
+        if len(prices) >= 2:
+            promo_price, original_price = prices[0], prices[-1]
+            discount_pct = max(1, round(((original_price - promo_price) / original_price) * 100))
+        elif len(prices) == 1:
+            promo_price = prices[0]
+            pct_m = re.search(r"[-−]\s*(\d{1,2})\s*%", card_text)
+            if pct_m:
+                pct_val = int(pct_m.group(1))
+                if 5 <= pct_val <= 90:
+                    discount_pct = pct_val
+                    original_price = round(promo_price / (1.0 - pct_val / 100.0), 2)
+
+        if not (promo_price and original_price and discount_pct and original_price > promo_price):
+            continue
+
+        # Lien vers le produit (priorité au bouton "Voir l'offre")
+        raw_href = ""
+        if offer_anchor and offer_anchor.get("href"):
+            raw_href = str(offer_anchor.get("href")).strip()
+        else:
+            any_a = card.select_one("a[href]")
+            if any_a:
+                raw_href = str(any_a.get("href") or "").strip()
+        href = validate_safe_http_url(urljoin("https://promojds.fr", raw_href) if raw_href else fallback_url, fallback_url)
+
+        # Jaquette (files.promojds.fr ou image du produit)
+        cover = ""
+        if img_el:
+            for attr in ("data-src", "src", "data-original"):
+                raw_c = str(img_el.get(attr) or "").strip()
+                if raw_c and not raw_c.startswith("data:image"):
+                    cover = raw_c if raw_c.startswith("http") else urljoin("https://promojds.fr", raw_c)
+                    break
+
+        seen_titles.add(norm_title)
+        items.append(
+            {
+                "id": make_stable_id(source_key, title, shop_label),
+                "title": title,
+                "ean": extract_ean_from_text(href + " " + cover),
+                "shop": shop_label,
+                "promoPrice": promo_price,
+                "originalPrice": original_price,
+                "discountPercent": discount_pct,
+                "condition": "neuf",
+                "inStock": True,
+                "url": href,
+                "source": source_key,
+                "scrapedAt": _utc_now(),
+                "specs": {
+                    "coverUrl": cover if cover.startswith("http") else pick_fallback_cover([], title),
+                    "fallbackCoverUrl": pick_fallback_cover([], title),
+                },
+            }
+        )
+
+    return items
+
+
+async def fetch_promojds_shop_fallback(
+    source_key: str,
+    shop_label: str,
+    fallback_url: str,
+    delay_seconds: float = 1.0,
+) -> tuple[list[dict[str, Any]], str]:
+    """Récupère les promotions d'une boutique via sa page publique PromoJDS en cas d'échec direct."""
+    from backend.smart_fetcher import fetch_with_fallbacks
+
+    res = await fetch_with_fallbacks(
+        fallback_url,
+        min_delay=max(1.0, delay_seconds * 0.8),
+        max_delay=max(2.2, delay_seconds + 1.0),
+    )
+    if not res.ok or len(res.content) < 500:
+        return [], f"{res.method_used} (HTTP {res.status_code})"
+
+    items = parse_promojds_shop_html(res.content, source_key, shop_label, fallback_url)
+    if not items:
+        logger.info("PromoJDS fallback %s (%s): 0 offre extraite (%d octets)", shop_label, fallback_url, len(res.content))
+        return [], f"0 offre détectée ({len(res.content)} o)"
+    return items, f"{len(items)} offres ({res.method_used})"
+
+
+class PromoJdsShopScraper(BaseDealScraper):
+    """Scraper de repli basé directement sur une page magasin PromoJDS pour les boutiques sans scraper direct."""
+
+    def __init__(self, source_key: str, shop_label: str, aggregator_fallback_url: str) -> None:
+        self.source_key = source_key
+        self.shop_label = shop_label
+        self.aggregator_fallback_url = aggregator_fallback_url
+
+    async def scrape(
+        self,
+        timeout_seconds: float = 12.0,
+        delay_seconds: float = 1.0,
+        wishlist_titles: list[str] | None = None,
+    ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        t0 = time.monotonic()
+        try:
+            items, note = await fetch_promojds_shop_fallback(
+                self.source_key,
+                self.shop_label,
+                self.aggregator_fallback_url,
+                delay_seconds=delay_seconds,
+            )
+            return items, {
+                "source": self.shop_label,
+                "category": "deals",
+                "status": "ok" if items else "fallback",
+                "itemsFound": len(items),
+                "durationMs": int((time.monotonic() - t0) * 1000),
+                "message": (
+                    f"[aggregator_fallback (promojds)] {len(items)} promotions extraites pour {self.shop_label} via PromoJDS"
+                    if items
+                    else f"[aggregator_fallback (promojds)] Aucune promo extraite via PromoJDS ({note})"
+                ),
+            }
+        except Exception as exc:
+            return [], {
+                "source": self.shop_label,
+                "category": "deals",
+                "status": "fallback",
+                "itemsFound": 0,
+                "durationMs": int((time.monotonic() - t0) * 1000),
+                "message": f"[blocked] Échec PromoJDS pour {self.shop_label} ({exc})",
+            }
+
+
 class LePasseTempsScraper(BaseDealScraper):
-    """Scraper dédié à Le Passe Temps (Toulouse — www.le-passe-temps.com)."""
+    """Scraper dédié à Le Passe Temps (Toulouse — www.le-passe-temps.com) avec repli PromoJDS."""
 
     source_key = "le_passe_temps"
     shop_label = "Le Passe Temps"
@@ -728,23 +1075,29 @@ class LePasseTempsScraper(BaseDealScraper):
         "https://www.le-passe-temps.com/480-nos-bonnes-affaires",
     )
 
-    def __init__(self, rss_feeds: list[str] | None = None) -> None:
+    def __init__(
+        self,
+        rss_feeds: list[str] | None = None,
+        aggregator_fallback_url: str | None = None,
+    ) -> None:
         self.rss_feeds = rss_feeds or []
+        self.aggregator_fallback_url = (aggregator_fallback_url or "").strip() or None
 
     @staticmethod
     def _extract_cover(card: Any, page_url: str) -> str:
         img_el = card.select_one("img")
         if not img_el:
             return ""
+        # Privilégier les miniatures Web/Home légères avant l'image haute définition (plus rapide sur mobile)
         for attr in (
-            "data-full-size-image-url",
-            "data-image-large-src",
             "data-image-medium-src",
             "data-image-home-src",
-            "data-original",
             "data-src",
+            "data-original",
             "data-lazy",
             "src",
+            "data-image-large-src",
+            "data-full-size-image-url",
         ):
             raw = str(img_el.get(attr) or "").strip()
             if not raw or raw.startswith("data:image") or "blank." in raw.lower():
@@ -1049,6 +1402,25 @@ class LePasseTempsScraper(BaseDealScraper):
                             items.extend(found)
                             diagnostics.append(f"{d_url} -> {len(found)}/{raw_cards} ({diag})")
 
+            # 3) Repli automatique sur l'agrégateur public PromoJDS si l'accès direct échoue
+            if not items and self.aggregator_fallback_url:
+                fb_items, fb_note = await fetch_promojds_shop_fallback(
+                    self.source_key,
+                    self.shop_label,
+                    self.aggregator_fallback_url,
+                    delay_seconds=delay_seconds,
+                )
+                if fb_items:
+                    return fb_items, {
+                        "source": self.shop_label,
+                        "category": "deals",
+                        "status": "ok",
+                        "itemsFound": len(fb_items),
+                        "durationMs": int((time.monotonic() - t0) * 1000),
+                        "message": f"[aggregator_fallback (promojds)] {len(fb_items)} promotions extraites pour {self.shop_label} via PromoJDS",
+                    }
+                diagnostics.append(f"promojds -> {fb_note}")
+
             logger.info("Le Passe Temps diagnostics: %s", "; ".join(diagnostics))
             return items, {
                 "source": self.shop_label,
@@ -1064,6 +1436,22 @@ class LePasseTempsScraper(BaseDealScraper):
             }
         except Exception as exc:
             logger.warning("Le Passe Temps erreur : %s", exc)
+            if self.aggregator_fallback_url:
+                fb_items, _ = await fetch_promojds_shop_fallback(
+                    self.source_key,
+                    self.shop_label,
+                    self.aggregator_fallback_url,
+                    delay_seconds=delay_seconds,
+                )
+                if fb_items:
+                    return fb_items, {
+                        "source": self.shop_label,
+                        "category": "deals",
+                        "status": "ok",
+                        "itemsFound": len(fb_items),
+                        "durationMs": int((time.monotonic() - t0) * 1000),
+                        "message": f"[aggregator_fallback (promojds)] {len(fb_items)} promotions extraites pour {self.shop_label} via PromoJDS",
+                    }
             return [], {
                 "source": self.shop_label,
                 "category": "deals",

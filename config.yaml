@@ -35,41 +35,49 @@ shops:
     label: "Le Passe Temps"
     type: "deals"
     rss_feeds: []
+    aggregator_fallback_url: "https://promojds.fr/magasin/le-passe-temps"
   ludocortex:
     enabled: true
     label: "Ludocortex"
     type: "deals"
     rss_feeds: []
+    aggregator_fallback_url: "https://promojds.fr/magasin/ludocortex"
   philibert:
     enabled: true
     label: "Philibert"
     type: "both"
     rss_feeds: []
+    aggregator_fallback_url: "https://promojds.fr/magasin/philibert"
   esprit_jeu:
     enabled: true
     label: "Esprit Jeu"
     type: "deals"
     rss_feeds: []
+    aggregator_fallback_url: "https://promojds.fr/magasin/esprit-jeu"
   ludum:
     enabled: true
     label: "Ludum"
     type: "both"
     rss_feeds: []
+    aggregator_fallback_url: "https://promojds.fr/magasin/ludum"
   play_in:
     enabled: true
     label: "Play In"
     type: "both"
     rss_feeds: []
+    aggregator_fallback_url: "https://promojds.fr/magasin/play-in"
   bcd_jeux:
     enabled: true
     label: "BCD Jeux"
     type: "deals"
     rss_feeds: []
+    aggregator_fallback_url: "https://promojds.fr/magasin/bcd-jeux"
   ultrajeux:
     enabled: true
     label: "UltraJeux"
     type: "deals"
     rss_feeds: []
+    aggregator_fallback_url: "https://promojds.fr/magasin/ultrajeux"
   myludo_releases:
     enabled: true
     label: "MyLudo (Sorties à venir)"

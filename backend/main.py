@@ -385,6 +385,8 @@ async def export_static_site(payload: dict[str, Any], export_static_dir: Path) -
         "www.le-passe-temps.com",
         "le-passe-temps.com",
         "www.bcd-jeux.fr",
+        "files.promojds.fr",
+        "promojds.fr",
     }
 
     async with httpx.AsyncClient(

@@ -2,10 +2,15 @@ import asyncio
 import os
 import random
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
+from urllib.parse import urlparse
 
 import httpx
 from playwright.async_api import async_playwright
+
+
+BROWSER_PROFILE_DIR = Path(__file__).resolve().parent.parent / "browser_profile"
 
 
 @dataclass
@@ -53,7 +58,8 @@ async def fetch_with_fallbacks(
     Tente plusieurs méthodes propres et progressives pour lire une source :
     1. Flux RSS / Atom / JSON connus (si renseignés dans config.yaml)
     2. Requête HTTP standard avec en-têtes navigateur et gestion du backoff (429)
-    3. Rendu navigateur réel via Playwright (activé par défaut en local, désactivé sur GitHub Actions)
+    3. Rendu navigateur réel via Playwright avec profil persistant (browser_profile/)
+       et visite préalable de la racine du domaine (activé en local, désactivé sur GitHub Actions)
     """
     if use_playwright_fallback is None:
         use_playwright_fallback = os.getenv("GITHUB_ACTIONS", "").lower() != "true"
@@ -111,22 +117,45 @@ async def fetch_with_fallbacks(
                     )
                 await asyncio.sleep(3.0)
 
-    # --- Étape 3 : Repli navigateur réel (Playwright en local) ---
+    # --- Étape 3 : Repli navigateur réel (Playwright en local avec contexte persistant) ---
     if use_playwright_fallback:
+        context = None
         try:
+            BROWSER_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
             async with async_playwright() as p:
-                browser = await p.chromium.launch(headless=True)
-                context = await browser.new_context(
+                context = await p.chromium.launch_persistent_context(
+                    user_data_dir=str(BROWSER_PROFILE_DIR),
+                    headless=True,
                     locale="fr-FR",
                     user_agent=DEFAULT_HEADERS["User-Agent"],
                     viewport={"width": 1280, "height": 800},
                 )
-                page = await context.new_page()
-                response = await page.goto(url, wait_until="domcontentloaded", timeout=25000)
-                await page.wait_for_timeout(2500)
-                html = await page.content()
-                status = response.status if response else 0
-                await browser.close()
+                try:
+                    page = context.pages[0] if context.pages else await context.new_page()
+
+                    # Visite préalable de la racine du domaine pour obtenir des cookies de session naturels
+                    parsed = urlparse(url)
+                    if parsed.scheme in ("http", "https") and parsed.netloc:
+                        root_url = f"{parsed.scheme}://{parsed.netloc}/"
+                        if root_url.rstrip("/") != url.rstrip("/"):
+                            try:
+                                await page.goto(root_url, wait_until="domcontentloaded", timeout=18000)
+                                await page.wait_for_timeout(1200)
+                            except Exception:
+                                pass
+
+                    response = await page.goto(url, wait_until="domcontentloaded", timeout=25000)
+                    await page.wait_for_timeout(1500)
+                    try:
+                        await page.evaluate("window.scrollBy(0, 600)")
+                    except Exception:
+                        pass
+                    await page.wait_for_timeout(1200)
+
+                    html = await page.content()
+                    status = response.status if response else 0
+                finally:
+                    await context.close()
 
                 if status == 200 and not _is_challenge_page(html):
                     return FetchResult(
