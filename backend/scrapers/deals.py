@@ -1001,22 +1001,56 @@ async def fetch_promojds_shop_fallback(
     fallback_url: str,
     delay_seconds: float = 1.0,
 ) -> tuple[list[dict[str, Any]], str]:
-    """Récupère les promotions d'une boutique via sa page publique PromoJDS en cas d'échec direct."""
-    from backend.smart_fetcher import fetch_with_fallbacks
+    """Récupère les promotions d'une boutique via sa page publique PromoJDS (HTTP puis rendu JS SPA si nécessaire)."""
+    from backend.smart_fetcher import DEFAULT_HEADERS, _is_challenge_page, fetch_with_fallbacks
 
     res = await fetch_with_fallbacks(
         fallback_url,
-        min_delay=max(1.0, delay_seconds * 0.8),
-        max_delay=max(2.2, delay_seconds + 1.0),
+        use_playwright_fallback=False,
+        min_delay=max(0.8, delay_seconds * 0.6),
+        max_delay=max(1.8, delay_seconds + 0.6),
     )
     if not res.ok or len(res.content) < 500:
         return [], f"{res.method_used} (HTTP {res.status_code})"
 
     items = parse_promojds_shop_html(res.content, source_key, shop_label, fallback_url)
-    if not items:
-        logger.info("PromoJDS fallback %s (%s): 0 offre extraite (%d octets)", shop_label, fallback_url, len(res.content))
-        return [], f"0 offre détectée ({len(res.content)} o)"
-    return items, f"{len(items)} offres ({res.method_used})"
+    if items:
+        return items, f"{len(items)} offres ({res.method_used})"
+
+    # PromoJDS est une application web rendue côté client (SPA ~55 ko en HTTP brut) :
+    # si la page publique répond 200 OK sans blocage, on attend son rendu DOM via Playwright.
+    try:
+        from playwright.async_api import async_playwright
+
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(headless=True)
+            context = await browser.new_context(
+                locale="fr-FR",
+                user_agent=DEFAULT_HEADERS["User-Agent"],
+                viewport={"width": 1280, "height": 900},
+            )
+            try:
+                page = await context.new_page()
+                await page.goto(fallback_url, wait_until="domcontentloaded", timeout=25000)
+                try:
+                    await page.wait_for_selector("a:has-text('Voir l')", timeout=9000)
+                except Exception:
+                    await page.wait_for_timeout(3500)
+                rendered_html = await page.content()
+            finally:
+                await browser.close()
+
+        if rendered_html and not _is_challenge_page(rendered_html):
+            items = parse_promojds_shop_html(rendered_html, source_key, shop_label, fallback_url)
+            if items:
+                return items, f"{len(items)} offres (spa_render)"
+            logger.info("PromoJDS SPA %s (%s): 0 offre après rendu (%d o)", shop_label, fallback_url, len(rendered_html))
+            return [], f"0 offre après rendu JS ({len(rendered_html)} o)"
+    except Exception as exc:
+        logger.debug("PromoJDS SPA fallback erreur %s : %s", shop_label, exc)
+        return [], f"erreur rendu JS ({exc})"
+
+    return [], f"0 offre détectée ({len(res.content)} o)"
 
 
 class PromoJdsShopScraper(BaseDealScraper):
