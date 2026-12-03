@@ -42,14 +42,26 @@ async def run_full_live_scan(config: dict[str, Any], db: LudoDatabase) -> list[d
 
     deal_tasks = []
     if shops_cfg.get("meeple_malin", {}).get("enabled", True):
-        deal_tasks.append(MeepleMalinScraper().scrape(timeout_s, delay_s, wishlist_titles))
+        deal_tasks.append(
+            MeepleMalinScraper(rss_feeds=shops_cfg.get("meeple_malin", {}).get("rss_feeds")).scrape(
+                timeout_s, delay_s, wishlist_titles
+            )
+        )
     if shops_cfg.get("knapix", {}).get("enabled", True):
-        deal_tasks.append(KnapixScraper().scrape(timeout_s, delay_s, wishlist_titles))
+        deal_tasks.append(
+            KnapixScraper(rss_feeds=shops_cfg.get("knapix", {}).get("rss_feeds")).scrape(
+                timeout_s, delay_s, wishlist_titles
+            )
+        )
     if shops_cfg.get("ludum", {}).get("enabled", True):
-        deal_tasks.append(LudumPromoScraper().scrape(timeout_s, delay_s, wishlist_titles))
+        deal_tasks.append(
+            LudumPromoScraper(rss_feeds=shops_cfg.get("ludum", {}).get("rss_feeds")).scrape(
+                timeout_s, delay_s, wishlist_titles
+            )
+        )
     if shops_cfg.get("okkazeo", {}).get("enabled", True) and filters_cfg.get("include_okkazeo_used", True):
         deal_tasks.append(
-            OkkazeoScraper(rss_candidates=shops_cfg.get("okkazeo", {}).get("rss_candidates")).scrape(
+            OkkazeoScraper(rss_feeds=shops_cfg.get("okkazeo", {}).get("rss_feeds")).scrape(
                 timeout_s, delay_s, wishlist_titles
             )
         )
@@ -61,19 +73,25 @@ async def run_full_live_scan(config: dict[str, Any], db: LudoDatabase) -> list[d
                     key,
                     label,
                     url,
-                    rss_candidates=shops_cfg.get(key, {}).get("rss_candidates"),
+                    rss_feeds=shops_cfg.get(key, {}).get("rss_feeds"),
                 ).scrape(timeout_s, delay_s, wishlist_titles)
             )
 
     upcoming_tasks = []
     if shops_cfg.get("philibert", {}).get("enabled", True):
-        upcoming_tasks.append(PhilibertPreorderScraper().scrape(timeout_s))
+        upcoming_tasks.append(
+            PhilibertPreorderScraper(rss_feeds=shops_cfg.get("philibert", {}).get("rss_feeds")).scrape(timeout_s)
+        )
     if shops_cfg.get("ludum", {}).get("enabled", True):
-        upcoming_tasks.append(LudumPreorderScraper().scrape(timeout_s))
+        upcoming_tasks.append(
+            LudumPreorderScraper(rss_feeds=shops_cfg.get("ludum", {}).get("rss_feeds")).scrape(timeout_s)
+        )
     if shops_cfg.get("myludo_releases", {}).get("enabled", True):
         upcoming_tasks.append(MyLudoUpcomingScraper().scrape(max(18.0, timeout_s)))
     if shops_cfg.get("ludovox", {}).get("enabled", True):
-        upcoming_tasks.append(LudovoxRssScraper().scrape(timeout_s))
+        upcoming_tasks.append(
+            LudovoxRssScraper(rss_feeds=shops_cfg.get("ludovox", {}).get("rss_feeds")).scrape(timeout_s)
+        )
 
     deal_results, upcoming_results = await asyncio.gather(
         asyncio.gather(*deal_tasks, return_exceptions=True),

@@ -128,6 +128,7 @@ export interface ShopConfigEntry {
   enabled: boolean;
   label: string;
   type: 'deals' | 'upcoming' | 'both';
+  rss_feeds?: string[];
 }
 
 export interface LudoRadarConfig {

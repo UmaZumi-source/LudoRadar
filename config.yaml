@@ -19,54 +19,68 @@ shops:
     enabled: true
     label: "Knapix (Agrégateur)"
     type: "deals"
+    rss_feeds: []
   meeple_malin:
     enabled: true
     label: "Meeple Malin"
     type: "deals"
+    rss_feeds: []
   okkazeo:
     enabled: true
     label: "Okkazéo (Occasion)"
     type: "deals"
+    rss_feeds: []
   le_passe_temps:
     enabled: true
     label: "Le Passe Temps"
     type: "deals"
+    rss_feeds: []
   ludocortex:
     enabled: true
     label: "Ludocortex"
     type: "deals"
+    rss_feeds: []
   philibert:
     enabled: true
     label: "Philibert"
     type: "both"
+    rss_feeds: []
   esprit_jeu:
     enabled: true
     label: "Esprit Jeu"
     type: "deals"
+    rss_feeds: []
   ludum:
     enabled: true
     label: "Ludum"
     type: "both"
+    rss_feeds: []
   play_in:
     enabled: true
     label: "Play In"
     type: "both"
+    rss_feeds: []
   bcd_jeux:
     enabled: true
     label: "BCD Jeux"
     type: "deals"
+    rss_feeds: []
   ultrajeux:
     enabled: true
     label: "UltraJeux"
     type: "deals"
+    rss_feeds: []
   myludo_releases:
     enabled: true
     label: "MyLudo (Sorties à venir)"
     type: "upcoming"
+    rss_feeds: []
   ludovox:
     enabled: true
     label: "LudoVox (RSS Localisations VF)"
     type: "upcoming"
+    rss_feeds:
+      - "https://ludovox.fr/feed/"
 
 scraping:
   request_delay_seconds: 1.5

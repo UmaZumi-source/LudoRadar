@@ -199,9 +199,10 @@ Ouverte au clic sur une carte. Fermeture par clic fond, bouton `×`, touche `Éc
   - 6 cases à cocher (ruptures de stock, VF uniquement, exclure accessoires, Okkazéo occasion, Telegram, Discord)
   - Bouton `Enregistrer la configuration` (masqué et champs désactivés en mode statique GitHub Pages).
 - **Bloc droit (`Sources de veille activées`) :**
-  - Grille des boutiques/sources (`config.shops`) avec nom, type (`Promos`, `Futures sorties`, `Promos & Précommandes`) et case activé/désactivé.
+  - Grille des boutiques/sources (`config.shops`) avec nom, type (`Promos`, `Futures sorties`, `Promos & Précommandes`), case activé/désactivé et champ optionnel `rss_feeds: []` dans `config.yaml` (utilisé en priorité par `backend/smart_fetcher.py`).
 - **Bloc bas (`Rapport du dernier scan par source`) :**
-  - **Mobile (`md:hidden`) :** cartes empilées par source (nom, nombre d'entrées, message, catégorie, durée en ms).
+  - Chaque entrée de `lastScanLogs` indique la méthode de récupération utilisée par `smart_fetcher.py` en préfixe du message (`[rss_feed]`, `[http_standard]`, `[playwright_local]` ou `[blocked]`).
+  - **Mobile (`md:hidden`) :** cartes empilées par source (nom, nombre d'entrées, message avec méthode, catégorie, durée en ms).
   - **Desktop (`hidden md:block`) :** tableau 5 colonnes.
 
 ---
