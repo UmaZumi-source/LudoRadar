@@ -3,7 +3,7 @@
     "myludoProfileUrl": "https://www.myludo.fr/#!/profil/umamira-15912",
     "username": "Umamira",
     "avatarUrl": "https://www.myludo.fr/img/avatar/1797372947/ap/15912.png",
-    "ownedCount": 1154,
+    "ownedCount": 1156,
     "wishlistCount": 35,
     "customLists": [
       {
@@ -14,45 +14,45 @@
     "topMechanics": [
       {
         "name": "Déduction",
-        "weight": 199.6,
-        "count": 261
+        "weight": 209.0,
+        "count": 273
       },
       {
         "name": "Coopération",
-        "weight": 197.8,
-        "count": 263
+        "weight": 206.4,
+        "count": 274
       },
       {
         "name": "Logique",
-        "weight": 92.7,
-        "count": 121
+        "weight": 98.2,
+        "count": 128
       },
       {
         "name": "Observation",
-        "weight": 91.4,
-        "count": 120
+        "weight": 94.5,
+        "count": 124
       },
       {
         "name": "Gestion de main",
-        "weight": 86.2,
-        "count": 113
+        "weight": 87.0,
+        "count": 114
       },
       {
-        "name": "Combinaison",
-        "weight": 77.6,
-        "count": 101
+        "name": "Énigme",
+        "weight": 82.2,
+        "count": 110
       }
     ],
     "topThemes": [
       {
         "name": "Animaux",
-        "weight": 96.4,
-        "count": 124
+        "weight": 101.9,
+        "count": 131
       },
       {
         "name": "Enquêtes & Mystères",
-        "weight": 89.9,
-        "count": 119
+        "weight": 96.9,
+        "count": 128
       },
       {
         "name": "Fantastique",
@@ -61,13 +61,13 @@
       },
       {
         "name": "Abstrait",
-        "weight": 54.2,
-        "count": 70
+        "weight": 55.7,
+        "count": 72
       },
       {
         "name": "Humour",
-        "weight": 47.2,
-        "count": 61
+        "weight": 49.5,
+        "count": 64
       }
     ],
     "topAuthors": [
@@ -95,8 +95,8 @@
     "topPublishers": [
       {
         "name": "Iello",
-        "weight": 58.0,
-        "count": 79
+        "weight": 59.5,
+        "count": 81
       },
       {
         "name": "Gigamic",
@@ -110,14 +110,14 @@
       },
       {
         "name": "Cocktail Games",
-        "weight": 25.0,
-        "count": 32
+        "weight": 25.7,
+        "count": 33
       }
     ],
     "preferredPlayers": "2 joueurs · jusqu'à 4 joueurs",
-    "lastScanAt": "2026-12-23T07:40:34.335470+00:00",
+    "lastScanAt": "2026-12-24T07:40:44.140066+00:00",
     "aiAvailable": false,
-    "cacheEntriesCount": 1565
+    "cacheEntriesCount": 1611
   },
   "deals": [
     {
@@ -132,7 +132,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/affrontement-conquete/26312-king-of-tokyo-origins.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:08.162685+00:00",
+      "scrapedAt": "2026-12-24T07:40:18.891240+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 13.75,
       "isLowestPrice": true,
@@ -185,6 +185,148 @@
       }
     },
     {
+      "id": "ludocortex-cbe1eee66392",
+      "title": "Brin De Jasette - Vie De Star",
+      "ean": "9781897396216",
+      "shop": "Ludocortex",
+      "promoPrice": 16.25,
+      "originalPrice": 23.5,
+      "discountPercent": 31,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-de-des-ou-de-tuiles/961-brin-de-jasette-vie-de-star-autre-9781897396216.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.410470+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 13.54,
+      "isLowestPrice": false,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "3 – 8 joueurs",
+        "minPlayers": 3,
+        "maxPlayers": 8,
+        "durationLabel": "30 min",
+        "minDuration": 30,
+        "maxDuration": 30,
+        "ageLabel": "16+",
+        "mechanics": [
+          "Draft",
+          "Narration",
+          "Questions & Réponses"
+        ],
+        "themes": [
+          "Humour"
+        ],
+        "authors": [
+          "Jacinthe Cloutier"
+        ],
+        "publishers": [
+          "Editions Prisma"
+        ],
+        "summaryFr": "Payez-vous la tête d'une star grâce à Brin de jasette® Vie de Star! Plus de 300 noms de personnalités internationales à passer sur le grill!",
+        "coverUrl": "./covers/51c3362a87e8c5ae89d4f9b88f8449ea6eb04bfe.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "9781897396216",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 97,
+      "matchReason": "Extension directe de votre jeu Brin de Jasette · Par Jacinthe Cloutier (Brin de Jasette)",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": true,
+        "baseGameTitle": "Brin de Jasette",
+        "baseGameStatus": "owned"
+      }
+    },
+    {
+      "id": "mm-e9a3694d9d8c",
+      "title": "La Città",
+      "ean": "3760372234812",
+      "shop": "Philibert",
+      "promoPrice": 16.17,
+      "originalPrice": 53.9,
+      "discountPercent": 70,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.philibertnet.com/fr/grail-games/146560-la-citta-3760372234812.html?ae=1395",
+      "source": "meeple_malin",
+      "scrapedAt": "2026-12-24T07:40:13.668930+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 16.17,
+      "isLowestPrice": true,
+      "otherOffers": [
+        {
+          "shop": "Esprit Jeu",
+          "price": 18.87,
+          "url": "https://www.espritjeu.com/la-citta.html"
+        },
+        {
+          "shop": "Ludifolie",
+          "price": 32.34,
+          "url": "https://www.ludifolie.com/22550-la-citta.html"
+        }
+      ],
+      "specs": {
+        "playersLabel": "2 – 5 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 5,
+        "durationLabel": "120 min",
+        "minDuration": 120,
+        "maxDuration": 120,
+        "ageLabel": "12+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Construction",
+          "Italie",
+          "Ville"
+        ],
+        "authors": [
+          "Benjamin Laible"
+        ],
+        "publishers": [
+          "Grail Games"
+        ],
+        "summaryFr": "Un classique de la gestion, paru en 2000 et réédité depuis. Chacun développe ses cités dans l'Italie de la Renaissance, et les habitants quittent une ville pour sa voisine si elle répond mieux à leurs attentes en culture, en santé ou en éducation.",
+        "coverUrl": "https://meeplemalin.fr/_astro/554.BhRHrrDj_ZYp1m4.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": 554,
+        "bggRating": 7.0,
+        "ean": "3760372234812",
+        "language": "fr",
+        "otherOffers": [
+          {
+            "shop": "Esprit Jeu",
+            "price": 18.87,
+            "url": "https://www.espritjeu.com/la-citta.html"
+          },
+          {
+            "shop": "Ludifolie",
+            "price": 32.34,
+            "url": "https://www.ludifolie.com/22550-la-citta.html"
+          }
+        ]
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 95,
+      "matchReason": "Par Ben (50/50) · Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal !",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "mm-476761c37cdf",
       "title": "Namiji",
       "ean": "3770019647530",
@@ -196,10 +338,10 @@
       "inStock": true,
       "url": "https://www.philibertnet.com/fr/funforge/113821-namiji-3770019647530.html?ae=1395",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.853223+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.648218+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 11.87,
-      "isLowestPrice": false,
+      "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
         "playersLabel": "2 – 5 joueurs",
@@ -210,10 +352,8 @@
         "maxDuration": 60,
         "ageLabel": "8+",
         "mechanics": [
-          "Collection",
-          "Déplacement",
-          "Prise de risque",
-          "Programmation"
+          "Stratégie",
+          "Gestion de main"
         ],
         "themes": [
           "Asie",
@@ -240,7 +380,7 @@
       "wishlistDesire": null,
       "customListName": null,
       "affinityScore": 95,
-      "matchReason": "Par Antoine Bauza (7 Wonders Architects) · Mécaniques Collection & Déplacement proches de 10 Minutes pour un Butin - La Tour du Magicien",
+      "matchReason": "Par Antoine Bauza (7 Wonders Architects) · Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal !",
       "aiEnhanced": false,
       "expansion": {
         "isExpansion": false,
@@ -259,7 +399,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/abstrait-tactique/27030-dragons-des-mers.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:12.133571+00:00",
+      "scrapedAt": "2026-12-24T07:40:22.551514+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 12.5,
       "isLowestPrice": true,
@@ -326,7 +466,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/observation-rapidite/25361-order-overload-cafe.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:08.111899+00:00",
+      "scrapedAt": "2026-12-24T07:40:18.853912+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 10.0,
       "isLowestPrice": true,
@@ -386,7 +526,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/mindbug/27914-mindbug-bataille-de-fruits-royale.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:08.143870+00:00",
+      "scrapedAt": "2026-12-24T07:40:18.877904+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 8.45,
       "isLowestPrice": false,
@@ -458,7 +598,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/mindbug/27980-mindbug-bataille-de-fruits-galactique.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:08.146304+00:00",
+      "scrapedAt": "2026-12-24T07:40:18.879909+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 8.45,
       "isLowestPrice": false,
@@ -519,53 +659,55 @@
       }
     },
     {
-      "id": "play_in-4cea9c6d2f97",
-      "title": "Mieze Katze",
-      "ean": "1783046701639",
-      "shop": "Play In",
-      "promoPrice": 17.2,
-      "originalPrice": 23.18,
-      "discountPercent": 26,
+      "id": "ludocortex-bba0ff2c6ae7",
+      "title": "Alkemy - Guide Des Aurloks",
+      "ean": "9782918045045",
+      "shop": "Ludocortex",
+      "promoPrice": 12.35,
+      "originalPrice": 19.0,
+      "discountPercent": 35,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/600941/mieze-katze?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.828431+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 13.45,
+      "url": "https://www.ludocortex.fr/317-alkemy-guide-des-aurloks-les-xii-singes-9782918045045.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.405108+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 11.71,
       "isLowestPrice": false,
       "otherOffers": [],
       "specs": {
         "playersLabel": "2 – 6 joueurs",
         "minPlayers": 2,
         "maxPlayers": 6,
-        "durationLabel": "15 – 20 min",
-        "minDuration": 15,
-        "maxDuration": 20,
-        "ageLabel": "8+",
+        "durationLabel": "180 – 999 min",
+        "minDuration": 180,
+        "maxDuration": 999,
+        "ageLabel": "14+",
         "mechanics": [
-          "Adresse & Dextérité",
+          "Chance & Hasard",
           "Coopération",
-          "Défis",
-          "Simultanéité"
+          "Jet De Dés",
+          "Narration"
         ],
         "themes": [
-          "Chats",
-          "Souris"
+          "Magie & Sorcellerie",
+          "Médiéval Fantastique"
         ],
         "authors": [
-          "Jens Merkl",
-          "Ralf Zur Linde"
+          "Benoit Jonot",
+          "Cyril Denoual",
+          "Franck Plasse",
+          "Jérôme Larré"
         ],
         "publishers": [
-          "Blackrock Games"
+          "Les XII Singes"
         ],
-        "summaryFr": "Dans Mieze Katze, les joueurs coopèrent pour réaliser des performances en suivant un rythme qu'ils créent eux-mêmes. Le but est de rester synchronisés en effectuant les actions indiquées par les cartes tout en conservant le rythme \"Mieze Katze\".",
-        "coverUrl": "./covers/78e0c84c2fad6a475470f67c47b051ff6ebc614a.jpg",
+        "summaryFr": "Alkemy est l'adaptation du jeu de figurines éponyme publié originellement par les éditions Kraken et ensuite par Alchemist Miniatures. Elle a eu une première vie rôliste en 2009 sous forme de suppléments pour D&amp;D4, nécessitant le manuel des joueurs afin de pouvoir être jouée.",
+        "coverUrl": "./covers/52f6b73da5cf341b3b5fe3ab97d6c4d366c5f2ad.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_coop_observatory_1795545329218.jpg",
         "bggId": null,
         "bggRating": null,
-        "ean": "3770033532263",
+        "ean": "9782918045939",
         "language": "",
         "otherOffers": []
       },
@@ -573,7 +715,71 @@
       "wishlistDesire": null,
       "customListName": null,
       "affinityScore": 94,
-      "matchReason": "Par Jens Merkl (Donnant Donnant) · Mécaniques Adresse & Dextérité & Coopération proches de 3 Secondes (pas plus !)",
+      "matchReason": "Par Ben (50/50) · Mécaniques Chance & Hasard & Coopération proches de #FFFFFF",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "bcd_jeux-c4f3114b2751",
+      "title": "Aeon's End : Le Commencement",
+      "ean": "3760372236205",
+      "shop": "BCD Jeux",
+      "promoPrice": 42.32,
+      "originalPrice": 52.9,
+      "discountPercent": 20,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.bcd-jeux.fr/expert/38169-aeon-s-end-le-commencement-kolossal-games-3760372236205.html",
+      "source": "bcd_jeux",
+      "scrapedAt": "2026-12-24T07:40:15.154721+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 42.32,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "1 – 4 joueurs",
+        "minPlayers": 1,
+        "maxPlayers": 4,
+        "durationLabel": "60 min",
+        "minDuration": 60,
+        "maxDuration": 60,
+        "ageLabel": "14+",
+        "mechanics": [
+          "Coopération",
+          "Deck building",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Heroic Fantasy",
+          "Monstres & Créatures"
+        ],
+        "authors": [
+          "Dávid Turczi",
+          "Kevin Riley",
+          "Nick Little",
+          "Sydney Engelstein"
+        ],
+        "publishers": [
+          "Indie Boards & Cards",
+          "Kolossal Games"
+        ],
+        "summaryFr": "\"Dans sa jeunesse, Brama avait un rêve. Un rêve d'une nouvelle ville. Un nouveau foyer. À l'abri des Sans-nom pour toujours.",
+        "coverUrl": "./covers/a8f9b169f8785b656b467bb96ab65cb8b357c6d6.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_coop_observatory_1795545329218.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "3760372236205",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 94,
+      "matchReason": "Par Nick Little (Expedition Arès - Terraforming Mars) · Mécaniques Coopération & Deck building proches de 14 Minutes!",
       "aiEnhanced": false,
       "expansion": {
         "isExpansion": false,
@@ -592,7 +798,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/134002797",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.015430+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.723683+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 53.9,
       "isLowestPrice": true,
@@ -656,7 +862,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/les-jeux-a-cocher/25810-coche-express.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:08.129369+00:00",
+      "scrapedAt": "2026-12-24T07:40:18.866709+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 4.2,
       "isLowestPrice": true,
@@ -716,7 +922,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/tous-nos-jeux/23826-rauha.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:12.128714+00:00",
+      "scrapedAt": "2026-12-24T07:40:22.546711+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 17.55,
       "isLowestPrice": true,
@@ -766,6 +972,126 @@
       }
     },
     {
+      "id": "ludocortex-65cde40ddf47",
+      "title": "Kart Sur Glace - White Kart",
+      "ean": "3770002129173",
+      "shop": "Ludocortex",
+      "promoPrice": 6.44,
+      "originalPrice": 9.9,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-d-ambiance/3705-kart-sur-glace-white-kart-extension-les-xii-singes-3770002129173.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.444154+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 6.44,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 6 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 6,
+        "durationLabel": "30 min",
+        "minDuration": 30,
+        "maxDuration": 30,
+        "ageLabel": "8+",
+        "mechanics": [
+          "Déplacement",
+          "Gestion de main",
+          "Pichenette"
+        ],
+        "themes": [
+          "Course",
+          "Polaire"
+        ],
+        "authors": [
+          "Florian Fay"
+        ],
+        "publishers": [
+          "Les XII Singes"
+        ],
+        "summaryFr": "Titre francophone mêlant déplacement, gestion de main, pichenette pour 2 – 6 joueurs (30 min).",
+        "coverUrl": "./covers/2dacedc7b6eecf217cbd9ce20d3d32ffa25ed294.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 92,
+      "matchReason": "Par Florian Fay (Infernal Wagon) · Mécaniques Déplacement & Gestion de main proches de Chakra",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-9b463e562d1b",
+      "title": "Der Palast Von Eschnapur",
+      "ean": "4007396093506",
+      "shop": "Ludocortex",
+      "promoPrice": 24.13,
+      "originalPrice": 34.56,
+      "discountPercent": 30,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-en-import/5093-der-palast-von-eschnapur-amigo-4007396093506.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.422681+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 24.13,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "60 min",
+        "minDuration": 60,
+        "maxDuration": 60,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Majorité",
+          "Programmation"
+        ],
+        "themes": [
+          "Asie",
+          "Inde"
+        ],
+        "authors": [
+          "Inka Brand",
+          "Markus Brand"
+        ],
+        "publishers": [
+          "Amigo Spiele"
+        ],
+        "summaryFr": "2 à 4 joueurs tentent de construire un palais composé de 8 parties dont seulement six sont utilisées.Les joueurs enchérissent avec des cartes or pour corrompre des fonctionnaires appelés Maharajahs, puis activent des actions spéciales afin de collecter du matériel pour soutenir le palais.",
+        "coverUrl": "./covers/e475f7af585cd662ff120ef2a27ce88a8ef2ef29.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 92,
+      "matchReason": "Par Inka Brand (Andor Junior) · Mécaniques Majorité & Programmation proches de 7 Wonders Duel",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "knapix-995ebaca4dca",
       "title": "Bossin' Space",
       "ean": "8590228047205",
@@ -777,7 +1103,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/154780279",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.016051+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.724281+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 24.95,
       "isLowestPrice": true,
@@ -826,81 +1152,6 @@
       }
     },
     {
-      "id": "play_in-418584ac489c",
-      "title": "Ink",
-      "ean": "1783049823400",
-      "shop": "Play In",
-      "promoPrice": 18.25,
-      "originalPrice": 37.28,
-      "discountPercent": 51,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/590100/ink?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.825469+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 14.78,
-      "isLowestPrice": false,
-      "otherOffers": [
-        {
-          "shop": "Variantes",
-          "price": 24.6,
-          "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58269-ink-3558380131380.html"
-        },
-        {
-          "shop": "L'Oeuf Cube",
-          "price": 20.5,
-          "url": "https://oeufcube.com/promotions/11947-ink.html"
-        }
-      ],
-      "specs": {
-        "playersLabel": "1 joueurs",
-        "minPlayers": 1,
-        "maxPlayers": 1,
-        "durationLabel": "30 – 60 min",
-        "minDuration": 30,
-        "maxDuration": 60,
-        "ageLabel": "8+",
-        "mechanics": [
-          "Déduction",
-          "Énigme"
-        ],
-        "themes": [
-          "Fantastique"
-        ],
-        "authors": [
-          "Cyril Demaegd"
-        ],
-        "publishers": [
-          "Space Cowboys"
-        ],
-        "summaryFr": "Un jeu de pose de tuiles de Kasper Lapp, sur le thème de l'art de l'encre : chacun compose son propre tableau en choisissant et en plaçant des tuiles, avec autant de tactique que de sens artistique. Dès 8 ans, en 30 minutes à une heure.",
-        "coverUrl": "./covers/a848ee9e68f6978a8f2d5414bc183233d52126c7.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_deduction_clockwork_1795545329455.jpg",
-        "bggId": 437301,
-        "bggRating": 6.9,
-        "ean": "3558387002614",
-        "language": "fr",
-        "otherOffers": [
-          {
-            "shop": "Variantes",
-            "price": 24.6,
-            "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58269-ink-3558380131380.html"
-          }
-        ]
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 91,
-      "matchReason": "Par Cyril Demaegd (Unlock ! Short Adventures - L'Ascension) · Mécaniques Déduction & Énigme proches de 13 indices",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
       "id": "mm-4a07885cd211",
       "title": "Whistle Mountain",
       "ean": "3770004610877",
@@ -912,7 +1163,7 @@
       "inStock": true,
       "url": "https://oeufcube.com/promotions/15177-whistle-mountain.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.872442+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.666968+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 30.0,
       "isLowestPrice": true,
@@ -932,8 +1183,9 @@
         "maxDuration": 120,
         "ageLabel": "14+",
         "mechanics": [
-          "Stratégie",
-          "Gestion de main"
+          "Gestion de ressources",
+          "Placement d'Ouvriers",
+          "Placement De Tuiles"
         ],
         "themes": [
           "Aviation",
@@ -967,7 +1219,66 @@
       "wishlistDesire": null,
       "customListName": null,
       "affinityScore": 88,
-      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Édité par Bézier Games (Cat in the Box - L'Expérience du jeu de plis)",
+      "matchReason": "Mécaniques Gestion de ressources & Placement d'Ouvriers proches de 7 Wonders Duel · Édité par Bézier Games (Cat in the Box - L'Expérience du jeu de plis)",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "mm-edc677407623",
+      "title": "Boonlake",
+      "ean": "3770023051606",
+      "shop": "L'Oeuf Cube",
+      "promoPrice": 36.0,
+      "originalPrice": 60.0,
+      "discountPercent": 40,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://oeufcube.com/jeux-de-societe/395-boonlake.html",
+      "source": "meeple_malin",
+      "scrapedAt": "2026-12-24T07:40:13.676457+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 36.0,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "1 – 4 joueurs",
+        "minPlayers": 1,
+        "maxPlayers": 4,
+        "durationLabel": "120 – 180 min",
+        "minDuration": 120,
+        "maxDuration": 180,
+        "ageLabel": "14+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Bovins",
+          "Colonisation"
+        ],
+        "authors": [
+          "Alexander Pfister"
+        ],
+        "publishers": [
+          "Super Meeple"
+        ],
+        "summaryFr": "Un jeu de gestion exigeant d'Alexander Pfister. Pionniers installés au bord d'un lac encore inexploré, les joueurs explorent les environs, bâtissent maisons et villages, élèvent du bétail, produisent des matières premières et développent les infrastructures de la région.",
+        "coverUrl": "https://meeplemalin.fr/_astro/343905.DQMOg_nJ_1QgAoS.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": 343905,
+        "bggRating": 7.6,
+        "ean": "3770023051606",
+        "language": "fr",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 88,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Édité par Super Meeple (Deckscape - Braquage à Venise)",
       "aiEnhanced": false,
       "expansion": {
         "isExpansion": false,
@@ -986,7 +1297,7 @@
       "inStock": true,
       "url": "https://www.espritjeu.com/boooop.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.894051+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.689098+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 10.13,
       "isLowestPrice": false,
@@ -1045,7 +1356,7 @@
       "inStock": true,
       "url": "https://oeufcube.com/jeux-cooperatifs/15007-sword-sorcery-les-ames-immortelles-boite-abimee.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.905174+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.699511+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 55.2,
       "isLowestPrice": true,
@@ -1090,6 +1401,64 @@
       }
     },
     {
+      "id": "ludocortex-46c8f0b664d7",
+      "title": "Gazobu",
+      "ean": "3558380003366",
+      "shop": "Ludocortex",
+      "promoPrice": 6.5,
+      "originalPrice": 10.0,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-de-poche/3032-gazobu-asmodee-3558380003366.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.434879+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 6.5,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "20 min",
+        "minDuration": 20,
+        "maxDuration": 20,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [
+          "Pierre Nicolas Lapointe"
+        ],
+        "publishers": [
+          "Asmodee"
+        ],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (20 min).",
+        "coverUrl": "./covers/55b7243955b77dd6a578252819b82b17ad46a89f.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "3558380003366",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 87,
+      "matchReason": "Par Apo (Speek) · Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal !",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "mm-efced3fb8d25",
       "title": "Escape from New York",
       "ean": "3760372232665",
@@ -1101,10 +1470,10 @@
       "inStock": true,
       "url": "https://www.philibertnet.com/fr/matagot/136415-escape-from-new-york-3760372232665.html?ae=1395",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.903013+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.697775+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 10.7,
-      "isLowestPrice": false,
+      "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
         "playersLabel": "1 – 4 joueurs",
@@ -1115,10 +1484,9 @@
         "maxDuration": 120,
         "ageLabel": "14+",
         "mechanics": [
-          "Bluff",
-          "Deck building",
-          "Exploration",
-          "Placement De Cartes"
+          "Déduction",
+          "Coopération",
+          "Collection"
         ],
         "themes": [
           "États-Unis",
@@ -1133,7 +1501,7 @@
         ],
         "summaryFr": "Un jeu semi-coopératif de Kevin Wilson, tiré du film de John Carpenter. Snake, Brain, Maggie ou Cabbie doivent retrouver le président et sa précieuse cassette dans un Manhattan devenu prison, puis les ramener en moins de 24 heures en échappant aux gangs.",
         "coverUrl": "https://meeplemalin.fr/_astro/362723.ByIM_Gm8_ZrFkj4.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_trick_taking_ocean_1795545328976.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_deduction_clockwork_1795545329455.jpg",
         "bggId": 362723,
         "bggRating": 7.3,
         "ean": "3760372232665",
@@ -1144,7 +1512,7 @@
       "wishlistDesire": null,
       "customListName": null,
       "affinityScore": 86,
-      "matchReason": "Mécaniques Bluff & Deck building proches de 1% - Le Jeu Qui Fait Décimal ! · Édité par Matagot (7 Yokai)",
+      "matchReason": "Mécaniques Déduction & Coopération proches de 13 indices · Édité par Matagot (7 Yokai)",
       "aiEnhanced": false,
       "expansion": {
         "isExpansion": false,
@@ -1163,7 +1531,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/developpement-construction/26094-an-age-contrived.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:08.119306+00:00",
+      "scrapedAt": "2026-12-24T07:40:18.859366+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 16.88,
       "isLowestPrice": false,
@@ -1213,6 +1581,134 @@
       }
     },
     {
+      "id": "mm-91a2b78dacd1",
+      "title": "Ink",
+      "ean": "3558387002614",
+      "shop": "L'Oeuf Cube",
+      "promoPrice": 20.5,
+      "originalPrice": 41.0,
+      "discountPercent": 50,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://oeufcube.com/promotions/11947-ink.html",
+      "source": "meeple_malin",
+      "scrapedAt": "2026-12-24T07:40:13.687239+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 14.78,
+      "isLowestPrice": false,
+      "otherOffers": [
+        {
+          "shop": "Variantes",
+          "price": 24.6,
+          "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58269-ink-3558380131380.html"
+        }
+      ],
+      "specs": {
+        "playersLabel": "1 joueurs",
+        "minPlayers": 1,
+        "maxPlayers": 1,
+        "durationLabel": "30 – 60 min",
+        "minDuration": 30,
+        "maxDuration": 60,
+        "ageLabel": "8+",
+        "mechanics": [
+          "Placement de tuiles",
+          "Construction de tableau"
+        ],
+        "themes": [
+          "Fantastique"
+        ],
+        "authors": [
+          "Cyril Demaegd"
+        ],
+        "publishers": [
+          "Final Score Games"
+        ],
+        "summaryFr": "Un jeu de pose de tuiles de Kasper Lapp, sur le thème de l'art de l'encre : chacun compose son propre tableau en choisissant et en plaçant des tuiles, avec autant de tactique que de sens artistique. Dès 8 ans, en 30 minutes à une heure.",
+        "coverUrl": "https://meeplemalin.fr/_astro/437301.KNlMlKyS_ZHGNob.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": 437301,
+        "bggRating": 6.9,
+        "ean": "3558387002614",
+        "language": "fr",
+        "otherOffers": [
+          {
+            "shop": "Variantes",
+            "price": 24.6,
+            "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58269-ink-3558380131380.html"
+          }
+        ]
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 86,
+      "matchReason": "Par Cyril Demaegd (Unlock ! Short Adventures - L'Ascension) · Mécaniques Placement De Tuiles & Construction proches de 101 - Le Match",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-ec67dd8353d1",
+      "title": "Altamira",
+      "ean": "4015682276007",
+      "shop": "Ludocortex",
+      "promoPrice": 22.75,
+      "originalPrice": 35.0,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-en-import/329-altamira-zoch-4015682276007.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.406610+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 18.96,
+      "isLowestPrice": false,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "3 – 5 joueurs",
+        "minPlayers": 3,
+        "maxPlayers": 5,
+        "durationLabel": "75 min",
+        "minDuration": 75,
+        "maxDuration": 75,
+        "ageLabel": "12+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [
+          "Peter-Paul Joopen"
+        ],
+        "publishers": [
+          "Zoch Zum Spielen"
+        ],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 3 – 5 joueurs (75 min).",
+        "coverUrl": "./covers/d3e8572f04cddb58dedd26e7864d489d7f240877.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 86,
+      "matchReason": "Par Paul (Speek) · Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal !",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "knapix-a8c166818e40",
       "title": "Les Charlatans de Belcastel - Le Duel",
       "ean": "4001504884918",
@@ -1224,7 +1720,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/134094960",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.012898+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.720963+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 15.33,
       "isLowestPrice": true,
@@ -1282,7 +1778,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/nos-bonnes-affaires/25672-stress-botics.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:08.115556+00:00",
+      "scrapedAt": "2026-12-24T07:40:18.856672+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 15.0,
       "isLowestPrice": true,
@@ -1344,7 +1840,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/developpement-construction/27902-mesos.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:12.122681+00:00",
+      "scrapedAt": "2026-12-24T07:40:22.540781+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 8.93,
       "isLowestPrice": true,
@@ -1402,7 +1898,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/affrontement-conquete/27892-altay.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:12.130800+00:00",
+      "scrapedAt": "2026-12-24T07:40:22.548737+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 16.07,
       "isLowestPrice": true,
@@ -1462,7 +1958,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/154792800",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.009856+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.717770+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 40.43,
       "isLowestPrice": false,
@@ -1525,7 +2021,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/pagan-les-ancetres-extension-14872",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.262127+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.048389+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 10.13,
       "isLowestPrice": true,
@@ -1590,7 +2086,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/feelings-14920",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.263083+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.049352+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 20.18,
       "isLowestPrice": true,
@@ -1630,7 +2126,7 @@
       "wishlistDesire": null,
       "customListName": null,
       "affinityScore": 84,
-      "matchReason": "Par Jean-Louis Roubira (Dixit Kids) · Mécanique Déduction proche de 13 indices",
+      "matchReason": "Par Jean-Louis Roubira (Dixit) · Mécanique Déduction proche de 13 indices",
       "aiEnhanced": false,
       "expansion": {
         "isExpansion": false,
@@ -1638,72 +2134,58 @@
       }
     },
     {
-      "id": "mm-4f2ee13f410f",
-      "title": "Video Game Champion",
-      "ean": "5430003304532",
-      "shop": "Ludifolie",
-      "promoPrice": 22.45,
-      "originalPrice": 44.9,
-      "discountPercent": 50,
+      "id": "mm-6cfc3a9acd40",
+      "title": "Inventions: Evolution of Ideas",
+      "ean": "0736640880848",
+      "shop": "Philibert",
+      "promoPrice": 82.45,
+      "originalPrice": 149.9,
+      "discountPercent": 45,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.ludifolie.com/21279-video-game-champion.html",
+      "url": "https://www.philibertnet.com/fr/eagle-gryphon-games/125504-inventions-evolution-of-ideas-736640880848.html?ae=1395",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.863384+00:00",
-      "freeShippingEur": null,
-      "lowestSeenPrice": 22.45,
+      "scrapedAt": "2026-12-24T07:40:13.663401+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 82.45,
       "isLowestPrice": true,
-      "otherOffers": [
-        {
-          "shop": "Variantes",
-          "price": 31.43,
-          "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58391-video-games-champion-5430003304532.html"
-        }
-      ],
+      "otherOffers": [],
       "specs": {
-        "playersLabel": "2 – 5 joueurs",
+        "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
-        "maxPlayers": 5,
-        "durationLabel": "75 min",
-        "minDuration": 75,
-        "maxDuration": 75,
+        "maxPlayers": 4,
+        "durationLabel": "120 – 180 min",
+        "minDuration": 120,
+        "maxDuration": 180,
         "ageLabel": "14+",
         "mechanics": [
-          "Collection",
+          "Stratégie",
           "Gestion de main"
         ],
         "themes": [
-          "Jeu vidéo"
+          "Inventions",
+          "Technologie"
         ],
         "authors": [
-          "André Luiz Silva Negrão",
-          "Patrick Matheus"
+          "Vital Lacerda"
         ],
         "publishers": [
-          "Arcane Wonders",
-          "Calamity Games",
-          "Maldito Games"
+          "Eagle-Gryphon Games"
         ],
-        "summaryFr": "Un jeu de collection dans les années 1990 : chacun incarne un enfant qui jongle entre l'école, les corvées et l'argent de poche pour jouer au plus de jeux vidéo possible.",
-        "coverUrl": "https://meeplemalin.fr/_astro/234432.D2wcj-P9_Z1zTFwK.jpg",
+        "summaryFr": "Un jeu expert de Vital Lacerda sur l'histoire des idées. Chacun fait évoluer sa civilisation au fil des époques en développant des idées, représentées par des cartes, qui deviennent les grandes inventions de l'humanité. Un jeu long et dense, pour amateurs de défis.",
+        "coverUrl": "https://meeplemalin.fr/_astro/347305.CHFi61FS_wxIdM.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": 234432,
-        "bggRating": 7.3,
-        "ean": "5430003304532",
+        "bggId": 347305,
+        "bggRating": 7.9,
+        "ean": "0736640880848",
         "language": "fr",
-        "otherOffers": [
-          {
-            "shop": "Variantes",
-            "price": 31.43,
-            "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58391-video-games-champion-5430003304532.html"
-          }
-        ]
+        "otherOffers": []
       },
       "isWishlist": false,
       "wishlistDesire": null,
       "customListName": null,
       "affinityScore": 83,
-      "matchReason": "Mécaniques Collection & Gestion de main proches de 10 Minutes pour un Butin - La Tour du Magicien · Édité par Arcane Wonders (Bestioles en Guerre - Air, Land & Sea)",
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Inventions apprécié dans votre ludothèque",
       "aiEnhanced": false,
       "expansion": {
         "isExpansion": false,
@@ -1722,7 +2204,7 @@
       "inStock": true,
       "url": "https://www.espritjeu.com/skara-brae.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.879950+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.674725+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 17.95,
       "isLowestPrice": true,
@@ -1781,7 +2263,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/developpement-construction/25332-path-of-civilization.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:08.123503+00:00",
+      "scrapedAt": "2026-12-24T07:40:18.862070+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 51.0,
       "isLowestPrice": true,
@@ -1827,6 +2309,64 @@
       }
     },
     {
+      "id": "ludocortex-3235162ca8ca",
+      "title": "Crazy Creatures Of Dr Doom",
+      "ean": "8718026300531",
+      "shop": "Ludocortex",
+      "promoPrice": 8.13,
+      "originalPrice": 12.5,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-de-cartes/1884-crazy-creatures-of-dr-doom-white-goblin-games-8718026300531.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.418169+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 8.13,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "20 min",
+        "minDuration": 20,
+        "maxDuration": 20,
+        "ageLabel": "7+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [
+          "Michael Schacht"
+        ],
+        "publishers": [
+          "White Goblin Games"
+        ],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (20 min).",
+        "coverUrl": "./covers/60c135c59af87361cda5b6bbd0522550a06484bd.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 82,
+      "matchReason": "Par Michael Schacht (Coloretto) · Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal !",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "ludum-a4abcc1f8ead",
       "title": "Charuma - Jeu Rescapé",
       "ean": "3770031130058",
@@ -1838,7 +2378,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/charuma-14946",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.260145+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.046401+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 10.13,
       "isLowestPrice": true,
@@ -1885,81 +2425,58 @@
       }
     },
     {
-      "id": "mm-e9a3694d9d8c",
-      "title": "La Città",
-      "ean": "3760372234812",
-      "shop": "Philibert",
-      "promoPrice": 16.17,
-      "originalPrice": 53.9,
-      "discountPercent": 70,
+      "id": "ludocortex-ad7dde619d08",
+      "title": "Chazz",
+      "ean": "3760052140815",
+      "shop": "Ludocortex",
+      "promoPrice": 8.45,
+      "originalPrice": 13.0,
+      "discountPercent": 35,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.philibertnet.com/fr/grail-games/146560-la-citta-3760372234812.html?ae=1395",
-      "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.874324+00:00",
+      "url": "https://www.ludocortex.fr/a-partir-de-6-ans/1264-chazz-cocktail-games-3760052140815.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.412827+00:00",
       "freeShippingEur": 60,
-      "lowestSeenPrice": 16.17,
-      "isLowestPrice": true,
-      "otherOffers": [
-        {
-          "shop": "Esprit Jeu",
-          "price": 18.87,
-          "url": "https://www.espritjeu.com/la-citta.html"
-        },
-        {
-          "shop": "Ludifolie",
-          "price": 32.34,
-          "url": "https://www.ludifolie.com/22550-la-citta.html"
-        }
-      ],
+      "lowestSeenPrice": 7.04,
+      "isLowestPrice": false,
+      "otherOffers": [],
       "specs": {
-        "playersLabel": "2 – 5 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 5,
-        "durationLabel": "120 min",
-        "minDuration": 120,
-        "maxDuration": 120,
-        "ageLabel": "12+",
+        "playersLabel": "4 – 8 joueurs",
+        "minPlayers": 4,
+        "maxPlayers": 8,
+        "durationLabel": "15 min",
+        "minDuration": 15,
+        "maxDuration": 15,
+        "ageLabel": "6+",
         "mechanics": [
-          "Empilement",
-          "Placement De Cartes"
+          "Élimination",
+          "Rapidité",
+          "Temps réel"
         ],
         "themes": [
-          "Construction",
-          "Italie",
-          "Ville"
+          "Animaux"
         ],
         "authors": [
-          "Benjamin Laible"
+          "Loïc Lamy"
         ],
         "publishers": [
-          "Potam Games"
+          "Cocktail Games"
         ],
-        "summaryFr": "Un classique de la gestion, paru en 2000 et réédité depuis. Chacun développe ses cités dans l'Italie de la Renaissance, et les habitants quittent une ville pour sa voisine si elle répond mieux à leurs attentes en culture, en santé ou en éducation.",
-        "coverUrl": "https://meeplemalin.fr/_astro/554.BhRHrrDj_ZYp1m4.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_trick_taking_ocean_1795545328976.jpg",
-        "bggId": 554,
-        "bggRating": 7.0,
-        "ean": "3760372234812",
-        "language": "fr",
-        "otherOffers": [
-          {
-            "shop": "Esprit Jeu",
-            "price": 18.87,
-            "url": "https://www.espritjeu.com/la-citta.html"
-          },
-          {
-            "shop": "Ludifolie",
-            "price": 32.34,
-            "url": "https://www.ludifolie.com/22550-la-citta.html"
-          }
-        ]
+        "summaryFr": "Entrez dans la peau de chats intrépides et sortez les griffes pour marquer votre territoire. Comme aux chaises musicales, tournez autour de la table et, au signal du meneur, précipitez-vous sur une chaise.",
+        "coverUrl": "./covers/52c37f20b6e24e7f07652dd87f06cf4f4561baa6.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "3760052140815",
+        "language": "",
+        "otherOffers": []
       },
       "isWishlist": false,
       "wishlistDesire": null,
       "customListName": null,
       "affinityScore": 81,
-      "matchReason": "Par Ben (50/50) · Mécanique Placement De Cartes proche de 7 Yokai",
+      "matchReason": "Mécaniques Élimination & Rapidité proches de Clank! - Les aventuriers du deck-building · Édité par Cocktail Games (Blitz !)",
       "aiEnhanced": false,
       "expansion": {
         "isExpansion": false,
@@ -1978,7 +2495,7 @@
       "inStock": true,
       "url": "https://www.variantes.com/commerce-nego-et-bluff/55290-ready-set-bet-3701551701459.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.887010+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.681730+00:00",
       "freeShippingEur": null,
       "lowestSeenPrice": 22.33,
       "isLowestPrice": true,
@@ -2034,7 +2551,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/104854094",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.010440+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.718346+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 17.9,
       "isLowestPrice": true,
@@ -2092,7 +2609,7 @@
       "inStock": true,
       "url": "https://www.espritjeu.com/mission-planete-rouge.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.878120+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.672923+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 22.49,
       "isLowestPrice": true,
@@ -2137,6 +2654,83 @@
       }
     },
     {
+      "id": "mm-c483e91fa032",
+      "title": "Halo: Flashpoint",
+      "ean": "5060924987240",
+      "shop": "Esprit Jeu",
+      "promoPrice": 40.14,
+      "originalPrice": 66.9,
+      "discountPercent": 40,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.espritjeu.com/halo-flashpoint-recon-edition.html",
+      "source": "meeple_malin",
+      "scrapedAt": "2026-12-24T07:40:13.703193+00:00",
+      "freeShippingEur": 59,
+      "lowestSeenPrice": 40.14,
+      "isLowestPrice": true,
+      "otherOffers": [
+        {
+          "shop": "Variantes",
+          "price": 47.25,
+          "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58352-halo-flashpoint-recon-edition-3760372234515.html"
+        },
+        {
+          "shop": "Ludifolie",
+          "price": 47.53,
+          "url": "https://www.ludifolie.com/22012-halo-flashpoint-edition-recon.html"
+        }
+      ],
+      "specs": {
+        "playersLabel": "2 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "durationLabel": "30 – 90 min",
+        "minDuration": 30,
+        "maxDuration": 90,
+        "ageLabel": "14+",
+        "mechanics": [
+          "Affrontement"
+        ],
+        "themes": [
+          "Jeu vidéo"
+        ],
+        "authors": [],
+        "publishers": [
+          "Kolossal Games"
+        ],
+        "summaryFr": "Un jeu d'escarmouche avec figurines tiré du jeu vidéo Halo. Deux joueurs dirigent chacun une escouade sur un terrain quadrillé et s'affrontent pour remplir les objectifs du scénario. Dès 14 ans, pour des parties de 30 à 90 minutes.",
+        "coverUrl": "https://meeplemalin.fr/_astro/418316.akJjSFzh_Z16HY4A.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": 418316,
+        "bggRating": 8.1,
+        "ean": "5060924987240",
+        "language": "fr",
+        "otherOffers": [
+          {
+            "shop": "Variantes",
+            "price": 47.25,
+            "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58352-halo-flashpoint-recon-edition-3760372234515.html"
+          },
+          {
+            "shop": "Ludifolie",
+            "price": 47.53,
+            "url": "https://www.ludifolie.com/22012-halo-flashpoint-edition-recon.html"
+          }
+        ]
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 80,
+      "matchReason": "Mécanique Affrontement Direct proche de 365 Aventures - Le Donjon - 2025 · Édité par Kolossal Games (Almost Innocent)",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "mm-96f671822ae2",
       "title": "Senjutsu : Bataille pour le Japon",
       "ean": "3760372231255",
@@ -2148,7 +2742,7 @@
       "inStock": true,
       "url": "https://www.philibertnet.com/fr/matagot/134066-senjutsu-bataille-pour-le-japon-3760372231255.html?ae=1395",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.906938+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.701289+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 17.69,
       "isLowestPrice": true,
@@ -2193,57 +2787,63 @@
       }
     },
     {
-      "id": "mm-edc677407623",
-      "title": "Boonlake",
-      "ean": "3770023051606",
-      "shop": "L'Oeuf Cube",
-      "promoPrice": 36.0,
-      "originalPrice": 60.0,
-      "discountPercent": 40,
+      "id": "ludocortex-70599d639650",
+      "title": "Hop !",
+      "ean": "3770001556437",
+      "shop": "Ludocortex",
+      "promoPrice": 29.25,
+      "originalPrice": 45.0,
+      "discountPercent": 35,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://oeufcube.com/jeux-de-societe/395-boonlake.html",
-      "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.881761+00:00",
+      "url": "https://www.ludocortex.fr/a-partir-de-6-ans/3323-hop-funforge-3770001556437.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.436587+00:00",
       "freeShippingEur": 60,
-      "lowestSeenPrice": 36.0,
+      "lowestSeenPrice": 29.25,
       "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
-        "playersLabel": "1 – 4 joueurs",
-        "minPlayers": 1,
-        "maxPlayers": 4,
-        "durationLabel": "120 – 180 min",
-        "minDuration": 120,
-        "maxDuration": 180,
-        "ageLabel": "14+",
+        "playersLabel": "2 – 5 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 5,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "8+",
         "mechanics": [
-          "Gestion"
+          "Combinaison",
+          "Draft Ouverte",
+          "Enchères",
+          "Gestion de main"
         ],
         "themes": [
-          "Bovins",
-          "Colonisation"
+          "Commerce",
+          "Fantasy",
+          "Littérature"
         ],
         "authors": [
-          "Alexander Pfister"
+          "Marceline Leiman"
         ],
         "publishers": [
-          "Super Meeple"
+          "Ordinary Magic",
+          "Teeturtle",
+          "Unstable Games"
         ],
-        "summaryFr": "Un jeu de gestion exigeant d'Alexander Pfister. Pionniers installés au bord d'un lac encore inexploré, les joueurs explorent les environs, bâtissent maisons et villages, élèvent du bétail, produisent des matières premières et développent les infrastructures de la région.",
-        "coverUrl": "https://meeplemalin.fr/_astro/343905.DQMOg_nJ_1QgAoS.jpg",
+        "summaryFr": "Dans cette librairie de quartier à l'ambiance chaleureuse, tout le monde a son mot à dire sur ce qui doit figurer dans le rayon des \" coups de cœur de l'équipe \".",
+        "coverUrl": "./covers/145a2dde5f06dd2a04375ce5866621c01ac0fe46.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": 343905,
-        "bggRating": 7.6,
-        "ean": "3770023051606",
-        "language": "fr",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
         "otherOffers": []
       },
       "isWishlist": false,
       "wishlistDesire": null,
       "customListName": null,
       "affinityScore": 79,
-      "matchReason": "Mécanique Gestion de main proche de 13 Feuilles · Édité par Super Meeple (Deckscape - Braquage à Venise)",
+      "matchReason": "Mécaniques Combinaison & Draft proches de 1000 Bornes · Thème Commerce apprécié dans votre ludothèque",
       "aiEnhanced": false,
       "expansion": {
         "isExpansion": false,
@@ -2262,7 +2862,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/146390969",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.014543+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.722464+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 22.3,
       "isLowestPrice": true,
@@ -2326,7 +2926,7 @@
       "inStock": true,
       "url": "https://www.bcd-jeux.fr/puzzles-3d/39498-4d-build-pokemon-evoli-spin-master-0681147120938.html",
       "source": "bcd_jeux",
-      "scrapedAt": "2026-12-23T07:40:06.317986+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.146598+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 21.17,
       "isLowestPrice": true,
@@ -2387,7 +2987,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/149415275",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.012242+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.719890+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 7.75,
       "isLowestPrice": true,
@@ -2449,7 +3049,7 @@
       "inStock": true,
       "url": "https://www.le-passe-temps.com/affrontement-conquete/25822-ahoy.html",
       "source": "le_passe_temps",
-      "scrapedAt": "2026-12-23T07:40:08.136609+00:00",
+      "scrapedAt": "2026-12-24T07:40:18.873015+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 15.0,
       "isLowestPrice": true,
@@ -2498,6 +3098,184 @@
       }
     },
     {
+      "id": "ludocortex-087c5f35de81",
+      "title": "King's Vineyard",
+      "ean": "0080162892125",
+      "shop": "Ludocortex",
+      "promoPrice": 9.0,
+      "originalPrice": 18.0,
+      "discountPercent": 50,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-en-import/3789-king-s-vineyard-mayday-games-0080162892125.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.447449+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 9.0,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "45 min",
+        "minDuration": 45,
+        "maxDuration": 45,
+        "ageLabel": "8+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [
+          "David Haslam",
+          "Sandeep Kharkar"
+        ],
+        "publishers": [
+          "Mayday Games"
+        ],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (45 min).",
+        "coverUrl": "./covers/8e99cf5a458f2c91e1cc2cfde311d42c9c75ce00.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 77,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Édité par Mayday Games (Croc!)",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-6c18f1171610",
+      "title": "Adventure Pack 1 - Makual, Nolok & Shulius",
+      "ean": "3760164282038",
+      "shop": "Ludocortex",
+      "promoPrice": 10.0,
+      "originalPrice": 16.9,
+      "discountPercent": 41,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/destockage/1861-adventure-pack-1-makual-nolok-shulius-insight-games-3760164282038.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.402688+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 8.34,
+      "isLowestPrice": false,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 min",
+        "minDuration": 30,
+        "maxDuration": 30,
+        "ageLabel": "15+",
+        "mechanics": [
+          "Affrontement Direct",
+          "Jet De Dés",
+          "Roleplay"
+        ],
+        "themes": [
+          "Fantastique"
+        ],
+        "authors": [
+          "Renaud Charpentier"
+        ],
+        "publishers": [
+          "Insight Games"
+        ],
+        "summaryFr": "Corunea est un \"RCG\" (Role Card Game), utilisant des cartes et des dés pour décrire et simuler diverses aventures jouées par 2 à 4 joueurs dans les terres de Corunea. Corunea se joue sur table et utilise ses propres cartes, quelques dés et pas un seul autre élément.",
+        "coverUrl": "./covers/adb11d2b763210b3934828ffd19ec5e7939a23b4.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_rollwrite_architect_1795545328687.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 77,
+      "matchReason": "Mécaniques Affrontement Direct & Jet De Dés proches de 365 Aventures - Le Donjon - 2025 · Thème Fantastique apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-c754c1c4a704",
+      "title": "Concert De Grenouille - Froschkonzert",
+      "ean": "4000826056034",
+      "shop": "Ludocortex",
+      "promoPrice": 16.25,
+      "originalPrice": 25.0,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/a-partir-de-5-ans/1808-froschkonzert-concert-de-grenouille-noris-4000826056034.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.415178+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 16.25,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "20 min",
+        "minDuration": 20,
+        "maxDuration": 20,
+        "ageLabel": "6+",
+        "mechanics": [
+          "Collecte & Transport",
+          "Gestion de main",
+          "Jet De Dés"
+        ],
+        "themes": [
+          "Animaux"
+        ],
+        "authors": [
+          "Johann Rüttinger",
+          "Michael Rüttinger"
+        ],
+        "publishers": [
+          "Noris Spiele"
+        ],
+        "summaryFr": "Concert de grenouille (Froschkonzert). Voilà l'été, voilà l'été, ohè!! Les grenouilles sont en pleine forme. Elles bondissent de nénuphar en nénuphar, coassent de fort jolie manière. Elles ont l'appétit des grands jours.",
+        "coverUrl": "./covers/6d617248e5ddb85b3951c326f902ff16b6590217.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_rollwrite_architect_1795545328687.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 77,
+      "matchReason": "Mécaniques Collecte & Transport & Gestion de main proches de Café · Thème Animaux apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "knapix-b76e081e71f9",
       "title": "Cathood",
       "ean": "0753951827072",
@@ -2509,7 +3287,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/145329720",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.015152+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.723354+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 19.9,
       "isLowestPrice": true,
@@ -2556,6 +3334,63 @@
       }
     },
     {
+      "id": "bcd_jeux-3b5acd14d0e7",
+      "title": "Abalone",
+      "ean": "3558380044192",
+      "shop": "BCD Jeux",
+      "promoPrice": 16.92,
+      "originalPrice": 19.9,
+      "discountPercent": 15,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.bcd-jeux.fr/jeux-abstrait/3415-abalone-nouvelle-edition-asmodee-3558380044192.html",
+      "source": "bcd_jeux",
+      "scrapedAt": "2026-12-24T07:40:15.152449+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 16.92,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "durationLabel": "30 min",
+        "minDuration": 30,
+        "maxDuration": 30,
+        "ageLabel": "8+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Abstrait"
+        ],
+        "authors": [
+          "Laurent Lévi",
+          "Michel Lalet"
+        ],
+        "publishers": [],
+        "summaryFr": "Version collector du jeu abalone offerte à l'occasion des 40 ans du FLIP. 944 personnes ont participé au tirage au sort. Les 40 gagnants ont eu droit à cette version en bois du jeu fabriquée par l'auteur. Le coffret est numéroté et gravé au nom du gagnant.",
+        "coverUrl": "./covers/81818fd4280e47e628d93331fe0906e8f2f17a24.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 77,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Abstrait apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "mm-b08526f93949",
       "title": "Mots-Garous",
       "ean": "",
@@ -2567,10 +3402,10 @@
       "inStock": true,
       "url": "https://www.espritjeu.com/mots-garous.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.896083+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.690875+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 11.55,
-      "isLowestPrice": false,
+      "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
         "playersLabel": "4 – 10 joueurs",
@@ -2612,141 +3447,6 @@
       }
     },
     {
-      "id": "mm-6cfc3a9acd40",
-      "title": "Inventions: Evolution of Ideas",
-      "ean": "0736640880848",
-      "shop": "Philibert",
-      "promoPrice": 82.45,
-      "originalPrice": 149.9,
-      "discountPercent": 45,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.philibertnet.com/fr/eagle-gryphon-games/125504-inventions-evolution-of-ideas-736640880848.html?ae=1395",
-      "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.868720+00:00",
-      "freeShippingEur": 60,
-      "lowestSeenPrice": 82.45,
-      "isLowestPrice": false,
-      "otherOffers": [],
-      "specs": {
-        "playersLabel": "2 – 4 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "durationLabel": "120 – 180 min",
-        "minDuration": 120,
-        "maxDuration": 180,
-        "ageLabel": "14+",
-        "mechanics": [
-          "Placement d'Ouvriers"
-        ],
-        "themes": [
-          "Inventions",
-          "Technologie"
-        ],
-        "authors": [
-          "Vital Lacerda"
-        ],
-        "publishers": [
-          "Eagle-Gryphon Games"
-        ],
-        "summaryFr": "Un jeu expert de Vital Lacerda sur l'histoire des idées. Chacun fait évoluer sa civilisation au fil des époques en développant des idées, représentées par des cartes, qui deviennent les grandes inventions de l'humanité. Un jeu long et dense, pour amateurs de défis.",
-        "coverUrl": "https://meeplemalin.fr/_astro/347305.CHFi61FS_wxIdM.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": 347305,
-        "bggRating": 7.9,
-        "ean": "0736640880848",
-        "language": "fr",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 75,
-      "matchReason": "Mécanique Placement d'Ouvriers proche de Agricola - Famille · Thème Inventions apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
-      "id": "mm-c483e91fa032",
-      "title": "Halo: Flashpoint",
-      "ean": "5060924987240",
-      "shop": "Esprit Jeu",
-      "promoPrice": 40.14,
-      "originalPrice": 66.9,
-      "discountPercent": 40,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.espritjeu.com/halo-flashpoint-recon-edition.html",
-      "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.908780+00:00",
-      "freeShippingEur": 59,
-      "lowestSeenPrice": 40.14,
-      "isLowestPrice": true,
-      "otherOffers": [
-        {
-          "shop": "Variantes",
-          "price": 47.25,
-          "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58352-halo-flashpoint-recon-edition-3760372234515.html"
-        },
-        {
-          "shop": "Ludifolie",
-          "price": 47.53,
-          "url": "https://www.ludifolie.com/22012-halo-flashpoint-edition-recon.html"
-        }
-      ],
-      "specs": {
-        "playersLabel": "2 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 2,
-        "durationLabel": "30 – 90 min",
-        "minDuration": 30,
-        "maxDuration": 90,
-        "ageLabel": "14+",
-        "mechanics": [
-          "Affrontement Direct"
-        ],
-        "themes": [
-          "Jeu vidéo"
-        ],
-        "authors": [],
-        "publishers": [
-          "Mantic Games"
-        ],
-        "summaryFr": "Un jeu d'escarmouche avec figurines tiré du jeu vidéo Halo. Deux joueurs dirigent chacun une escouade sur un terrain quadrillé et s'affrontent pour remplir les objectifs du scénario. Dès 14 ans, pour des parties de 30 à 90 minutes.",
-        "coverUrl": "https://meeplemalin.fr/_astro/418316.akJjSFzh_Z16HY4A.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": 418316,
-        "bggRating": 8.1,
-        "ean": "5060924987240",
-        "language": "fr",
-        "otherOffers": [
-          {
-            "shop": "Variantes",
-            "price": 47.25,
-            "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58352-halo-flashpoint-recon-edition-3760372234515.html"
-          },
-          {
-            "shop": "Ludifolie",
-            "price": 47.53,
-            "url": "https://www.ludifolie.com/22012-halo-flashpoint-edition-recon.html"
-          }
-        ]
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 74,
-      "matchReason": "Mécanique Affrontement Direct proche de 365 Aventures - Le Donjon - 2025 · Thème Jeu vidéo apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
       "id": "mm-91c6861250f8",
       "title": "Spartacus: A Game of Blood and Treachery",
       "ean": "9420020253582",
@@ -2758,7 +3458,7 @@
       "inStock": true,
       "url": "https://www.variantes.com/jeux-de-societe-strategie-combat-affrontement-boutique/52667-spartacus-jeu-9420020253582.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.901329+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.696126+00:00",
       "freeShippingEur": null,
       "lowestSeenPrice": 22.5,
       "isLowestPrice": true,
@@ -2820,10 +3520,10 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/154796158",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.008813+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.716846+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 14.39,
-      "isLowestPrice": false,
+      "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
         "playersLabel": "2 – 4 joueurs",
@@ -2874,7 +3574,7 @@
       "inStock": true,
       "url": "https://www.espritjeu.com/?utm_source=promojds&utm_medium=comparateur",
       "source": "esprit_jeu",
-      "scrapedAt": "2026-12-23T07:40:12.233020+00:00",
+      "scrapedAt": "2026-12-24T07:40:21.564088+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 2.9,
       "isLowestPrice": true,
@@ -2928,10 +3628,10 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/155379214",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.009200+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.717149+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 11.2,
-      "isLowestPrice": false,
+      "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
         "playersLabel": "2 – 4 joueurs",
@@ -2982,10 +3682,10 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/155379222",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.009522+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.717444+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 14.4,
-      "isLowestPrice": false,
+      "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
         "playersLabel": "2 – 4 joueurs",
@@ -3037,7 +3737,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/157236086",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.013807+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.721896+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 17.91,
       "isLowestPrice": true,
@@ -3080,20 +3780,20 @@
       }
     },
     {
-      "id": "play_in-40495466b78a",
-      "title": "Monster Freeze",
-      "ean": "1783056120765",
-      "shop": "Play In",
-      "promoPrice": 5.0,
-      "originalPrice": 12.59,
-      "discountPercent": 60,
+      "id": "ludocortex-96e9d258d738",
+      "title": "Frankenstein",
+      "ean": "3760017144582",
+      "shop": "Ludocortex",
+      "promoPrice": 10.0,
+      "originalPrice": 20.95,
+      "discountPercent": 52,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/588956/monster-freeze?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.815021+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 5.0,
+      "url": "https://www.ludocortex.fr/jeux-a-deux/2968-frankenstein-tilsit-3760017144582.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.431971+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 10.0,
       "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
@@ -3114,169 +3814,7 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/65d9093a9d000dc93f2af06eba4eb73c04ac2e1f.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 72,
-      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
-      "id": "play_in-74be81374c3e",
-      "title": "Fous À Lier",
-      "ean": "1783137964576",
-      "shop": "Play In",
-      "promoPrice": 9.56,
-      "originalPrice": 23.79,
-      "discountPercent": 60,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/410641/fous-a-lier?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.822515+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 9.56,
-      "isLowestPrice": true,
-      "otherOffers": [],
-      "specs": {
-        "playersLabel": "2 – 4 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "durationLabel": "30 – 45 min",
-        "minDuration": 30,
-        "maxDuration": 45,
-        "ageLabel": "10+",
-        "mechanics": [
-          "Stratégie",
-          "Gestion de main"
-        ],
-        "themes": [
-          "Jeu de société moderne"
-        ],
-        "authors": [],
-        "publishers": [],
-        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/84bb537c88ec6bbc1adddb3eb48495ea07339516.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 72,
-      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
-      "id": "play_in-1488608eff3f",
-      "title": "Istanbul - Choose & Write",
-      "ean": "1783140181528",
-      "shop": "Play In",
-      "promoPrice": 12.95,
-      "originalPrice": 26.55,
-      "discountPercent": 51,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/538560/istanbul-choose-write?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.811233+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 12.95,
-      "isLowestPrice": true,
-      "otherOffers": [],
-      "specs": {
-        "playersLabel": "2 – 4 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "durationLabel": "30 – 45 min",
-        "minDuration": 30,
-        "maxDuration": 45,
-        "ageLabel": "10+",
-        "mechanics": [
-          "Stratégie",
-          "Gestion de main"
-        ],
-        "themes": [
-          "Jeu de société moderne"
-        ],
-        "authors": [],
-        "publishers": [],
-        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/c1eb0a06fc7e47487b999c44af65a74e3b80d168.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_rollwrite_architect_1795545328687.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 72,
-      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
-      "id": "play_in-1e716c82e10f",
-      "title": "Heroes Love To Lie",
-      "ean": "1783046701356",
-      "shop": "Play In",
-      "promoPrice": 9.95,
-      "originalPrice": 20.27,
-      "discountPercent": 51,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/581722/heroes-love-to-lie?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.823989+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 9.95,
-      "isLowestPrice": true,
-      "otherOffers": [],
-      "specs": {
-        "playersLabel": "2 – 4 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "durationLabel": "30 – 45 min",
-        "minDuration": 30,
-        "maxDuration": 45,
-        "ageLabel": "10+",
-        "mechanics": [
-          "Stratégie",
-          "Gestion de main"
-        ],
-        "themes": [
-          "Jeu de société moderne"
-        ],
-        "authors": [],
-        "publishers": [],
-        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/c5c532fe80a94d1eb40b6a5978e67aa792064fd8.jpg",
+        "coverUrl": "./covers/2f4a1bce73aacc12997dc7a3153eb1a55cbc7e94.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -3307,7 +3845,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/57404393",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.011166+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.718949+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 7.95,
       "isLowestPrice": true,
@@ -3361,7 +3899,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/91732255",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.011461+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.719239+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 7.95,
       "isLowestPrice": true,
@@ -3404,20 +3942,20 @@
       }
     },
     {
-      "id": "play_in-7789a90e4713",
-      "title": "Us Telegraph",
-      "ean": "1783138860486",
-      "shop": "Play In",
-      "promoPrice": 18.9,
-      "originalPrice": 37.51,
+      "id": "ludocortex-5dd6891a2375",
+      "title": "Di6dent N°13",
+      "ean": "1783032482128",
+      "shop": "Ludocortex",
+      "promoPrice": 6.0,
+      "originalPrice": 12.0,
       "discountPercent": 50,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/394045/us-telegraph?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.838309+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 18.9,
+      "url": "https://www.ludocortex.fr/presse-magazine/2278-di6dent-n-13-di6dent.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.423532+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 6.0,
       "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
@@ -3438,7 +3976,7 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/b34fa9960441b41626d60dc2aadc3c04396234df.jpg",
+        "coverUrl": "./covers/87a83a19be385a63ce0eb8375ebde76f1f382c6f.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -3458,20 +3996,20 @@
       }
     },
     {
-      "id": "play_in-3e4ee6b103d3",
-      "title": "Reykholt",
-      "ean": "1783137964400",
-      "shop": "Play In",
-      "promoPrice": 22.45,
-      "originalPrice": 43.46,
-      "discountPercent": 48,
+      "id": "ludocortex-5ba03392e82b",
+      "title": "Dust Warfare - Campaign Book \"Hades\"",
+      "ean": "9781616614676",
+      "shop": "Ludocortex",
+      "promoPrice": 9.0,
+      "originalPrice": 18.0,
+      "discountPercent": 50,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/276603/reykholt?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.836843+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 22.45,
+      "url": "https://www.ludocortex.fr/jeux-en-import/2539-dust-warfare-campaign-book-hades-vo-fantasy-flight-games-9781616614676.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.425778+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 9.0,
       "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
@@ -3492,7 +4030,7 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/330059e4ad3809971daa0329af4c22fc4a53c4df.jpg",
+        "coverUrl": "./covers/3c20fa8a40adc3ab195ce7778c74abede1ff7733.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -3512,21 +4050,21 @@
       }
     },
     {
-      "id": "play_in-da27efd3279c",
-      "title": "Jungle Speed - Jo Paris 2024",
-      "ean": "1783123622845",
-      "shop": "Play In",
-      "promoPrice": 9.9,
-      "originalPrice": 18.5,
-      "discountPercent": 46,
+      "id": "ludocortex-91a8ba0b73b3",
+      "title": "Alien Artifacts",
+      "ean": "3760146644359",
+      "shop": "Ludocortex",
+      "promoPrice": 22.95,
+      "originalPrice": 43.68,
+      "discountPercent": 47,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/520316/jungle-speed-jo-paris-2024?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.835142+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 9.9,
-      "isLowestPrice": true,
+      "url": "https://www.ludocortex.fr/jeux-experts-passionnes/311-alien-artifacts-matagot-3760146644359.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.404228+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 19.13,
+      "isLowestPrice": false,
       "otherOffers": [],
       "specs": {
         "playersLabel": "2 – 4 joueurs",
@@ -3546,7 +4084,7 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/03ef1ff4116b50f71514965b73096c0c5b0080ab.jpg",
+        "coverUrl": "./covers/8a4bf4c6847946ba8a823aace8a8b9dbc8c93f25.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -3566,20 +4104,74 @@
       }
     },
     {
-      "id": "play_in-0e1182eb3eaa",
-      "title": "Forest Spirit",
-      "ean": "1795586401591",
-      "shop": "Play In",
-      "promoPrice": 10.14,
-      "originalPrice": 16.2,
-      "discountPercent": 37,
+      "id": "knapix-11bfd82467a3",
+      "title": "Protèges Cartes Taille Spéciale (69x69mm) 50 Pièces",
+      "ean": "",
+      "shop": "UltraJeux",
+      "promoPrice": 1.6,
+      "originalPrice": 2.91,
+      "discountPercent": 45,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/613092/forest-spirit?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.805178+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 10.14,
+      "url": "https://www.knapix.com/r/91167986",
+      "source": "knapix",
+      "scrapedAt": "2026-12-24T07:40:13.715665+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 1.6,
+      "isLowestPrice": false,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "https://static.ultrajeux.com/images/produits/maxi/10831.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_trick_taking_ocean_1795545328976.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-384021b743cf",
+      "title": "Hope",
+      "ean": "3700807403307",
+      "shop": "Ludocortex",
+      "promoPrice": 29.25,
+      "originalPrice": 48.27,
+      "discountPercent": 39,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-experts-passionnes/3325-hope-morning-players-3700807403307.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.438092+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 29.25,
       "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
@@ -3600,7 +4192,7 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/a6beb091be6e8a46bc9e01cd3065e8e280f80123.jpg",
+        "coverUrl": "./covers/b23472a651560c36b0e88d64f52141b09b99383a.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -3620,20 +4212,74 @@
       }
     },
     {
-      "id": "play_in-50264360fa53",
-      "title": "La Tour Enchantée",
-      "ean": "1783044241511",
-      "shop": "Play In",
-      "promoPrice": 18.3,
-      "originalPrice": 28.56,
-      "discountPercent": 36,
+      "id": "ludocortex-7ed265a1bbd0",
+      "title": "Changement De Saison",
+      "ean": "9781616613556",
+      "shop": "Ludocortex",
+      "promoPrice": 9.04,
+      "originalPrice": 13.9,
+      "discountPercent": 35,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/609775/la-tour-enchantee?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.826953+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 18.3,
+      "url": "https://www.ludocortex.fr/le-trone-de-fer-jce/7338-le-trone-de-fer-jce-changement-de-saison-edge-9781616613556.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.411335+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 7.53,
+      "isLowestPrice": false,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/1dab327a41d9960cdb3bd2fc0ed3c8dd212b1f4e.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-195377be9684",
+      "title": "Dice Master Civil War - Starter",
+      "ean": "0634482721926",
+      "shop": "Ludocortex",
+      "promoPrice": 12.94,
+      "originalPrice": 19.9,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-de-des-ou-de-tuiles/2292-civil-war-starter-wizkids-0634482721926.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.424395+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 12.94,
       "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
@@ -3654,7 +4300,385 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/a8c3b9238e6a8b0bb198ae0cbe99225cc3fa3b0f.jpg",
+        "coverUrl": "./covers/6b1bbc8e234ccd492bdf0d16ab78654d49cf245b.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-874c479e2a17",
+      "title": "Déluges",
+      "ean": "3760146649705",
+      "shop": "Ludocortex",
+      "promoPrice": 26.0,
+      "originalPrice": 40.0,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-experts-passionnes/2201-deluges-millennium-3760146649705.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.427275+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 26.0,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/d3888826dda5cc00626ae8666c26c56f30de8664.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-7ab285c20586",
+      "title": "Fantasy Sa",
+      "ean": "9780981645537",
+      "shop": "Ludocortex",
+      "promoPrice": 13.65,
+      "originalPrice": 21.0,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-de-cartes/2816-fantasy-sa-9780981645537.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.428134+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 13.65,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/7d4d861dd295ef84b8660ce25cc0bd0388ebb7d1.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-9b40e04c20f9",
+      "title": "Figaro",
+      "ean": "3760017145268",
+      "shop": "Ludocortex",
+      "promoPrice": 13.0,
+      "originalPrice": 20.0,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-de-cartes/2883-figaro-tilsit-3760017145268.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.429608+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 13.0,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/d8c20ecb821ca0596e3b244b3f4838c22b13f8da.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-812a0c6245b4",
+      "title": "Forger La Chaîne",
+      "ean": "9781589949577",
+      "shop": "Ludocortex",
+      "promoPrice": 9.04,
+      "originalPrice": 13.9,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/le-trone-de-fer-jce/7371-le-trone-de-fer-forger-la-chaine-9781589949577.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.430469+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 9.04,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/baa77463d282fcc11b43a10b48e3022b688c08af.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-91235d7606fe",
+      "title": "Invaders",
+      "ean": "8718023601266",
+      "shop": "Ludocortex",
+      "promoPrice": 20.8,
+      "originalPrice": 32.0,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-a-deux/3557-invaders-white-goblin-games-8718023601266.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.441105+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 20.8,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/21e0034460cc92e63b4846aa5dc425ffcc13119b.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-9c7fd0322a96",
+      "title": "Kiza",
+      "ean": "3770006527203",
+      "shop": "Ludocortex",
+      "promoPrice": 9.75,
+      "originalPrice": 14.95,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-de-cartes/3797-kiza-les-jeux-du-lac-3770006527203.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.448972+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 9.75,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/69b1051a90fcc9786d8e03a36ec65cb2d90dba10.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "ludocortex-8022dbb92847",
+      "title": "Galions, Canons & Doublons",
+      "ean": "8435407608405",
+      "shop": "Ludocortex",
+      "promoPrice": 29.19,
+      "originalPrice": 44.44,
+      "discountPercent": 34,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-inities-intermediaires/3007-galions-canons-doublons-8435407608405.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.433495+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 29.19,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/0a0bd65b0d703be51e6fdd1314ff7cdc03c54624.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -3685,7 +4709,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/154791753",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.010152+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.718063+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 19.95,
       "isLowestPrice": true,
@@ -3728,20 +4752,20 @@
       }
     },
     {
-      "id": "play_in-02fc65a47dde",
-      "title": "Explobilles",
-      "ean": "1789736400269",
-      "shop": "Play In",
-      "promoPrice": 15.75,
-      "originalPrice": 23.3,
+      "id": "ludocortex-46ce35537e93",
+      "title": "Kairo",
+      "ean": "4010350607435",
+      "shop": "Ludocortex",
+      "promoPrice": 33.53,
+      "originalPrice": 48.95,
       "discountPercent": 32,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/638666/explobilles?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.819549+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 15.75,
+      "url": "https://www.ludocortex.fr/jeux-pour-la-famille/3683-kairo-queen-games-4010350607435.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.442597+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 33.53,
       "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
@@ -3762,7 +4786,7 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/d922dd63b789d6da80bba877b577b86e08417dd6.jpg",
+        "coverUrl": "./covers/e7dc0cd5f0e4c317ab074dc5ff1bf5cf8fa28a8a.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -3793,7 +4817,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/140568999",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.013185+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.721261+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 15.54,
       "isLowestPrice": false,
@@ -3836,20 +4860,20 @@
       }
     },
     {
-      "id": "play_in-58c9d1d25d0d",
-      "title": "Gygès",
-      "ean": "1797613802547",
-      "shop": "Play In",
-      "promoPrice": 31.85,
-      "originalPrice": 45.7,
+      "id": "ludocortex-498b73e4c01a",
+      "title": "Dans Ma Vallée",
+      "ean": "3421272817313",
+      "shop": "Ludocortex",
+      "promoPrice": 16.25,
+      "originalPrice": 23.3,
       "discountPercent": 30,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/621663/gyges?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.806683+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 31.85,
+      "url": "https://www.ludocortex.fr/jeux-pour-la-famille/1986-dans-ma-vallee-gigamic-3421272817313.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.419677+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 16.25,
       "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
@@ -3870,7 +4894,7 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/f28535b82b9a394701a10bb22b9f91412a565b20.jpg",
+        "coverUrl": "./covers/ceca47153dda491b004807aad6e2f6fd4e9174b7.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -3890,21 +4914,21 @@
       }
     },
     {
-      "id": "play_in-e3600be89375",
-      "title": "Faux Raccords",
-      "ean": "1783041725177",
-      "shop": "Play In",
-      "promoPrice": 12.25,
-      "originalPrice": 17.05,
-      "discountPercent": 28,
+      "id": "knapix-9c868e6ecfe4",
+      "title": "Picofruit",
+      "ean": "",
+      "shop": "Ludum",
+      "promoPrice": 15.9,
+      "originalPrice": 22.39,
+      "discountPercent": 29,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/478195/faux-raccords?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.803648+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 12.25,
-      "isLowestPrice": true,
+      "url": "https://www.knapix.com/r/160198791",
+      "source": "knapix",
+      "scrapedAt": "2026-12-24T07:40:13.715983+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 15.9,
+      "isLowestPrice": false,
       "otherOffers": [],
       "specs": {
         "playersLabel": "2 – 4 joueurs",
@@ -3924,7 +4948,61 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/f628bc6b530c73461f534c2babae7a784f19bea5.jpg",
+        "coverUrl": "./covers/ef2f2b79a4823010be7f43c1744415d10fe4b1a3.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "knapix-21df3024e00e",
+      "title": "Cap'tain Coco",
+      "ean": "",
+      "shop": "Ludum",
+      "promoPrice": 15.9,
+      "originalPrice": 22.39,
+      "discountPercent": 29,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.knapix.com/r/160198790",
+      "source": "knapix",
+      "scrapedAt": "2026-12-24T07:40:13.716276+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 15.9,
+      "isLowestPrice": false,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/fe24454bb2b17296e1341da11df866c2d148c8f3.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -3955,7 +5033,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/154771375",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.014873+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.722859+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 5.9,
       "isLowestPrice": true,
@@ -3998,21 +5076,21 @@
       }
     },
     {
-      "id": "ludum-26a3a9e9f4e2",
-      "title": "C'est Mieux sans \"Euh...\" - Jeu Rescapé",
-      "ean": "",
-      "shop": "Ludum",
-      "promoPrice": 13.43,
-      "originalPrice": 17.9,
-      "discountPercent": 25,
+      "id": "ludocortex-370e3d69bc58",
+      "title": "Archimage",
+      "ean": "3760243850110",
+      "shop": "Ludocortex",
+      "promoPrice": 25.94,
+      "originalPrice": 34.98,
+      "discountPercent": 26,
       "condition": "neuf",
       "inStock": true,
-      "url": "https://www.ludum.fr/adoptez-un-rescape/c-est-mieux-sans-euh-15246",
-      "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.240918+00:00",
+      "url": "https://www.ludocortex.fr/jeux-pour-la-famille/447-archimage-origames-3760243850110.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.408111+00:00",
       "freeShippingEur": 60,
-      "lowestSeenPrice": 13.43,
-      "isLowestPrice": true,
+      "lowestSeenPrice": 21.61,
+      "isLowestPrice": false,
       "otherOffers": [],
       "specs": {
         "playersLabel": "2 – 4 joueurs",
@@ -4032,7 +5110,7 @@
         "authors": [],
         "publishers": [],
         "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/e3cd96e5359996e03f4f9680d099ad7c6add6942.jpg",
+        "coverUrl": "./covers/4f7e6e7bb984dcb0e19ea0369c4c860b057973a7.jpg",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -4063,7 +5141,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/lum42-8512",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.242126+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.029928+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 33.68,
       "isLowestPrice": true,
@@ -4106,6 +5184,60 @@
       }
     },
     {
+      "id": "ludum-26a3a9e9f4e2",
+      "title": "C'est Mieux sans \"Euh...\" - Jeu Rescapé",
+      "ean": "",
+      "shop": "Ludum",
+      "promoPrice": 13.43,
+      "originalPrice": 17.9,
+      "discountPercent": 25,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludum.fr/adoptez-un-rescape/c-est-mieux-sans-euh-15246",
+      "source": "ludum",
+      "scrapedAt": "2026-12-24T07:40:14.030915+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 13.43,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
+        "coverUrl": "./covers/e3cd96e5359996e03f4f9680d099ad7c6add6942.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "ludum-69f942722802",
       "title": "Ecosystème - Savane - Jeu Rescapé",
       "ean": "",
@@ -4117,7 +5249,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/ecosysteme-savane-13490",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.243125+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.031899+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 11.93,
       "isLowestPrice": true,
@@ -4171,7 +5303,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/the-smashers-coach-battler-13508",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.246113+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.033927+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 21.68,
       "isLowestPrice": true,
@@ -4225,7 +5357,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/pagan-le-destin-de-roanoke-14873",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.247189+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.034915+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 24.68,
       "isLowestPrice": true,
@@ -4279,7 +5411,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/le-lynx-classique-400-images-10235",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.250162+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.038212+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 23.18,
       "isLowestPrice": true,
@@ -4333,7 +5465,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/master-dragueur-13501",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.252974+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.040372+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 20.18,
       "isLowestPrice": true,
@@ -4376,168 +5508,6 @@
       }
     },
     {
-      "id": "play_in-47a7fbc19105",
-      "title": "Kabuto Sumo",
-      "ean": "1783054892109",
-      "shop": "Play In",
-      "promoPrice": 22.0,
-      "originalPrice": 28.8,
-      "discountPercent": 24,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/572287/kabuto-sumo?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.812603+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 22.0,
-      "isLowestPrice": true,
-      "otherOffers": [],
-      "specs": {
-        "playersLabel": "2 – 4 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "durationLabel": "30 – 45 min",
-        "minDuration": 30,
-        "maxDuration": 45,
-        "ageLabel": "10+",
-        "mechanics": [
-          "Stratégie",
-          "Gestion de main"
-        ],
-        "themes": [
-          "Jeu de société moderne"
-        ],
-        "authors": [],
-        "publishers": [],
-        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/6af99545bb73908a8dd7fc62b5dce623a1909834.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 72,
-      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
-      "id": "play_in-dd0c50bbe613",
-      "title": "Heroquest - Les Jungles De Delthrak",
-      "ean": "1783132320560",
-      "shop": "Play In",
-      "promoPrice": 39.83,
-      "originalPrice": 51.23,
-      "discountPercent": 22,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/543937/heroquest-extension-les-jungles-de-delthrak?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.808235+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 39.83,
-      "isLowestPrice": true,
-      "otherOffers": [],
-      "specs": {
-        "playersLabel": "2 – 4 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "durationLabel": "30 – 45 min",
-        "minDuration": 30,
-        "maxDuration": 45,
-        "ageLabel": "10+",
-        "mechanics": [
-          "Stratégie",
-          "Gestion de main"
-        ],
-        "themes": [
-          "Jeu de société moderne"
-        ],
-        "authors": [],
-        "publishers": [],
-        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/1ea0dda7186bd71907d500d19dd1e5009755813f.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 72,
-      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
-      "id": "play_in-a600f11faec8",
-      "title": "Inventeurs Du Tigre Du Sud",
-      "ean": "1783122060569",
-      "shop": "Play In",
-      "promoPrice": 32.4,
-      "originalPrice": 41.57,
-      "discountPercent": 22,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.play-in.com/fr/produit/567763/inventeurs-du-tigre-du-sud?ae=444&utm_source=promojds&utm_medium=comparateur",
-      "source": "play_in",
-      "scrapedAt": "2026-12-23T07:40:08.809736+00:00",
-      "freeShippingEur": 35,
-      "lowestSeenPrice": 32.4,
-      "isLowestPrice": true,
-      "otherOffers": [],
-      "specs": {
-        "playersLabel": "2 – 4 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "durationLabel": "30 – 45 min",
-        "minDuration": 30,
-        "maxDuration": 45,
-        "ageLabel": "10+",
-        "mechanics": [
-          "Stratégie",
-          "Gestion de main"
-        ],
-        "themes": [
-          "Jeu de société moderne"
-        ],
-        "authors": [],
-        "publishers": [],
-        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/521e5f3a92b4ed62fc2343f34839d377d2bdbec7.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 72,
-      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
       "id": "bcd_jeux-8f43eb6765c0",
       "title": "À l'abris les Zanimos !",
       "ean": "4005556223398",
@@ -4549,7 +5519,7 @@
       "inStock": true,
       "url": "https://www.bcd-jeux.fr/associations-couleurs-et-formes/18202-a-l-abris-les-zanimos-ravensburger-4005556223398.html",
       "source": "bcd_jeux",
-      "scrapedAt": "2026-12-23T07:40:06.321901+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.150352+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 9.52,
       "isLowestPrice": true,
@@ -4592,60 +5562,6 @@
       }
     },
     {
-      "id": "bcd_jeux-c4f3114b2751",
-      "title": "Aeon's End : Le Commencement",
-      "ean": "3760372236205",
-      "shop": "BCD Jeux",
-      "promoPrice": 42.32,
-      "originalPrice": 52.9,
-      "discountPercent": 20,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.bcd-jeux.fr/expert/38169-aeon-s-end-le-commencement-kolossal-games-3760372236205.html",
-      "source": "bcd_jeux",
-      "scrapedAt": "2026-12-23T07:40:06.325638+00:00",
-      "freeShippingEur": 60,
-      "lowestSeenPrice": 42.32,
-      "isLowestPrice": true,
-      "otherOffers": [],
-      "specs": {
-        "playersLabel": "2 – 4 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "durationLabel": "30 – 45 min",
-        "minDuration": 30,
-        "maxDuration": 45,
-        "ageLabel": "10+",
-        "mechanics": [
-          "Stratégie",
-          "Gestion de main"
-        ],
-        "themes": [
-          "Jeu de société moderne"
-        ],
-        "authors": [],
-        "publishers": [],
-        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/a8f9b169f8785b656b467bb96ab65cb8b357c6d6.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 72,
-      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
       "id": "knapix-f49e2ef3b06f",
       "title": "Deadlands The Weird West - Crater Lake Chronicles",
       "ean": "",
@@ -4657,7 +5573,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/154780767",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.015737+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.723990+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 22.95,
       "isLowestPrice": true,
@@ -4711,7 +5627,7 @@
       "inStock": true,
       "url": "https://www.knapix.com/r/154768851",
       "source": "knapix",
-      "scrapedAt": "2026-12-23T07:40:04.010813+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.718639+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 16.95,
       "isLowestPrice": true,
@@ -4754,60 +5670,6 @@
       }
     },
     {
-      "id": "bcd_jeux-3b5acd14d0e7",
-      "title": "Abalone",
-      "ean": "3558380044192",
-      "shop": "BCD Jeux",
-      "promoPrice": 16.92,
-      "originalPrice": 19.9,
-      "discountPercent": 15,
-      "condition": "neuf",
-      "inStock": true,
-      "url": "https://www.bcd-jeux.fr/jeux-abstrait/3415-abalone-nouvelle-edition-asmodee-3558380044192.html",
-      "source": "bcd_jeux",
-      "scrapedAt": "2026-12-23T07:40:06.323796+00:00",
-      "freeShippingEur": 60,
-      "lowestSeenPrice": 16.92,
-      "isLowestPrice": true,
-      "otherOffers": [],
-      "specs": {
-        "playersLabel": "2 – 4 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "durationLabel": "30 – 45 min",
-        "minDuration": 30,
-        "maxDuration": 45,
-        "ageLabel": "10+",
-        "mechanics": [
-          "Stratégie",
-          "Gestion de main"
-        ],
-        "themes": [
-          "Jeu de société moderne"
-        ],
-        "authors": [],
-        "publishers": [],
-        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 4 joueurs (30 – 45 min).",
-        "coverUrl": "./covers/81818fd4280e47e628d93331fe0906e8f2f17a24.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 72,
-      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
       "id": "mm-6d1be36ad0ef",
       "title": "Tianxia",
       "ean": "",
@@ -4819,7 +5681,7 @@
       "inStock": true,
       "url": "https://www.espritjeu.com/tianxia.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.870689+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.665122+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 17.33,
       "isLowestPrice": true,
@@ -4878,6 +5740,132 @@
       }
     },
     {
+      "id": "ludocortex-b3021374e989",
+      "title": "Killpower Ball",
+      "ean": "2005831199846",
+      "shop": "Ludocortex",
+      "promoPrice": 29.25,
+      "originalPrice": 41.5,
+      "discountPercent": 30,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/jeux-experts-passionnes/3764-killpower-ball-intrafin-games-2005831199846.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.445876+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 29.25,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 3 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 3,
+        "durationLabel": "90 min",
+        "minDuration": 90,
+        "maxDuration": 90,
+        "ageLabel": "16+",
+        "mechanics": [
+          "Stratégie",
+          "Gestion de main"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [
+          "Sylvain Mayet"
+        ],
+        "publishers": [],
+        "summaryFr": "Titre francophone mêlant stratégie, gestion de main pour 2 – 3 joueurs (90 min).",
+        "coverUrl": "./covers/7e56ed1a0e86ab7feb9a388a414d41082a7c6762.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 71,
+      "matchReason": "Mécaniques Stratégie & Gestion de main proches de 1% - Le Jeu Qui Fait Décimal ! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "mm-4f2ee13f410f",
+      "title": "Video Game Champion",
+      "ean": "5430003304532",
+      "shop": "Ludifolie",
+      "promoPrice": 22.45,
+      "originalPrice": 44.9,
+      "discountPercent": 50,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludifolie.com/21279-video-game-champion.html",
+      "source": "meeple_malin",
+      "scrapedAt": "2026-12-24T07:40:13.657915+00:00",
+      "freeShippingEur": null,
+      "lowestSeenPrice": 22.45,
+      "isLowestPrice": true,
+      "otherOffers": [
+        {
+          "shop": "Variantes",
+          "price": 31.43,
+          "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58391-video-games-champion-5430003304532.html"
+        }
+      ],
+      "specs": {
+        "playersLabel": "2 – 5 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 5,
+        "durationLabel": "75 min",
+        "minDuration": 75,
+        "maxDuration": 75,
+        "ageLabel": "14+",
+        "mechanics": [
+          "Collection"
+        ],
+        "themes": [
+          "Jeu vidéo"
+        ],
+        "authors": [
+          "André Luiz Silva Negrão",
+          "Patrick Matheus"
+        ],
+        "publishers": [
+          "Tackturn"
+        ],
+        "summaryFr": "Un jeu de collection dans les années 1990 : chacun incarne un enfant qui jongle entre l'école, les corvées et l'argent de poche pour jouer au plus de jeux vidéo possible.",
+        "coverUrl": "https://meeplemalin.fr/_astro/234432.D2wcj-P9_Z1zTFwK.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": 234432,
+        "bggRating": 7.3,
+        "ean": "5430003304532",
+        "language": "fr",
+        "otherOffers": [
+          {
+            "shop": "Variantes",
+            "price": 31.43,
+            "url": "https://www.variantes.com/jeux-de-societe-exploration-developpement-boutique/58391-video-games-champion-5430003304532.html"
+          }
+        ]
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 70,
+      "matchReason": "Mécanique Collection proche de 10 Minutes pour un Butin - La Tour du Magicien · Thème Jeu vidéo apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "mm-a45f49ff3162",
       "title": "Challengers!",
       "ean": "",
@@ -4889,7 +5877,7 @@
       "inStock": true,
       "url": "https://www.espritjeu.com/jeux-de-strategie/challengers.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.897846+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.692640+00:00",
       "freeShippingEur": 59,
       "lowestSeenPrice": 25.2,
       "isLowestPrice": false,
@@ -4944,7 +5932,7 @@
       "inStock": true,
       "url": "https://www.variantes.com/commerce-nego-et-bluff/51996-dune-jeu-de-plateau-9781945625671.html",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.865210+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.659743+00:00",
       "freeShippingEur": null,
       "lowestSeenPrice": 27.45,
       "isLowestPrice": true,
@@ -4999,10 +5987,10 @@
       "inStock": true,
       "url": "https://www.philibertnet.com/fr/zman-games/128170-challengers-beach-cup-826956211501.html?ae=1395",
       "source": "meeple_malin",
-      "scrapedAt": "2026-12-23T07:40:03.851473+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.646262+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 18.45,
-      "isLowestPrice": false,
+      "isLowestPrice": true,
       "otherOffers": [],
       "specs": {
         "playersLabel": "1 – 8 joueurs",
@@ -5054,7 +6042,7 @@
       "inStock": true,
       "url": "https://www.ludum.fr/adoptez-un-rescape/chipatsu-7424",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:05.266067+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.052332+00:00",
       "freeShippingEur": 60,
       "lowestSeenPrice": 11.93,
       "isLowestPrice": true,
@@ -5098,6 +6086,63 @@
         "isExpansion": false,
         "baseGameStatus": "unknown"
       }
+    },
+    {
+      "id": "ludocortex-b05f08a56015",
+      "title": "Coconuts",
+      "ean": "3770002129098",
+      "shop": "Ludocortex",
+      "promoPrice": 6.5,
+      "originalPrice": 10.0,
+      "discountPercent": 35,
+      "condition": "neuf",
+      "inStock": true,
+      "url": "https://www.ludocortex.fr/a-partir-de-6-ans/1737-coconuts-3770002129098.html?utm_source=promojds&utm_medium=comparateur",
+      "source": "ludocortex",
+      "scrapedAt": "2026-12-24T07:40:22.414301+00:00",
+      "freeShippingEur": 60,
+      "lowestSeenPrice": 6.5,
+      "isLowestPrice": true,
+      "otherOffers": [],
+      "specs": {
+        "playersLabel": "2 – 5 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 5,
+        "durationLabel": "20 min",
+        "minDuration": 20,
+        "maxDuration": 20,
+        "ageLabel": "14+",
+        "mechanics": [
+          "Adresse & Dextérité"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [
+          "James Schoch"
+        ],
+        "publishers": [
+          "R&r Games"
+        ],
+        "summaryFr": "Cette extension ajoute un 5ème joueur (rose) à \"The table is lava\". Elle est livrée avec les pions du 5ème joueur, et des cartes de remplacement pour le jeu de base afin que les pions roses soient mis en jeu par les autres joueurs.",
+        "coverUrl": "./covers/2163f2209a2f482ee79ff8e90a60eb0c3f555b50.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 64,
+      "matchReason": "Mécanique Adresse & Dextérité proche de 3 Secondes (pas plus !) · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
     }
   ],
   "upcoming": [
@@ -5113,7 +6158,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/dans-le-mille-101218",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.557841+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391038+00:00",
       "specs": {
         "playersLabel": "3 – 8 joueurs",
         "minPlayers": 3,
@@ -5167,7 +6212,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/dito-102138",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.557888+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391086+00:00",
       "specs": {
         "playersLabel": "4 – 7 joueurs",
         "minPlayers": 4,
@@ -5220,7 +6265,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/oracles-99594",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558034+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391247+00:00",
       "specs": {
         "playersLabel": "2 – 5 joueurs",
         "minPlayers": 2,
@@ -5265,6 +6310,59 @@
       }
     },
     {
+      "id": "myludo-rel-84096b06e917",
+      "title": "Back to Back",
+      "ean": "3760243852534",
+      "releaseDate": "24 décembre 2026",
+      "releaseDateSort": "2026-12-24",
+      "publisher": "Sortie MyLudo VF",
+      "preorderPrice": null,
+      "shop": "MyLudo (Calendrier VF)",
+      "freeShippingEur": null,
+      "url": "https://www.myludo.fr/#!/game/back-to-back-99493",
+      "source": "myludo_releases",
+      "scrapedAt": "2026-12-24T07:40:15.390906+00:00",
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "15 – 30 min",
+        "minDuration": 15,
+        "maxDuration": 30,
+        "ageLabel": "12+",
+        "mechanics": [
+          "Gestion de main"
+        ],
+        "themes": [
+          "Zombies & Morts Vivants"
+        ],
+        "authors": [
+          "Loïc Lamy"
+        ],
+        "publishers": [
+          "Origames"
+        ],
+        "summaryFr": "Eat Zem All – Back to School: jeu indépendant mais combinable avec Eat Zem All. Votre casse-croûte ? Les étudiants de l'université ! Ils ne se laisseront pas faire et apprendront très vite à se défendre !",
+        "coverUrl": "https://www.myludo.fr/img/jeux/1796985485/300/dv/99493.png",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "3760243852534",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": true,
+      "wishlistDesire": 5.0,
+      "customListName": null,
+      "affinityScore": 94,
+      "matchReason": "Dans votre Wishlist MyLudo (Envie 5/10) · Mécanique Gestion de main proche de 13 Feuilles",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "myludo-rel-71b635ea9c21",
       "title": "Living Forest - Deuxième édition",
       "ean": "3760443590212",
@@ -5276,7 +6374,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/living-forest-101773",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.557944+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391144+00:00",
       "specs": {
         "playersLabel": "1 – 4 joueurs",
         "minPlayers": 1,
@@ -5336,7 +6434,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/matagot/188449-explorers-of-the-woodlands-wildscale-swamps-3760372235697.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.962803+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.440754+00:00",
       "specs": {
         "playersLabel": "1 à 4 joueurs",
         "minPlayers": 1,
@@ -5393,7 +6491,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/champ-d-honneur-tactiques-de-choc-99696",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558130+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391371+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -5451,7 +6549,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/exploding-kittens/187707-exploding-kittens-le-jeu-de-des-0810171413413.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.001441+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.451521+00:00",
       "specs": {
         "playersLabel": "2 à 10 joueurs",
         "minPlayers": 2,
@@ -5511,7 +6609,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/jeux-d-ambiance-en-famille/finito-9551",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.931482+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.845042+00:00",
       "specs": {
         "playersLabel": "2 – 6 joueurs",
         "minPlayers": 2,
@@ -5568,7 +6666,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/gestion-optimisation/barrage-duel-extension-14200",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.942866+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.855770+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -5628,7 +6726,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/days-of-wonder/188450-heat-narrow-streets-0824968091258.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.958339+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.439938+00:00",
       "specs": {
         "playersLabel": "1 à 7 joueurs",
         "minPlayers": 1,
@@ -5686,7 +6784,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/hanami-99842",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558429+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391746+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -5741,7 +6839,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/qu-on-leur-coupe-la-tete-98305",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558084+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391309+00:00",
       "specs": {
         "playersLabel": "2 joueurs",
         "minPlayers": 2,
@@ -5796,7 +6894,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/jeux-de-strategie-en-famille/panda-panda-13219",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.936456+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.849983+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -5850,7 +6948,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/gestion-optimisation/les-rats-de-wistar-clans-et-portails-extension-14177",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.940775+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.853537+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -5907,7 +7005,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/dragon-eclipse-mystling-academy-fale-103813",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558210+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391429+00:00",
       "specs": {
         "playersLabel": "1 – 2 joueurs",
         "minPlayers": 1,
@@ -5964,7 +7062,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/dragon-eclipse-mystling-academy-sylphidron-103814",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558259+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391490+00:00",
       "specs": {
         "playersLabel": "1 – 2 joueurs",
         "minPlayers": 1,
@@ -6010,59 +7108,6 @@
       }
     },
     {
-      "id": "ludovox-828cbfb1dee7",
-      "title": "LUDOCHRONO – Serenity",
-      "ean": "3760400210085",
-      "releaseDate": "Annonce décembre 2026",
-      "releaseDateSort": "2026-12-18",
-      "publisher": "Actualité LudoVox VF",
-      "preorderPrice": null,
-      "shop": "LudoVox (RSS VF)",
-      "freeShippingEur": null,
-      "url": "https://ludovox.fr/ludochrono-serenity/",
-      "source": "ludovox",
-      "scrapedAt": "2026-12-23T07:40:06.129299+00:00",
-      "specs": {
-        "playersLabel": "1 – 4 joueurs",
-        "minPlayers": 1,
-        "maxPlayers": 4,
-        "durationLabel": "25 min",
-        "minDuration": 25,
-        "maxDuration": 25,
-        "ageLabel": "7+",
-        "mechanics": [
-          "Coopération"
-        ],
-        "themes": [
-          "Abstrait"
-        ],
-        "authors": [
-          "Gérald Cattiaux"
-        ],
-        "publishers": [
-          "Actarus Editions"
-        ],
-        "summaryFr": "Avec notre Ludo-Chrono d&#xe9;couvrez en 5 minutes si un jeu de soci&#xe9;t&#xe9; est fait pour vous. Voici la pr&#xe9;sentation du jeu &#xab; Serenity &#xbb; avec une vue d&#x2019;ensemble du fonctionnement et du mat&#xe9;riel, le tout en 5 minutes L’article…",
-        "coverUrl": "https://ludovox.fr/wp-content/uploads/2026/12/Ludochrono-Ludovox-COV-Jeu-de-societe-serenity-150x150.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_coop_observatory_1795545329218.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "3760400210085",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 84,
-      "matchReason": "Par Gérald Cattiaux (Master Word) · Mécanique Coopération proche de 14 Minutes!",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
       "id": "philibert-pre-bdc794317219",
       "title": "Dominion - Empires",
       "ean": "3558380130543",
@@ -6074,7 +7119,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/gamme-dominion/187857-dominion-empires-3558380130543.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.997484+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.450047+00:00",
       "specs": {
         "playersLabel": "2 à 6 joueurs",
         "minPlayers": 2,
@@ -6119,6 +7164,121 @@
       }
     },
     {
+      "id": "ludum-pre-413db0e09a74",
+      "title": "Time Walkers",
+      "ean": "",
+      "releaseDate": "précommande -janvier 27",
+      "releaseDateSort": "2027-01-27",
+      "publisher": "Précommande VF",
+      "preorderPrice": 22.5,
+      "shop": "Ludum (Précommande)",
+      "freeShippingEur": 60,
+      "url": "https://www.ludum.fr/jeux-de-strategie-inities/time-walkers-14495",
+      "source": "ludum",
+      "scrapedAt": "2026-12-24T07:40:14.857149+00:00",
+      "specs": {
+        "playersLabel": "2 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 2,
+        "durationLabel": "35 min",
+        "minDuration": 35,
+        "maxDuration": 35,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Deck building"
+        ],
+        "themes": [
+          "Voyage temporel"
+        ],
+        "authors": [
+          "Alexandre Aguilar",
+          "Benoit Turpin"
+        ],
+        "publishers": [
+          "Sand Castle Games"
+        ],
+        "summaryFr": "TimeWalkers est un jeu à cocher en deck sharing à 2 joueurs, où les joueurs incarnent des agents temporels chargés de corriger des anomalies dans l'espace temps et d'imposer leur propre ligne temporelle au reste de l'univers.",
+        "coverUrl": "./covers/1a6ceb33547ca3b99ef0d8beeb6393477b98af68.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_deckbuilding_botanical_1795545329097.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 84,
+      "matchReason": "Par Alexandre Aguilar (Cromania) · Mécanique Deck building proche de Avant Garde",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
+      "id": "philibert-pre-889fa2dd93df",
+      "title": "Drillers",
+      "ean": "2100001462550",
+      "releaseDate": "Fin janvier",
+      "releaseDateSort": "2027-01-28",
+      "publisher": "Iello",
+      "preorderPrice": 49.5,
+      "shop": "Philibert (Précommande)",
+      "freeShippingEur": 60,
+      "url": "https://www.philibertnet.com/fr/iello/188598-drillers-2100001462550.html",
+      "source": "philibert",
+      "scrapedAt": "2026-12-24T07:40:13.436653+00:00",
+      "specs": {
+        "playersLabel": "1 à 4 joueurs",
+        "minPlayers": 1,
+        "maxPlayers": 4,
+        "durationLabel": "30 min",
+        "minDuration": 30,
+        "maxDuration": 30,
+        "ageLabel": "12+",
+        "mechanics": [
+          "Bag Building",
+          "Conquête",
+          "Deck building",
+          "Draft Ouverte"
+        ],
+        "themes": [
+          "Industrie",
+          "Mines",
+          "Robots & Mechas",
+          "Science-fiction"
+        ],
+        "authors": [
+          "Adam Spanel",
+          "Roman Bednář"
+        ],
+        "publishers": [
+          "Czech Games Edition",
+          "Iello"
+        ],
+        "summaryFr": "Explorez une mine abandonnée, améliorez votre mécha et remontez de précieux minerais avant de manquer de carburant dans Drillers ! La fortune appartient à ceux qui savent remonter à temps.",
+        "coverUrl": "./covers/8ea1e33520fdb3b33c0aed5ee6c3dfa4ea5e36c8.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_deckbuilding_botanical_1795545329097.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "2100001462550",
+        "language": "Français",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 84,
+      "matchReason": "Mécaniques Bag Building & Conquête proches de Call to Adventure · Édité par Czech Games Edition (Les Petits Alchimistes)",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "philibert-pre-7f00123e18dd",
       "title": "Dominion - Nocturne",
       "ean": "3558380130550",
@@ -6130,7 +7290,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/gamme-dominion/187861-dominion-nocturne-3558380130550.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.985448+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.447280+00:00",
       "specs": {
         "playersLabel": "2 à 4 joueurs",
         "minPlayers": 2,
@@ -6175,6 +7335,59 @@
       }
     },
     {
+      "id": "myludo-rel-94134c614319",
+      "title": "Le Roi Des Biffins",
+      "ean": "",
+      "releaseDate": "24 décembre 2026",
+      "releaseDateSort": "2026-12-24",
+      "publisher": "Sortie MyLudo VF",
+      "preorderPrice": null,
+      "shop": "MyLudo (Calendrier VF)",
+      "freeShippingEur": null,
+      "url": "https://www.myludo.fr/#!/game/le-roi-des-biffins-101283",
+      "source": "myludo_releases",
+      "scrapedAt": "2026-12-24T07:40:15.390982+00:00",
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "40 – 60 min",
+        "minDuration": 40,
+        "maxDuration": 60,
+        "ageLabel": "8+",
+        "mechanics": [
+          "Gestion de ressources"
+        ],
+        "themes": [
+          "Écosse"
+        ],
+        "authors": [
+          "Carlo A. Rossi"
+        ],
+        "publishers": [
+          "Oya"
+        ],
+        "summaryFr": "Le roi des Biffins ou Les marchands Ambulants Sur les Hautes Terres écossaises, recycler est votre métier. Récupérez les encombrants abandonnés et revendez les dans un village voisin à bon prix. Pour cela, l'usage de Substances pourrait vous aider à devenir le Roi des Biffins..",
+        "coverUrl": "https://www.myludo.fr/img/jeux/1797941409/300/dx/101283.png",
+        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 82,
+      "matchReason": "Par Carlo A. Rossi (La Forêt Mystérieuse) · Mécanique Gestion de ressources proche de 7 Wonders Duel",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "myludo-rel-2d9a71228114",
       "title": "Oil Rock",
       "ean": "5425037742382",
@@ -6186,7 +7399,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/oil-rock-100001",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.557984+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391195+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -6241,7 +7454,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/enquete-deduction-en-famille/mission-mosaique-13101",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.933688+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.847221+00:00",
       "specs": {
         "playersLabel": "4 – 8 joueurs",
         "minPlayers": 4,
@@ -6298,7 +7511,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/gestion-optimisation/deckers-13836",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.939311+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.852054+00:00",
       "specs": {
         "playersLabel": "1 – 4 joueurs",
         "minPlayers": 1,
@@ -6354,7 +7567,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/jeux-d-ambiance-en-famille/bunny-100-14492",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.943532+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.856473+00:00",
       "specs": {
         "playersLabel": "1 joueur",
         "minPlayers": 1,
@@ -6407,7 +7620,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/zacatrus/187301-aventure-z-vol-3-paradox-2100001452698.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.017147+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.455577+00:00",
       "specs": {
         "playersLabel": "1 à 2 joueurs",
         "minPlayers": 1,
@@ -6456,15 +7669,15 @@
       "id": "ludum-pre-326ab0f028d5",
       "title": "Tsukimi",
       "ean": "8436629590004",
-      "releaseDate": "précommande -25/12/26",
-      "releaseDateSort": "2026-12-23",
+      "releaseDate": "précommande -30/12/26",
+      "releaseDateSort": "2026-12-24",
       "publisher": "Précommande VF",
       "preorderPrice": 17.9,
       "shop": "Ludum (Précommande)",
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/jeux-de-strategie-en-famille/tsukimi-14676",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.929887+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.842398+00:00",
       "specs": {
         "playersLabel": "2 joueurs",
         "minPlayers": 2,
@@ -6508,60 +7721,6 @@
       }
     },
     {
-      "id": "ludum-pre-413db0e09a74",
-      "title": "Time Walkers",
-      "ean": "",
-      "releaseDate": "précommande -janvier 27",
-      "releaseDateSort": "2027-01-27",
-      "publisher": "Précommande VF",
-      "preorderPrice": 22.5,
-      "shop": "Ludum (Précommande)",
-      "freeShippingEur": 60,
-      "url": "https://www.ludum.fr/jeux-de-strategie-inities/time-walkers-14495",
-      "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.944201+00:00",
-      "specs": {
-        "playersLabel": "2 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 2,
-        "durationLabel": "35 min",
-        "minDuration": 35,
-        "maxDuration": 35,
-        "ageLabel": "10+",
-        "mechanics": [
-          "Deck building"
-        ],
-        "themes": [
-          "Voyage temporel"
-        ],
-        "authors": [
-          "Alexandre Aguilar",
-          "Benoit Turpin"
-        ],
-        "publishers": [
-          "Sand Castle Games"
-        ],
-        "summaryFr": "TimeWalkers est un jeu à cocher en deck sharing à 2 joueurs, où les joueurs incarnent des agents temporels chargés de corriger des anomalies dans l'espace temps et d'imposer leur propre ligne temporelle au reste de l'univers.",
-        "coverUrl": "./covers/1a6ceb33547ca3b99ef0d8beeb6393477b98af68.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_deckbuilding_botanical_1795545329097.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 79,
-      "matchReason": "Par Alexandre Aguilar (Cromania) · Mécanique Deck building proche de Avant Garde",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
       "id": "myludo-rel-150f49604621",
       "title": "Kybo",
       "ean": "3770039812000",
@@ -6573,7 +7732,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/kybo-103563",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558399+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391699+00:00",
       "specs": {
         "playersLabel": "2 joueurs",
         "minPlayers": 2,
@@ -6628,7 +7787,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/star-wars-force-et-destinee-les-domaines-de-la-force-96463",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558361+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391616+00:00",
       "specs": {
         "playersLabel": "2 – 6 joueurs",
         "minPlayers": 2,
@@ -6683,7 +7842,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/gamme-dominion/187859-dominion-rivages-pack-de-mise-a-jour-3558380130666.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.991788+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.448679+00:00",
       "specs": {
         "playersLabel": "2 à 4 joueurs",
         "minPlayers": 2,
@@ -6735,7 +7894,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/gamme-dominion/187858-dominion-prosperite-pack-de-mise-a-jour-3558380130673.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.993153+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.449358+00:00",
       "specs": {
         "playersLabel": "2 à 4 joueurs",
         "minPlayers": 2,
@@ -6787,7 +7946,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/zygomatic/187461-jungle-speed-flip-3558387002645.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.003053+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.452219+00:00",
       "specs": {
         "playersLabel": "2 à 8 joueurs",
         "minPlayers": 2,
@@ -6839,7 +7998,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/gamme-hitster/188371-hitster-musiques-de-films-et-series-8721017612629.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.964232+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.441519+00:00",
       "specs": {
         "playersLabel": "2 à 10 joueurs",
         "minPlayers": 2,
@@ -6891,7 +8050,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/incredible-dream-studios/187421-mechs-vs-minions-figurines-0850052382612.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.009469+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.452975+00:00",
       "specs": {
         "playersLabel": "2 à 4 joueurs",
         "minPlayers": 2,
@@ -6950,7 +8109,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/incredible-dream-studios/187409-mechs-vs-minions-bandle-city-edition-0850052382605.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.011792+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.453971+00:00",
       "specs": {
         "playersLabel": "2 à 4 joueurs",
         "minPlayers": 2,
@@ -7009,7 +8168,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/don-t-panic-games/188338-shijin-3663411313069.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.972003+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.442937+00:00",
       "specs": {
         "playersLabel": "2 à 4 joueurs",
         "minPlayers": 2,
@@ -7061,7 +8220,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/gigamic/188018-rebong-3421277876414.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.982186+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.445815+00:00",
       "specs": {
         "playersLabel": "2 à 6 joueurs",
         "minPlayers": 2,
@@ -7113,7 +8272,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/grrre-games/188017-guerres-dragons-la-bataille-d-angleterre-3760290560765.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.984144+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.446568+00:00",
       "specs": {
         "playersLabel": "2 joueurs",
         "minPlayers": 2,
@@ -7154,61 +8313,6 @@
       }
     },
     {
-      "id": "myludo-rel-24e0ddcf8257",
-      "title": "Quarto - 35 Ans",
-      "ean": "3421276274914",
-      "releaseDate": "11 décembre 2026",
-      "releaseDateSort": "2026-12-11",
-      "publisher": "Sortie MyLudo VF",
-      "preorderPrice": null,
-      "shop": "MyLudo (Calendrier VF)",
-      "freeShippingEur": null,
-      "url": "https://www.myludo.fr/#!/game/quarto-102816",
-      "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558619+00:00",
-      "specs": {
-        "playersLabel": "2 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 2,
-        "durationLabel": "15 min",
-        "minDuration": 15,
-        "maxDuration": 15,
-        "ageLabel": "8+",
-        "mechanics": [
-          "Alignement"
-        ],
-        "themes": [
-          "Abstrait",
-          "Couleurs",
-          "Formes"
-        ],
-        "authors": [
-          "Blaise Müller"
-        ],
-        "publishers": [
-          "Gigamic"
-        ],
-        "summaryFr": "Pour célébrer ses 35 ans, QUARTO, le jeu de stratégie le plus primé au monde, se réinvente à travers une Édition Anniversaire d'exception ! Un design minutieusement repensé, des pièces plus grandes, sublimées par des matériaux nobles et une finition sans compromis.",
-        "coverUrl": "https://www.myludo.fr/img/jeux/1795450687/300/dy/102816.png",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "3421276274914",
-        "language": "",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 76,
-      "matchReason": "Mécanique Alignement proche de Beasties · Édité par Gigamic (13 Feuilles)",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
       "id": "philibert-pre-1eceb88cd96b",
       "title": "Guru Guru",
       "ean": "3770037991707",
@@ -7220,7 +8324,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/atm-gaming/188102-guru-guru-3770037991707.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.978125+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.444344+00:00",
       "specs": {
         "playersLabel": "4 à 8 joueurs",
         "minPlayers": 4,
@@ -7272,7 +8376,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/jeux-de-strategie-en-famille/soda-jerk-13222",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.938568+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.851344+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -7326,7 +8430,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/atm-gaming/188070-mouton-mouton-party-3770037991455.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.979479+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.445083+00:00",
       "specs": {
         "playersLabel": "3 à 8 joueurs",
         "minPlayers": 3,
@@ -7378,7 +8482,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/don-t-panic-games/188458-machines-to-the-sky-3663411312529.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.956927+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.439134+00:00",
       "specs": {
         "playersLabel": "1 à 4 joueurs",
         "minPlayers": 1,
@@ -7431,7 +8535,7 @@
       "freeShippingEur": null,
       "url": "https://www.myludo.fr/#!/game/star-wars-dbg-pirates-103490",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558306+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391546+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -7481,7 +8585,7 @@
       "freeShippingEur": null,
       "url": "https://ludovox.fr/dans-le-viseur-skyrift-dlv/",
       "source": "ludovox",
-      "scrapedAt": "2026-12-23T07:40:06.128424+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.108845+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -7531,7 +8635,7 @@
       "freeShippingEur": null,
       "url": "https://ludovox.fr/kingdom-come-deliverance-la-boheme-me-ravit/",
       "source": "ludovox",
-      "scrapedAt": "2026-12-23T07:40:06.128145+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.108677+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -7581,7 +8685,7 @@
       "freeShippingEur": null,
       "url": "https://ludovox.fr/pion-dor-et-10-ans-de-uej/",
       "source": "ludovox",
-      "scrapedAt": "2026-12-23T07:40:06.127134+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.108077+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -7620,6 +8724,56 @@
       }
     },
     {
+      "id": "ludovox-a7d41e19118b",
+      "title": "LUDOCHRONO – Aventure Z Paradox – Volume 3",
+      "ean": "",
+      "releaseDate": "Annonce décembre 2026",
+      "releaseDateSort": "2026-12-23",
+      "publisher": "Actualité LudoVox VF",
+      "preorderPrice": null,
+      "shop": "LudoVox (RSS VF)",
+      "freeShippingEur": null,
+      "url": "https://ludovox.fr/ludochrono-aventure-z-paradox-volume-3/",
+      "source": "ludovox",
+      "scrapedAt": "2026-12-24T07:40:14.107774+00:00",
+      "specs": {
+        "playersLabel": "2 – 4 joueurs",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "durationLabel": "30 – 45 min",
+        "minDuration": 30,
+        "maxDuration": 45,
+        "ageLabel": "10+",
+        "mechanics": [
+          "Coopération",
+          "Exploration"
+        ],
+        "themes": [
+          "Jeu de société moderne"
+        ],
+        "authors": [],
+        "publishers": [],
+        "summaryFr": "Avec notre Ludo-Chrono d&#xe9;couvrez en 5 minutes si un jeu de soci&#xe9;t&#xe9; est fait pour vous. Voici la pr&#xe9;sentation du jeu &#xab; Aventure Z Paradox &#x2013; Volume 3 &#xbb; avec une vue d&#x2019;ensemble du fonctionnement et du mat&#xe9;riel, le…",
+        "coverUrl": "https://ludovox.fr/wp-content/uploads/2026/12/Ludochrono-Ludovox-COV-Jeu-de-societe-Paradox-aventure-Z-150x150.jpg",
+        "fallbackCoverUrl": "./src/assets/images/cover_coop_observatory_1795545329218.jpg",
+        "bggId": null,
+        "bggRating": null,
+        "ean": "",
+        "language": "",
+        "otherOffers": []
+      },
+      "isWishlist": false,
+      "wishlistDesire": null,
+      "customListName": null,
+      "affinityScore": 72,
+      "matchReason": "Mécaniques Coopération & Exploration proches de 14 Minutes! · Thème Mode apprécié dans votre ludothèque",
+      "aiEnhanced": false,
+      "expansion": {
+        "isExpansion": false,
+        "baseGameStatus": "unknown"
+      }
+    },
+    {
       "id": "philibert-pre-ef445c317a87",
       "title": "Watson & Holmes: The Lost Diaries",
       "ean": "3558380142508",
@@ -7631,7 +8785,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/ludonova/187855-watson-holmes-the-lost-diaries-3558380142508.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.000080+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.450826+00:00",
       "specs": {
         "playersLabel": "1 à 7 joueurs",
         "minPlayers": 1,
@@ -7683,7 +8837,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/chouic/187106-lovbirdz-versus-2100001450809.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.020779+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.456366+00:00",
       "specs": {
         "playersLabel": "2 joueurs",
         "minPlayers": 2,
@@ -7735,7 +8889,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/jeux-d-ambiance-en-famille/pour-le-meilleur-et-pour-le-pire-13103",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.934388+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.847934+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -7785,7 +8939,7 @@
       "freeShippingEur": 60,
       "url": "https://www.ludum.fr/gestion-optimisation/barrage-le-defi-de-chine-extension-14181",
       "source": "ludum",
-      "scrapedAt": "2026-12-23T07:40:04.941498+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.854334+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -7836,7 +8990,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/bakakou/188509-senor-pipote-3760345040228.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.951179+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.437584+00:00",
       "specs": {
         "playersLabel": "2 à 6 joueurs",
         "minPlayers": 2,
@@ -7888,7 +9042,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/bakakou/188505-crococo-3760345040235.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.952662+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.438380+00:00",
       "specs": {
         "playersLabel": "2 à 6 joueurs",
         "minPlayers": 2,
@@ -7940,7 +9094,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/incredible-dream-studios/187403-mechs-vs-minions-10-year-edition-0850052382599.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.015808+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.454705+00:00",
       "specs": {
         "playersLabel": "2 à 4 joueurs",
         "minPlayers": 2,
@@ -7992,7 +9146,7 @@
       "freeShippingEur": null,
       "url": "https://ludovox.fr/ludochrono-tsukimi/",
       "source": "ludovox",
-      "scrapedAt": "2026-12-23T07:40:06.128729+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.109020+00:00",
       "specs": {
         "playersLabel": "2 joueurs",
         "minPlayers": 2,
@@ -8046,7 +9200,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/les-tontons-joueurs/186474-garcon-s-il-vous-plait-3770021283245.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.022166+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.457186+00:00",
       "specs": {
         "playersLabel": "3 à 8 joueurs",
         "minPlayers": 3,
@@ -8098,7 +9252,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/boqueron/188209-bim-bam-boum-3760443590205.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.973425+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.443611+00:00",
       "specs": {
         "playersLabel": "3 à 8 joueurs",
         "minPlayers": 3,
@@ -8148,9 +9302,9 @@
       "preorderPrice": null,
       "shop": "MyLudo (Calendrier VF)",
       "freeShippingEur": null,
-      "url": "https://www.myludo.fr/#!/game/microlonies-98924",
+      "url": "https://www.myludo.fr/#!/game/microlonies-98923",
       "source": "myludo_releases",
-      "scrapedAt": "2026-12-23T07:40:06.558553+00:00",
+      "scrapedAt": "2026-12-24T07:40:15.391870+00:00",
       "specs": {
         "playersLabel": "1 – 4 joueurs",
         "minPlayers": 1,
@@ -8176,7 +9330,7 @@
           "Fentasy Games"
         ],
         "summaryFr": "Microlonies est un jeu de stratégie asymétrique dans lequel chaque joueur incarne une espèce de fourmis cherchant à assurer la survie et la domination de sa colonie.",
-        "coverUrl": "https://www.myludo.fr/img/jeux/1796121496/300/du/98924.png",
+        "coverUrl": "https://www.myludo.fr/img/jeux/1796121483/300/du/98923.png",
         "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
         "bggId": null,
         "bggRating": null,
@@ -8207,7 +9361,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/don-t-panic-games/188339-donjon-quiz-3663411301431.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.967714+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.442239+00:00",
       "specs": {
         "playersLabel": "2 à 6 joueurs",
         "minPlayers": 2,
@@ -8247,59 +9401,6 @@
       }
     },
     {
-      "id": "philibert-pre-dcad4f676504",
-      "title": "La Suite Infernale",
-      "ean": "3770028744008",
-      "releaseDate": "Janvier",
-      "releaseDateSort": "2027-01-05",
-      "publisher": "La Suite Infernale",
-      "preorderPrice": 14.5,
-      "shop": "Philibert (Précommande)",
-      "freeShippingEur": 60,
-      "url": "https://www.philibertnet.com/fr/j-k-l/186427-la-suite-infernale-3770028744008.html",
-      "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:06.023457+00:00",
-      "specs": {
-        "playersLabel": "2 à 6 joueurs",
-        "minPlayers": 2,
-        "maxPlayers": 6,
-        "durationLabel": "20 – 40 min",
-        "minDuration": 20,
-        "maxDuration": 40,
-        "ageLabel": "8+",
-        "mechanics": [
-          "Collection"
-        ],
-        "themes": [
-          "Chiffres"
-        ],
-        "authors": [
-          "Bruno Gaborit"
-        ],
-        "publishers": [
-          "La Suite Infernale"
-        ],
-        "summaryFr": "Complétez votre suite de 1 à 10 avant vos adversaires ! Huit cartes, intégrées aléatoirement dans la pioche, viennent bouleverser la partie en vous imposant des actions inattendues.",
-        "coverUrl": "./covers/8ee27c28538c77b675ccffe9de1c79dd019a559a.jpg",
-        "fallbackCoverUrl": "./src/assets/images/cover_strategy_railways_1795545328975.jpg",
-        "bggId": null,
-        "bggRating": null,
-        "ean": "3770028744008",
-        "language": "Français",
-        "otherOffers": []
-      },
-      "isWishlist": false,
-      "wishlistDesire": null,
-      "customListName": null,
-      "affinityScore": 68,
-      "matchReason": "Mécanique Collection proche de 10 Minutes pour un Butin - La Tour du Magicien · Thème Chiffres apprécié dans votre ludothèque",
-      "aiEnhanced": false,
-      "expansion": {
-        "isExpansion": false,
-        "baseGameStatus": "unknown"
-      }
-    },
-    {
       "id": "philibert-pre-50a03e0984cd",
       "title": "Unstable Unicorns - Diamond Edition",
       "ean": "3558380141648",
@@ -8311,7 +9412,7 @@
       "freeShippingEur": 60,
       "url": "https://www.philibertnet.com/fr/teeturtle/187860-unstable-unicorns-diamond-edition-3558380141648.html",
       "source": "philibert",
-      "scrapedAt": "2026-12-23T07:40:05.990312+00:00",
+      "scrapedAt": "2026-12-24T07:40:13.447987+00:00",
       "specs": {
         "playersLabel": "2 à 8 joueurs",
         "minPlayers": 2,
@@ -8362,7 +9463,7 @@
       "freeShippingEur": null,
       "url": "https://ludovox.fr/roll-back-nouvel-editeur/",
       "source": "ludovox",
-      "scrapedAt": "2026-12-23T07:40:06.129019+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.109192+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -8411,7 +9512,7 @@
       "freeShippingEur": null,
       "url": "https://ludovox.fr/ludochrono-lilo-tango/",
       "source": "ludovox",
-      "scrapedAt": "2026-12-23T07:40:06.127817+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.108460+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -8460,7 +9561,7 @@
       "freeShippingEur": null,
       "url": "https://ludovox.fr/ludochrono-foret-mixte-smoky-mountains/",
       "source": "ludovox",
-      "scrapedAt": "2026-12-23T07:40:06.127496+00:00",
+      "scrapedAt": "2026-12-24T07:40:14.108284+00:00",
       "specs": {
         "playersLabel": "2 – 4 joueurs",
         "minPlayers": 2,
@@ -8640,23 +9741,23 @@
       "category": "deals",
       "status": "ok",
       "itemsFound": 45,
-      "durationMs": 1456,
+      "durationMs": 2256,
       "message": "[http_standard] 45 promotions extraites en direct (notes BGG & résumés VF)"
     },
     {
       "source": "Knapix",
       "category": "deals",
       "status": "ok",
-      "itemsFound": 23,
-      "durationMs": 1564,
-      "message": "[http_standard] 23 baisses de prix extraites sur knapix.com"
+      "itemsFound": 27,
+      "durationMs": 2277,
+      "message": "[http_standard] 27 baisses de prix extraites sur knapix.com"
     },
     {
       "source": "Ludum (Promos)",
       "category": "deals",
       "status": "ok",
       "itemsFound": 24,
-      "durationMs": 2813,
+      "durationMs": 2605,
       "message": "[http_standard] 24 offres promotionnelles extraites sur ludum.fr"
     },
     {
@@ -8664,7 +9765,7 @@
       "category": "deals",
       "status": "ok",
       "itemsFound": 20,
-      "durationMs": 9698,
+      "durationMs": 11118,
       "message": "[http_standard] 20 promotions extraites sur le-passe-temps.com"
     },
     {
@@ -8672,23 +9773,23 @@
       "category": "deals",
       "status": "fallback",
       "itemsFound": 0,
-      "durationMs": 3035,
+      "durationMs": 1634,
       "message": "[blocked] Accès refusé par le site (HTTP 403) — exécution locale recommandée."
     },
     {
       "source": "Ludocortex",
       "category": "deals",
-      "status": "fallback",
-      "itemsFound": 0,
-      "durationMs": 9320,
-      "message": "[blocked] Accès refusé par le site (HTTP 404) — exécution locale recommandée. ; PromoJDS: 0 offre après rendu JS (151870 o)"
+      "status": "ok",
+      "itemsFound": 35,
+      "durationMs": 11002,
+      "message": "[aggregator_fallback (promojds)] 35 promotions extraites pour Ludocortex via PromoJDS"
     },
     {
       "source": "Esprit Jeu",
       "category": "deals",
       "status": "ok",
       "itemsFound": 1,
-      "durationMs": 9780,
+      "durationMs": 10117,
       "message": "[aggregator_fallback (promojds)] 1 promotions extraites pour Esprit Jeu via PromoJDS"
     },
     {
@@ -8696,31 +9797,31 @@
       "category": "deals",
       "status": "ok",
       "itemsFound": 20,
-      "durationMs": 3880,
+      "durationMs": 3715,
       "message": "[http_standard] 20 promotions extraites sur BCD Jeux"
     },
     {
       "source": "Play In",
       "category": "deals",
-      "status": "ok",
-      "itemsFound": 24,
-      "durationMs": 6385,
-      "message": "[aggregator_fallback (promojds)] 24 promotions extraites pour Play In via PromoJDS"
+      "status": "fallback",
+      "itemsFound": 0,
+      "durationMs": 10073,
+      "message": "[aggregator_fallback (promojds)] Aucune promo extraite via PromoJDS (0 offre après rendu JS (151955 o))"
     },
     {
       "source": "UltraJeux",
       "category": "deals",
       "status": "fallback",
       "itemsFound": 0,
-      "durationMs": 6107,
-      "message": "[aggregator_fallback (promojds)] Aucune promo extraite via PromoJDS (0 offre après rendu JS (149376 o))"
+      "durationMs": 10011,
+      "message": "[aggregator_fallback (promojds)] Aucune promo extraite via PromoJDS (0 offre après rendu JS (149270 o))"
     },
     {
       "source": "Philibert (Précommandes)",
       "category": "upcoming",
       "status": "ok",
       "itemsFound": 28,
-      "durationMs": 3570,
+      "durationMs": 2010,
       "message": "[http_standard] 28 précommandes jeux de société extraites sur philibertnet.com"
     },
     {
@@ -8728,7 +9829,7 @@
       "category": "upcoming",
       "status": "ok",
       "itemsFound": 24,
-      "durationMs": 2494,
+      "durationMs": 3412,
       "message": "[http_standard] 24 prochaines sorties extraites sur ludum.fr"
     },
     {
@@ -8736,7 +9837,7 @@
       "category": "upcoming",
       "status": "ok",
       "itemsFound": 18,
-      "durationMs": 4105,
+      "durationMs": 3945,
       "message": "[playwright_local] 18 sorties et nouveautés VF extraites depuis MyLudo"
     },
     {
@@ -8744,11 +9845,11 @@
       "category": "upcoming",
       "status": "ok",
       "itemsFound": 8,
-      "durationMs": 3676,
+      "durationMs": 2662,
       "message": "[rss_feed] 8 annonces & localisations VF extraites du flux RSS"
     }
   ],
-  "excludedOwnedCount": 28,
+  "excludedOwnedCount": 27,
   "userActions": {},
   "alertsSent": 0
 }
